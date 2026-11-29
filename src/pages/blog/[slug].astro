@@ -110,15 +110,22 @@ const currentBreakdown = costBreakdowns[post.slug] || {
 	source: 'KAROONG Verified Editorial Intelligence'
 };
 
+// Calculate absolute social share image URL for schema and metadata
+const siteOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
+const socialShareCandidate = post.data.ogImage || post.data.featured_image;
+const schemaImageUrl = socialShareCandidate 
+	? (socialShareCandidate.startsWith('http://') || socialShareCandidate.startsWith('https://') 
+		? socialShareCandidate 
+		: new URL(socialShareCandidate, siteOrigin).href)
+	: new URL('/favicon.svg', siteOrigin).href;
+
 // JSON-LD Article Schema
 const schema = {
   "@context": "https://schema.org",
   "@type": "BlogPosting",
   "headline": post.data.title,
   "description": post.data.description,
-  "image": post.data.featured_image 
-    ? (post.data.featured_image.startsWith('http') ? post.data.featured_image : new URL(post.data.featured_image, Astro.url.origin).href)
-    : new URL('/favicon.svg', Astro.url.origin).href,
+  "image": schemaImageUrl,
   "datePublished": new Date(post.data.date).toISOString(),
   "dateModified": new Date(post.data.date).toISOString(),
   "author": {
@@ -130,7 +137,7 @@ const schema = {
     "name": "KAROONG",
     "logo": {
       "@type": "ImageObject",
-      "url": new URL('/favicon.svg', Astro.url.origin).href
+      "url": new URL('/favicon.svg', siteOrigin).href
     }
   },
   "mainEntityOfPage": {
@@ -146,7 +153,12 @@ const formatDate = (dateStr: string | Date) => {
 };
 ---
 
-<Layout title={`${post.data.title} — KAROONG`} description={post.data.description} image={post.data.featured_image} type="article">
+<Layout 
+	title={`${post.data.title} — KAROONG`} 
+	description={post.data.description} 
+	image={post.data.featured_image} 
+	ogImage={post.data.ogImage} 
+	type="article">
 	<!-- JSON-LD Article Schema -->
 	<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 

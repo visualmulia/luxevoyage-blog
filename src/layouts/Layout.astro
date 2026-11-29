@@ -5,6 +5,7 @@ interface Props {
 	title: string;
 	description?: string;
 	image?: string;
+	ogImage?: string;
 	type?: 'website' | 'article';
 }
 
@@ -12,18 +13,28 @@ const {
 	title, 
 	description = "KAROONG — What Luxury Really Costs. Rigorous, independent financial and operational breakdowns of private island buyouts, superyacht charters, luxury sleeper trains, and private aviation.", 
 	image,
+	ogImage: customOgImage,
 	type = 'website'
 } = Astro.props;
 
-// Determine absolute canonical URL and image URL for metadata
-const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+// Determine absolute canonical URL based on site origin
+const siteOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin).href;
 
-// Default social share card image if specific featured_image is empty
+// Default social share card image if specific images are empty
 const defaultOgImage = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80';
-const resolvedImage = image && image.trim() !== '' ? image : defaultOgImage;
-const ogImage = resolvedImage.startsWith('http') 
-	? resolvedImage 
-	: new URL(resolvedImage, Astro.site ?? Astro.url.origin).href;
+
+// Resolution priority:
+// 1. customOgImage ("Social Share Image") if provided and non-empty
+// 2. image ("Featured Image") as fallback
+// 3. defaultOgImage fallback
+const candidateImage = (customOgImage && customOgImage.trim() !== '') 
+	? customOgImage 
+	: ((image && image.trim() !== '') ? image : defaultOgImage);
+
+const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.startsWith('https://')
+	? candidateImage 
+	: new URL(candidateImage, siteOrigin).href;
 ---
 
 <!doctype html>
@@ -45,7 +56,7 @@ const ogImage = resolvedImage.startsWith('http')
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
-		<meta property="og:image" content={ogImage} />
+		<meta property="og:image" content={resolvedOgImage} />
 		<meta property="og:image:alt" content={title} />
 
 		<!-- Twitter Card -->
@@ -53,7 +64,7 @@ const ogImage = resolvedImage.startsWith('http')
 		<meta name="twitter:url" content={canonicalURL} />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		<meta name="twitter:image" content={ogImage} />
+		<meta name="twitter:image" content={resolvedOgImage} />
 
 		<!-- Google AdSense Verification & Auto Ads -->
 		<meta name="google-adsense-account" content="ca-pub-6193006802253158" />
