@@ -3,6 +3,7 @@ title: "All-Inclusive vs. Plus-Expenses Yacht Charters: A Side-by-Side Cost Exam
 date: 2026-11-26
 author: LuxeVoyage Editorial Desk
 featured_image: /images/uploads/01.jpg
+ogImage: /images/uploads/thumbnail-all-inclusive-vs-plus-expense.jpg
 description: Compare all-inclusive Caribbean catamaran charters against
   Mediterranean plus-expenses superyachts. Real invoice math, fuel consumption,
   and financial risks.
