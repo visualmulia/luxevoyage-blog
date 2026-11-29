@@ -3,13 +3,13 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout 
-	title="Terms of Service - LuxeVoyageLab" 
-	description="Terms of service governing the analytical research and rate publications of LuxeVoyageLab.">
+	title="Terms of Service — KAROONG" 
+	description="Terms of service governing the analytical research and rate publications of KAROONG.">
 	
 	<section class="page-header">
 		<div class="container header-container">
-			<span class="luxury-badge">LEGAL TERMS</span>
-			<h1>Terms of Service</h1>
+			<span class="karoong-badge">LEGAL TERMS</span>
+			<h1 class="page-title">Terms of Service</h1>
 			<p class="last-updated">Effective: November 2026</p>
 		</div>
 	</section>
@@ -17,28 +17,69 @@ import Layout from '../layouts/Layout.astro';
 	<section class="page-content">
 		<div class="container content-container">
 			<div class="prose">
-				<p>By consulting the intelligence dossiers published on <strong>LuxeVoyageLab</strong>, you acknowledge and agree to the terms below.</p>
+				<p>By consulting the intelligence dossiers and financial models published on <strong>KAROONG</strong>, you acknowledge and agree to the terms outlined below.</p>
 
 				<h2>1. Informational & Research Purpose Only</h2>
-				<p>All rate calculations, APA models, and inclusions breakdowns published by LuxeVoyageLab are prepared strictly for informational, educational, and market comparison purposes. We are an independent editorial intelligence publication—not a licensed travel agency, yacht brokerage, or charter intermediary. Official binding contracts must be executed directly with certified operators or brokers.</p>
+				<p>All rate card breakdowns, APA accounting simulations, and inclusions matrices published by KAROONG are prepared strictly for informational, educational, and market research purposes. We are an independent editorial publication—not a licensed travel agency, yacht brokerage, or charter intermediary. Official binding contracts must be executed directly with certified operators or brokers.</p>
 
 				<h2>2. Fluctuation of Luxury Rates</h2>
-				<p>Ultra-luxury hospitality, fuel surcharges, seasonal surcharges, local luxury taxes, and currency exchange rates fluctuate continuously. While we rigorously cite source dates and primary rate sheets, final binding quotes are subject to operator availability and seasonal adjustments.</p>
+				<p>Ultra-luxury tariffs, fuel surcharges, seasonal departure premiums, local VAT/sales taxes, and foreign exchange rates fluctuate continuously. While we rigorously verify source dates and primary published tariffs, final binding quotes are subject to operator availability and dynamic yield management.</p>
 
 				<h2>3. Intellectual Property</h2>
-				<p>The comparative models, original synthesis, and editorial formatting are protected intellectual property of LuxeVoyageLab. Republication without express credit is prohibited.</p>
+				<p>The comparative models, original synthesis, typography, and editorial formatting are protected intellectual property of KAROONG. Republication or automated scraping without express written credit is strictly prohibited.</p>
 			</div>
 		</div>
 	</section>
 </Layout>
 
 <style>
-	.page-header { padding: 5rem 0 2rem; text-align: center; }
-	.header-container { max-width: 780px; }
-	.page-header h1 { font-size: 2.75rem; margin: 1.25rem 0 0.5rem; }
-	.last-updated { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.1em; }
-	.page-content { padding: 2.5rem 0 6rem; }
-	.content-container { max-width: 780px; }
-	.prose h2 { font-size: 1.4rem; margin: 2.5rem 0 0.85rem; color: var(--gold-primary); }
-	.prose p { font-size: 1rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 1.25rem; font-weight: 300; }
+	.page-header {
+		padding: 5rem 0 3rem;
+		text-align: center;
+		background: var(--bg-primary);
+		border-bottom: 1px solid var(--border-color);
+	}
+	.header-container {
+		max-width: 800px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1rem;
+	}
+	.page-title {
+		font-size: clamp(2.5rem, 4vw, 3.5rem);
+		font-weight: 500;
+		color: var(--text-primary);
+		margin: 0;
+	}
+	.last-updated {
+		font-family: var(--font-sans);
+		font-size: 0.8rem;
+		color: var(--text-muted);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+	}
+	.page-content {
+		padding: 4rem 0 6rem;
+	}
+	.content-container {
+		max-width: 800px;
+		margin: 0 auto;
+	}
+	.prose h2 {
+		font-size: 1.6rem;
+		margin: 2.5rem 0 1rem;
+		color: var(--text-primary);
+		border-left: 3px solid var(--accent-navy);
+		padding-left: 0.85rem;
+		font-weight: 500;
+	}
+	.prose p {
+		font-size: 1.05rem;
+		line-height: 1.8;
+		color: var(--text-secondary);
+		margin-bottom: 1.5rem;
+	}
 </style>

@@ -3,23 +3,23 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout 
-	title="Desk Inquiries & Rate Card Submissions - LuxeVoyageLab" 
+	title="Desk Inquiries & Rate Card Submissions — KAROONG" 
 	description="Direct contact channels for family offices, luxury charter brokers, private aviation desks, and editorial verification.">
 	
 	<section class="page-hero">
 		<div class="container hero-container">
-			<span class="luxury-badge">COMMUNICATIONS</span>
-			<h1>Intelligence Desk Inquiries</h1>
-			<p class="lead">Direct channels for verified rate card updates, private charter clarifications, and confidential editorial communications.</p>
+			<span class="karoong-badge">COMMUNICATIONS</span>
+			<h1 class="page-title">Intelligence Desk Inquiries</h1>
+			<p class="page-lead">Direct channels for verified rate card updates, private charter clarifications, and confidential editorial communications.</p>
 		</div>
 	</section>
 
 	<section class="page-content">
 		<div class="container content-container">
-			<div class="contact-card luxury-card">
+			<div class="contact-card karoong-card">
 				<h2>The Research Desk</h2>
-				<p>For inquiries regarding specific rate audits or rate card adjustments:</p>
-				<a href="mailto:desk@luxevoyagelab.com" class="email-link">desk@luxevoyagelab.com</a>
+				<p>For inquiries regarding specific rate audits, contract inclusions, or rate card submissions:</p>
+				<a href="mailto:desk@karoong.com" class="email-link">desk@karoong.com</a>
 				
 				<div class="info-blocks">
 					<div class="info-item">
@@ -38,36 +38,112 @@ import Layout from '../layouts/Layout.astro';
 
 <style>
 	.page-hero {
-		padding: 5.5rem 0 3rem;
+		padding: 5rem 0 3.5rem;
+		text-align: center;
+		background: var(--bg-primary);
+		border-bottom: 1px solid var(--border-color);
+	}
+
+	.hero-container {
+		max-width: 800px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
+	}
+
+	.page-title {
+		font-size: clamp(2.5rem, 4vw, 3.5rem);
+		font-weight: 500;
+		color: var(--text-primary);
+		margin: 0;
+	}
+
+	.page-lead {
+		font-size: 1.15rem;
+		color: var(--text-muted);
+		line-height: 1.6;
+		margin: 0;
+	}
+
+	.page-content {
+		padding: 4rem 0 6rem;
+	}
+
+	.content-container {
+		max-width: 780px;
+		margin: 0 auto;
+	}
+
+	.contact-card {
+		padding: 3.5rem 3rem;
+		background: #FFFFFF;
+		border: 1px solid var(--border-color);
 		text-align: center;
 	}
-	.hero-container { max-width: 720px; }
-	.page-hero h1 { font-size: 2.85rem; margin: 1.5rem 0 1rem; }
-	.lead { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; font-weight: 300; }
-	.page-content { padding: 2.5rem 0 6rem; }
-	.content-container { max-width: 720px; }
-	.contact-card {
-		padding: 3rem;
-		background: #0E1015;
-		border-color: var(--border-gold);
+
+	.contact-card h2 {
+		font-size: 2rem;
+		color: var(--text-primary);
+		margin-bottom: 0.75rem;
+		font-weight: 500;
 	}
-	.contact-card h2 { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+
+	.contact-card p {
+		color: var(--text-muted);
+		margin-bottom: 1.5rem;
+		font-size: 1.05rem;
+	}
+
 	.email-link {
 		display: inline-block;
-		font-family: var(--font-serif);
-		font-size: 1.65rem;
-		font-weight: 500;
-		color: var(--gold-primary);
-		margin: 0.5rem 0 2.25rem;
-		letter-spacing: 0.05em;
+		font-family: var(--font-sans);
+		font-size: 1.45rem;
+		font-weight: 800;
+		color: var(--accent-navy);
+		letter-spacing: -0.01em;
+		padding-bottom: 0.35rem;
+		border-bottom: 2px solid var(--accent-navy);
+		margin-bottom: 3.5rem;
+		transition: var(--transition);
 	}
-	.email-link:hover { color: var(--gold-hover); }
+
+	.email-link:hover {
+		color: #151515;
+		border-color: #151515;
+	}
+
 	.info-blocks {
 		display: grid;
+		grid-template-columns: 1fr 1fr;
 		gap: 2rem;
+		text-align: left;
 		border-top: 1px solid var(--border-color);
-		padding-top: 2rem;
+		padding-top: 2.5rem;
 	}
-	.info-item h3 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--text-primary); }
-	.info-item p { font-size: 0.925rem; color: var(--text-muted); line-height: 1.6; }
+
+	.info-item h3 {
+		font-family: var(--font-serif);
+		font-size: 1.25rem;
+		color: var(--text-primary);
+		margin-bottom: 0.65rem;
+		font-weight: 500;
+	}
+
+	.info-item p {
+		font-size: 0.925rem;
+		line-height: 1.6;
+		color: var(--text-secondary);
+		margin: 0;
+	}
+
+	@media (max-width: 640px) {
+		.info-blocks {
+			grid-template-columns: 1fr;
+		}
+		.contact-card {
+			padding: 2rem 1.5rem;
+		}
+	}
 </style>

@@ -1,32 +1,34 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
 
 :root {
-  /* Ultra-Luxury Obsidian & Champagne Palette */
-  --bg-color: #08090C;
-  --bg-surface: #101217;
-  --bg-surface-elevated: #161920;
-  --card-bg: #101217;
+  /* KAROONG Editorial Palette */
+  --bg-primary: #F6F5F1;
+  --bg-card: #FFFFFF;
+  --bg-panel: #EFECE6;
+  --bg-surface: #FFFFFF;
   
-  --text-primary: #F5F5F7;
-  --text-secondary: #9FA1A8;
-  --text-muted: #6C6E76;
+  --text-primary: #151515;
+  --text-secondary: #353331;
+  --text-muted: #55534F;
   
-  --gold-primary: #C5A059;
-  --gold-light: #DFC07D;
-  --gold-hover: #E8CB8B;
-  --gold-subtle: rgba(197, 160, 89, 0.12);
-  --gold-glow: rgba(197, 160, 89, 0.25);
-  --border-gold: rgba(197, 160, 89, 0.22);
-  --border-color: rgba(255, 255, 255, 0.08);
+  --border-color: #E9E7E0;
+  --border-dark: #D4D1C7;
   
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.6);
-  --shadow-gold: 0 8px 30px rgba(197, 160, 89, 0.08);
-  
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --accent-navy: #223B53;
+  --accent-navy-hover: #162737;
+  --accent-navy-light: #2C4B69;
+  --accent-navy-subtle: rgba(34, 59, 83, 0.08);
+  --accent-navy-glow: rgba(34, 59, 83, 0.18);
+
+  --font-serif: 'Newsreader', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
-  --max-width: 1140px;
+  
+  --shadow-sm: 0 1px 3px rgba(21, 21, 21, 0.05);
+  --shadow-md: 0 6px 18px rgba(21, 21, 21, 0.06);
+  --shadow-lg: 0 16px 36px rgba(21, 21, 21, 0.08);
+  
+  --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --max-width: 1200px;
 }
 
 * {
@@ -35,36 +37,57 @@
   padding: 0;
 }
 
-body {
-  background-color: var(--bg-color);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  line-height: 1.7;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  background-image: 
-    radial-gradient(ellipse 60% 40% at 50% -20%, rgba(197, 160, 89, 0.07), transparent),
-    radial-gradient(circle at 100% 50%, rgba(197, 160, 89, 0.02), transparent);
-  background-attachment: fixed;
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
 }
 
-h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-serif);
-  font-weight: 600;
+body {
+  background-color: var(--bg-primary);
   color: var(--text-primary);
-  letter-spacing: -0.01em;
+  font-family: var(--font-sans);
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Typography Hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-weight: 500;
   line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
 h1 {
-  font-weight: 500;
+  font-size: clamp(2.25rem, 4vw, 3.5rem);
+  letter-spacing: -0.025em;
+  font-weight: 600;
+}
+
+h2 {
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
   letter-spacing: -0.02em;
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.6rem);
+}
+
+p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
 }
 
 a {
   color: inherit;
   text-decoration: none;
   transition: var(--transition);
+}
+
+a:hover {
+  color: var(--accent-navy);
 }
 
 img {
@@ -78,61 +101,106 @@ img {
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 1.75rem;
+  padding: 0 1.5rem;
 }
 
-/* Luxury Card Elements */
-.luxury-card {
-  background: var(--card-bg);
+/* Editorial Badges & Pills */
+.karoong-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent-navy);
+  background: var(--accent-navy-subtle);
+  border: 1px solid rgba(34, 59, 83, 0.15);
+  padding: 0.3rem 0.75rem;
+  border-radius: 2px;
+}
+
+.karoong-tag {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+/* Editorial Card Elements */
+.karoong-card {
+  background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 4px;
+  border-radius: 0;
   position: relative;
   transition: var(--transition);
 }
 
-.luxury-card::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: 4px;
-  border: 1px solid transparent;
-  transition: var(--transition);
-  pointer-events: none;
+.karoong-card:hover {
+  border-color: var(--border-dark);
+  box-shadow: var(--shadow-md);
 }
 
-.luxury-card:hover {
-  border-color: var(--border-gold);
-  box-shadow: var(--shadow-gold);
+/* Editorial Separator */
+.editorial-rule {
+  height: 1px;
+  background-color: var(--border-color);
+  width: 100%;
+  margin: 3rem 0;
 }
 
-/* Luxury Badges */
-.luxury-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+/* Highsnobiety-Inspired Magazine Tables */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  font-size: 0.95rem;
+}
+
+table th {
+  background: #151515;
+  color: #F6F5F1;
   font-family: var(--font-sans);
-  font-size: 0.7rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--gold-primary);
-  background: var(--gold-subtle);
-  border: 1px solid var(--border-gold);
-  padding: 0.35rem 0.85rem;
-  border-radius: 2px;
+  letter-spacing: 0.1em;
+  padding: 1rem 1.25rem;
+  text-align: left;
+  border: 1px solid #151515;
+}
+
+table td {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+table tr:nth-child(even) td {
+  background: #FAFAF7;
+}
+
+table tr:hover td {
+  background: rgba(34, 59, 83, 0.04);
 }
 
 /* Custom Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--bg-color);
+  background: var(--bg-primary);
 }
 ::-webkit-scrollbar-thumb {
-  background: #252830;
-  border-radius: 4px;
+  background: #D4D1C7;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--gold-primary);
+  background: var(--accent-navy);
 }

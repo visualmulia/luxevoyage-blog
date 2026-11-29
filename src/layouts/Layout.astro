@@ -10,7 +10,7 @@ interface Props {
 
 const { 
 	title, 
-	description = "The Economics of Ultra-Luxury Travel. Rigorous, independent financial and operational breakdowns of private islands, superyacht charters, luxury sleeper trains, and private aviation.", 
+	description = "KAROONG — What Luxury Really Costs. Rigorous, independent financial and operational breakdowns of private island buyouts, superyacht charters, luxury sleeper trains, and private aviation.", 
 	image,
 	type = 'website'
 } = Astro.props;
@@ -41,7 +41,7 @@ const ogImage = resolvedImage.startsWith('http')
 		
 		<!-- Open Graph / Facebook / WhatsApp -->
 		<meta property="og:type" content={type} />
-		<meta property="og:site_name" content="LuxeVoyageLab" />
+		<meta property="og:site_name" content="KAROONG" />
 		<meta property="og:url" content={canonicalURL} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
@@ -60,28 +60,40 @@ const ogImage = resolvedImage.startsWith('http')
 		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6193006802253158" crossorigin="anonymous"></script>
 	</head>
 	<body>
-		<!-- Header Navbar -->
+		<!-- Editorial Header Banner -->
 		<header class="header">
-			<div class="container header-container">
-				<a href="/" class="logo" title="LuxeVoyageLab - Intelligence on Ultra-Luxury Travel">
-					<span class="logo-mark">
-						<!-- Premium Compass Rose SVG Icon -->
-						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-							<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
-							<circle cx="12" cy="12" r="2.5"></circle>
-						</svg>
-					</span>
-					<span class="logo-text">LUXE<span>VOYAGE</span>LAB</span>
-				</a>
-				<nav class="nav">
-					<a href="/" class="nav-link">Dossiers</a>
-					<a href="/sitemap" class="nav-link">The Compendium</a>
-					<a href="/about" class="nav-link">Editorial Charter</a>
-					<a href="/search" class="nav-link search-nav-btn" title="Search Intelligence Dossiers">
-						<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
-						<span>Search</span>
-					</a>
-				</nav>
+			<div class="top-ticker">
+				<div class="container ticker-container">
+					<div class="ticker-left">
+						<span class="ticker-pill">ISSUE 01</span>
+						<span class="ticker-text">KAROONG JOURNAL &bull; THE ECONOMICS OF ULTRA-LUXURY</span>
+					</div>
+					<div class="ticker-right">
+						<span class="ticker-date">WHAT LUXURY REALLY COSTS</span>
+					</div>
+				</div>
+			</div>
+
+			<div class="masthead">
+				<div class="container masthead-container">
+					<div class="masthead-brand">
+						<a href="/" class="brand-wordmark" title="KAROONG — What Luxury Really Costs">
+							<span class="wordmark-main">KAROONG</span>
+							<span class="wordmark-dot">.</span>
+						</a>
+						<span class="brand-tagline">What Luxury Really Costs.</span>
+					</div>
+
+					<nav class="nav">
+						<a href="/" class="nav-link">Stories</a>
+						<a href="/sitemap" class="nav-link">The Compendium</a>
+						<a href="/about" class="nav-link">Editorial Charter</a>
+						<a href="/search" class="nav-link search-nav-btn" title="Search Intelligence Dossiers">
+							<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+							<span>Search</span>
+						</a>
+					</nav>
+				</div>
 			</div>
 		</header>
 
@@ -90,30 +102,35 @@ const ogImage = resolvedImage.startsWith('http')
 			<slot />
 		</main>
 
-		<!-- Footer -->
+		<!-- Magazine Editorial Footer -->
 		<footer class="footer">
 			<div class="container footer-container">
 				<div class="footer-top">
 					<div class="footer-brand">
-						<div class="footer-logo">
-							<span class="logo-text">LUXE<span>VOYAGE</span>LAB</span>
-						</div>
+						<a href="/" class="footer-logo">
+							<span class="footer-wordmark">KAROONG</span>
+							<span class="footer-dot">.</span>
+						</a>
+						<span class="footer-tagline">What Luxury Really Costs.</span>
 						<p class="footer-desc">
-							The definitive analytical intelligence journal on ultra-luxury hospitality, private island buyouts, superyacht charters, and bespoke private aviation. Verified rates, contract fine print, and operational reality for the modern high-net-worth traveler.
+							An independent publication examining the real invoices, contracts, and operational economics of ultra-luxury experiences. We dissect the fine print that glossy PR brochures omit—from private island buyouts to superyacht charters and presidential private rail.
 						</p>
 					</div>
-					<div class="footer-quote-box">
-						<span class="quote-tag">EDITORIAL CREDO</span>
-						<p class="quote-text">
-							"True luxury is uncompromising transparency. We dissect the fine print that glossy PR brochures omit."
-						</p>
+
+					<div class="footer-manifesto">
+						<span class="manifesto-tag">THE KAROONG STANDARD</span>
+						<blockquote class="manifesto-quote">
+							"True luxury is uncompromising transparency. We publish what things actually cost when the wire transfer clears."
+						</blockquote>
 					</div>
 				</div>
 
 				<div class="footer-divider"></div>
 
 				<div class="footer-bottom">
-					<p>&copy; {new Date().getFullYear()} LuxeVoyageLab. All rights reserved. Published for high-net-worth travel research.</p>
+					<div class="footer-copyright">
+						<p>&copy; {new Date().getFullYear()} KAROONG. All rights reserved. Verified luxury financial intelligence.</p>
+					</div>
 					<div class="footer-links">
 						<a href="/sitemap" class="footer-link">The Compendium</a>
 						<a href="/about" class="footer-link">Editorial Charter</a>
@@ -129,59 +146,102 @@ const ogImage = resolvedImage.startsWith('http')
 </html>
 
 <style>
+	/* Header & Masthead */
 	.header {
-		background-color: rgba(8, 9, 12, 0.88);
-		backdrop-filter: blur(16px);
+		background-color: var(--bg-primary);
 		border-bottom: 1px solid var(--border-color);
 		position: sticky;
 		top: 0;
 		z-index: 100;
-		padding: 1.15rem 0;
 		transition: var(--transition);
 	}
 
-	.header-container {
+	.top-ticker {
+		background: #151515;
+		color: #E9E7E0;
+		font-family: var(--font-sans);
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		padding: 0.35rem 0;
+		border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+	}
+
+	.ticker-container {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 	}
 
-	.logo {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.75rem;
-		text-decoration: none;
-	}
-
-	.logo-mark {
-		color: var(--gold-primary);
+	.ticker-left {
 		display: flex;
 		align-items: center;
-		justify-content: center;
-		width: 32px;
-		height: 32px;
-		background: rgba(197, 160, 89, 0.08);
-		border: 1px solid var(--border-gold);
-		border-radius: 2px;
-		transition: var(--transition);
+		gap: 0.75rem;
 	}
 
-	.logo:hover .logo-mark {
-		background: rgba(197, 160, 89, 0.16);
-		transform: rotate(45deg);
-		color: var(--gold-light);
+	.ticker-pill {
+		background: var(--accent-navy);
+		color: #FFFFFF;
+		padding: 0.15rem 0.45rem;
+		border-radius: 1px;
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
 	}
 
-	.logo-text {
-		font-family: var(--font-serif);
-		font-size: 1.35rem;
-		font-weight: 600;
-		letter-spacing: 0.18em;
+	.ticker-date {
+		color: #A5A39D;
+		letter-spacing: 0.12em;
+	}
+
+	.masthead {
+		padding: 1.25rem 0;
+		background: var(--bg-primary);
+	}
+
+	.masthead-container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.masthead-brand {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
+	}
+
+	.brand-wordmark {
+		display: inline-flex;
+		align-items: baseline;
+		text-decoration: none;
+		line-height: 1;
+	}
+
+	.wordmark-main {
+		font-family: var(--font-sans);
+		font-size: 2.15rem;
+		font-weight: 900;
+		letter-spacing: -0.04em;
 		color: var(--text-primary);
+		text-transform: uppercase;
 	}
 
-	.logo-text span {
-		color: var(--gold-primary);
+	.wordmark-dot {
+		color: var(--accent-navy);
+		font-family: var(--font-serif);
+		font-size: 2.4rem;
+		font-weight: 700;
+		margin-left: 1px;
+	}
+
+	.brand-tagline {
+		font-family: var(--font-sans);
+		font-size: 0.7rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: var(--text-muted);
 	}
 
 	.nav {
@@ -192,112 +252,135 @@ const ogImage = resolvedImage.startsWith('http')
 
 	.nav-link {
 		font-family: var(--font-sans);
-		font-size: 0.85rem;
-		font-weight: 500;
+		font-size: 0.8rem;
+		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.12em;
-		color: var(--text-secondary);
-		padding: 0.4rem 0.15rem;
+		letter-spacing: 0.1em;
+		color: var(--text-primary);
+		padding: 0.35rem 0;
 		position: relative;
-		transition: var(--transition);
 	}
 
 	.nav-link:hover {
-		color: var(--gold-primary);
+		color: var(--accent-navy);
 	}
 
 	.search-nav-btn {
 		display: inline-flex;
 		align-items: center;
 		gap: 0.45rem;
-		background: var(--bg-surface);
+		background: var(--bg-card);
 		border: 1px solid var(--border-color);
-		padding: 0.35rem 0.85rem;
-		border-radius: 2px;
-		font-size: 0.75rem;
-		font-weight: 600;
-		letter-spacing: 0.1em;
-		color: var(--text-secondary);
+		padding: 0.4rem 0.85rem;
+		border-radius: 0;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: var(--text-primary);
+		box-shadow: var(--shadow-sm);
 	}
 
 	.search-nav-btn:hover {
-		border-color: var(--gold-primary);
-		color: var(--gold-primary);
-		box-shadow: 0 0 12px rgba(197, 160, 89, 0.15);
+		border-color: var(--accent-navy);
+		color: var(--accent-navy);
+		background: #FFFFFF;
 	}
 
-	/* Footer */
+	/* Magazine Footer */
 	.footer {
-		background-color: #060709;
-		border-top: 1px solid var(--border-color);
-		padding: 5rem 0 3.5rem;
-		margin-top: 6rem;
-		position: relative;
-	}
-
-	.footer::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: 50%;
-		transform: translateX(-50%);
-		width: 200px;
-		height: 1px;
-		background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+		background-color: #151515;
+		color: #F6F5F1;
+		border-top: 1px solid #151515;
+		padding: 4.5rem 0 3rem;
+		margin-top: 5rem;
 	}
 
 	.footer-container {
 		display: flex;
 		flex-direction: column;
-		gap: 3rem;
+		gap: 2.5rem;
 	}
 
 	.footer-top {
 		display: grid;
 		grid-template-columns: 1.4fr 1fr;
-		gap: 3.5rem;
+		gap: 4rem;
 		align-items: start;
 	}
 
 	.footer-brand {
-		max-width: 580px;
+		max-width: 540px;
+	}
+
+	.footer-logo {
+		display: inline-flex;
+		align-items: baseline;
+		line-height: 1;
+		text-decoration: none;
+	}
+
+	.footer-wordmark {
+		font-family: var(--font-sans);
+		font-size: 2rem;
+		font-weight: 900;
+		letter-spacing: -0.04em;
+		color: #F6F5F1;
+		text-transform: uppercase;
+	}
+
+	.footer-dot {
+		color: #6C8EAE;
+		font-family: var(--font-serif);
+		font-size: 2.2rem;
+		font-weight: 700;
+		margin-left: 1px;
+	}
+
+	.footer-tagline {
+		display: block;
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 600;
+		text-transform: uppercase;
+		letter-spacing: 0.16em;
+		color: #A5A39D;
+		margin-top: 0.25rem;
 	}
 
 	.footer-desc {
-		margin-top: 1rem;
+		margin-top: 1.25rem;
 		font-size: 0.925rem;
-		color: var(--text-muted);
+		color: #A5A39D;
 		line-height: 1.7;
 	}
 
-	.footer-quote-box {
-		background: var(--bg-surface);
-		border: 1px solid var(--border-gold);
+	.footer-manifesto {
+		background: #1E1E1E;
+		border-left: 3px solid var(--accent-navy);
 		padding: 1.75rem;
-		border-radius: 2px;
-		position: relative;
 	}
 
-	.quote-tag {
+	.manifesto-tag {
+		font-family: var(--font-sans);
 		font-size: 0.65rem;
-		font-weight: 700;
-		letter-spacing: 0.2em;
-		color: var(--gold-primary);
-		margin-bottom: 0.5rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		color: #6C8EAE;
+		margin-bottom: 0.6rem;
 		display: block;
 	}
 
-	.quote-text {
+	.manifesto-quote {
 		font-family: var(--font-serif);
 		font-style: italic;
-		font-size: 1.05rem;
-		color: var(--text-secondary);
+		font-size: 1.15rem;
+		color: #E9E7E0;
 		line-height: 1.5;
 	}
 
 	.footer-divider {
 		height: 1px;
-		background-color: var(--border-color);
+		background-color: rgba(233, 231, 224, 0.12);
 		width: 100%;
 	}
 
@@ -307,8 +390,8 @@ const ogImage = resolvedImage.startsWith('http')
 		align-items: center;
 		flex-wrap: wrap;
 		gap: 1.5rem;
-		font-size: 0.8rem;
-		color: var(--text-muted);
+		font-size: 0.78rem;
+		color: #7D7B75;
 	}
 
 	.footer-links {
@@ -318,26 +401,34 @@ const ogImage = resolvedImage.startsWith('http')
 	}
 
 	.footer-link {
-		color: var(--text-secondary);
-		letter-spacing: 0.05em;
+		color: #A5A39D;
+		font-weight: 500;
 	}
 
 	.footer-link:hover {
-		color: var(--gold-primary);
+		color: #F6F5F1;
 	}
 
 	@media (max-width: 860px) {
-		.footer-top {
-			grid-template-columns: 1fr;
-			gap: 2rem;
+		.ticker-right {
+			display: none;
 		}
 
-		.nav {
+		.masthead-container {
+			flex-direction: column;
+			align-items: flex-start;
 			gap: 1.25rem;
 		}
 
-		.search-nav-btn span {
-			display: none;
+		.nav {
+			width: 100%;
+			justify-content: space-between;
+			gap: 1rem;
+		}
+
+		.footer-top {
+			grid-template-columns: 1fr;
+			gap: 2rem;
 		}
 
 		.footer-bottom {
@@ -346,7 +437,7 @@ const ogImage = resolvedImage.startsWith('http')
 		}
 
 		.footer-links {
-			gap: 1.25rem;
+			gap: 1.2rem;
 		}
 	}
 </style>

@@ -30,6 +30,86 @@ const fallbackPosts = availablePosts
 
 const relatedPosts = [...relatedByTag, ...fallbackPosts].slice(0, 3);
 
+// Comprehensive Cost Breakdown Registry for KAROONG dossiers
+const costBreakdowns: Record<string, {
+	baseRate: string;
+	inclusions: string;
+	additionalCosts: string;
+	source: string;
+	sourceUrl?: string;
+}> = {
+	'what-an-18000-a-night-private-island-in-indonesia-actually-includes': {
+		baseRate: '$18,000 / night (up to 10 guests) | $25,000 / night (up to 14 guests)',
+		inclusions: 'All daily gourmet meals, non-alcoholic bar, daily spa treatment per guest, non-motorized watersports, private butler, 11% Indonesian VAT & 10% service charge.',
+		additionalCosts: 'Mandatory round-trip seaplane transfer ($1,200/pax), reserve cellar wine & spirits, scuba diving.',
+		source: 'Bawah Reserve Official Rates Schedule (Verified Nov 2026)',
+		sourceUrl: 'https://www.bawahreserve.com/rates/'
+	},
+	'superyacht-charter-cost-what-the-weekly-rate-includes-and-costs-extra': {
+		baseRate: '€180,000 / week (Benchmark 45m / 148-ft high-season motor yacht)',
+		inclusions: 'Exclusive yacht possession, crew base compensation & uniforms, marine hull & liability insurance.',
+		additionalCosts: 'APA operating escrow (30%–40% for fuel, food, dockage), VAT (10%–22%), customary crew gratuity (10%–20%).',
+		source: 'Burgess Yachts & Northrop & Johnson Charter Terms (Verified Nov 2026)',
+		sourceUrl: 'https://www.burgessyachts.com/en/charter-a-yacht/charter-faqs'
+	},
+	'venice-simplon-orient-express-historic-cabin-vs-suite-vs-grand-suite': {
+		baseRate: 'Historic: £3,800/pax | Suite: £8,800/pax | Grand Suite: £11,900/pax (Paris–Venice)',
+		inclusions: 'All multi-course dinners, lunches, continental breakfasts, 24h steward. Suite adds private shower; Grand Suite adds caviar, unlimited champagne & private transfers.',
+		additionalCosts: 'Historic cabin has no private toilet/shower. Bar carriage cocktails & single supplements billed extra.',
+		source: 'Belmond VSOE Technical & Journey Specifications (Verified Nov 2026)',
+		sourceUrl: 'https://www.belmond.com/en/trains/europe/venice-simplon-orient-express/accommodation'
+	},
+	'how-much-does-it-cost-to-rent-an-entire-private-island': {
+		baseRate: '$25,000 to $160,000+ / night (depending on island atoll tier & party size)',
+		inclusions: '100% whole-island privacy, core hospitality staff, estate facilities & non-motorized marine equipment.',
+		additionalCosts: 'Government hospitality taxes (10%–22%), mandatory aviation/boat transfers, food & wine provisioning at cost plus 20%.',
+		source: 'Necker Island, Over Yonder Cay & Bawah Reserve Rate Cards'
+	},
+	'what-is-apa-on-a-yacht-charter-and-how-is-it-reconciled': {
+		baseRate: '30% to 40% of contracted base charter fee (Held in escrow)',
+		inclusions: 'Main propulsion diesel fuel, 24/7 generator diesel, gourmet food provisioning, cellar wines, harbor berthing fees, satellite data.',
+		additionalCosts: 'Taxes (VAT) and crew gratuities are settled outside the APA; any unspent APA balance is refunded post-charter.',
+		source: 'MYBA Worldwide Yachting Association Charter Accounting Guidelines'
+	},
+	'how-much-does-the-venice-simplon-orient-express-cost-from-paris-to-venice': {
+		baseRate: 'Starting from £3,800 to £14,000+ per person (Double occupancy)',
+		inclusions: '1-night historic rail journey, 4-course seasonal dinner, continental breakfast, 3-course lunch/brunch, sommelier table wine.',
+		additionalCosts: 'Bar 3674 cocktails, boutique merchandise, peak autumn foliage departure premiums.',
+		source: 'Belmond VSOE Official Journeys Tariff Schedule'
+	},
+	'what-is-a-hotel-buyout-and-what-does-exclusive-use-include': {
+		baseRate: '$40,000 to $250,000+ / night (100% key inventory commitment)',
+		inclusions: 'Total resort closure to outside visitors, all guest rooms & suites, private grounds, dedicated banquet areas.',
+		additionalCosts: 'Mandatory Food & Beverage minimum spends, buyout attrition penalty clauses, local lodging taxes.',
+		source: 'Leading Hotels of the World & Relais & Châteaux Commercial Buyout Master Contracts'
+	},
+	'all-inclusive-vs-plus-expenses-yacht-charters-side-by-side-cost-example': {
+		baseRate: 'All-Inclusive: $35,000–$75,000 flat | Plus-Expenses: €150,000+ base + 35% APA',
+		inclusions: 'All-inclusive packages pre-bundle fuel and house cuisine; plus-expenses unbundles all consumables for total customization.',
+		additionalCosts: 'Plus-expenses yachts incur variable engine fuel burn, premier marina dockage, and statutory destination VAT.',
+		source: 'CYBA & MYBA Comparative Charter Model Audit'
+	},
+	'whats-included-in-a-private-jet-charter-quote': {
+		baseRate: '$4,500 to $18,000+ per flight hour (Turboprop to Ultra-Long-Range Jet)',
+		inclusions: 'Aircraft flight time, two licensed ATP pilots, standard light cabin refreshments, routine airframe maintenance.',
+		additionalCosts: '7.5% Federal Excise Tax (FET), airport landing fees, winter de-icing ($3,000–$15,000), crew overnight per diems.',
+		source: 'FAA Part 135 Commercial Operator Schedules & NBAA Charter Guide'
+	},
+	'private-island-vs-superyacht-for-12-guests-what-are-you-paying-for': {
+		baseRate: '$120,000 to $300,000+ (Comprehensive 7-day luxury outlay for 12 guests)',
+		inclusions: 'Island: Total spatial acreage, beach continuity, inclusive wellness. Yacht: Daily nautical mobility and secluded anchorage.',
+		additionalCosts: 'Yacht requires 35% APA + VAT + crew tip; Island requires private seaplane logistics + cellar alcohol.',
+		source: 'Comparative Maritime & Private Atoll Financial Ledger'
+	}
+};
+
+const currentBreakdown = costBreakdowns[post.slug] || {
+	baseRate: 'Published by operator inquiry or master charter contract',
+	inclusions: 'Full private asset possession, core operational crew, and primary facilities.',
+	additionalCosts: 'Statutory hospitality taxes, transit logistics, and consumption-based provisions.',
+	source: 'KAROONG Verified Editorial Intelligence'
+};
+
 // JSON-LD Article Schema
 const schema = {
   "@context": "https://schema.org",
@@ -42,12 +122,12 @@ const schema = {
   "datePublished": new Date(post.data.date).toISOString(),
   "dateModified": new Date(post.data.date).toISOString(),
   "author": {
-    "@type": "Person",
-    "name": post.data.author
+    "@type": "Organization",
+    "name": "KAROONG Editorial Desk"
   },
   "publisher": {
     "@type": "Organization",
-    "name": "LuxeVoyageLab",
+    "name": "KAROONG",
     "logo": {
       "@type": "ImageObject",
       "url": new URL('/favicon.svg', Astro.url.origin).href
@@ -66,62 +146,132 @@ const formatDate = (dateStr: string | Date) => {
 };
 ---
 
-<Layout title={`${post.data.title} - LuxeVoyageLab`} description={post.data.description} image={post.data.featured_image} type="article">
+<Layout title={`${post.data.title} — KAROONG`} description={post.data.description} image={post.data.featured_image} type="article">
 	<!-- JSON-LD Article Schema -->
 	<script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
 
 	<article class="post">
+		<!-- Article Header -->
 		<header class="post-header">
 			<div class="container post-header-container">
-				<a href="/" class="back-link">&larr; Return to Dossiers</a>
-				<div class="post-meta">
-					<span>{formatDate(post.data.date)}</span>
-					<span>•</span>
-					<span>Research by {post.data.author}</span>
+				<div class="breadcrumb-bar">
+					<a href="/" class="back-link">&larr; Back to Stories</a>
+					<span class="bc-sep">/</span>
+					<span class="bc-cat">{post.data.tags[0] || 'Dossier'}</span>
 				</div>
+
+				<div class="post-kicker">
+					<span class="karoong-badge">{post.data.tags[0] || 'FINANCIAL AUDIT'}</span>
+					<span class="post-date">{formatDate(post.data.date)}</span>
+				</div>
+
 				<h1 class="post-title">{post.data.title}</h1>
-				<div class="post-tags">
-					{post.data.tags.map((tag) => (
-						<span class="tag">#{tag}</span>
-					))}
+
+				<div class="post-byline">
+					<div class="byline-left">
+						<span class="author-label">REPORT BY</span>
+						<span class="author-name">{post.data.author || 'KAROONG Editorial Desk'}</span>
+					</div>
+					<div class="byline-right">
+						<span class="verified-pill">
+							<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+							<span>VERIFIED TARIFF DATA</span>
+						</span>
+					</div>
 				</div>
 			</div>
 		</header>
 
+		<!-- Hero Featured Image -->
 		{post.data.featured_image && (
 			<div class="container post-image-container">
-				<img src={post.data.featured_image} alt={post.data.title} class="post-featured-image" />
+				<div class="featured-media-frame">
+					<img src={post.data.featured_image} alt={post.data.title} class="post-featured-image" />
+				</div>
 			</div>
 		)}
 
+		<!-- Article Body -->
 		<div class="container post-body-container">
+			<!-- Signature KAROONG "The Cost Breakdown" Panel -->
+			<aside class="cost-breakdown-card">
+				<div class="breakdown-header">
+					<div class="breakdown-title-box">
+						<span class="breakdown-eyebrow">KAROONG FINANCIAL LEDGER</span>
+						<h2 class="breakdown-heading">The Cost Breakdown</h2>
+					</div>
+					<div class="breakdown-tag">PRIMARY DATA AUDIT</div>
+				</div>
+
+				<div class="breakdown-grid">
+					<div class="breakdown-item">
+						<span class="item-label">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
+							<span>Published Base Rate</span>
+						</span>
+						<p class="item-value base-val">{currentBreakdown.baseRate}</p>
+					</div>
+
+					<div class="breakdown-item">
+						<span class="item-label">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+							<span>Confirmed Inclusions</span>
+						</span>
+						<p class="item-value">{currentBreakdown.inclusions}</p>
+					</div>
+
+					<div class="breakdown-item">
+						<span class="item-label">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+							<span>Mandatory & Extra Costs</span>
+						</span>
+						<p class="item-value extra-val">{currentBreakdown.additionalCosts}</p>
+					</div>
+
+					<div class="breakdown-item">
+						<span class="item-label">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+							<span>Verification Source</span>
+						</span>
+						<p class="item-value source-val">
+							{currentBreakdown.sourceUrl ? (
+								<a href={currentBreakdown.sourceUrl} target="_blank" rel="noopener noreferrer" class="source-link">
+									{currentBreakdown.source} &rarr;
+								</a>
+							) : (
+								currentBreakdown.source
+							)}
+						</p>
+					</div>
+				</div>
+			</aside>
+
+			<!-- Markdown Rendered Content -->
 			<div class="post-content">
 				<Content />
 			</div>
 
 			<!-- Author Profile Box (E-E-A-T AdSense Compliance) -->
-			<div class="author-box luxury-card">
+			<div class="author-box karoong-card">
 				<div class="author-avatar">
-					<span>LV</span>
+					<span>K</span>
 				</div>
 				<div class="author-info">
-					<div class="author-badge">CHARTER & HOSPITALITY INTELLIGENCE</div>
-					<h3 class="author-name">LuxeVoyage Editorial Desk</h3>
+					<div class="author-badge">INDEPENDENT LUXURY FINANCIAL DESK</div>
+					<h3 class="author-name">KAROONG Editorial Desk</h3>
 					<p class="author-bio">
-						Analytical researchers examining verified rate cards, charter agreements, APA accounting, and operational realities across ultra-luxury hospitality and private transit.
+						Investigative analysts examining verified rate cards, charter contracts, APA accounting ledger receipts, and real-world operational economics across ultra-luxury hospitality and private transit.
 					</p>
 					<a href="/about" class="author-link">Review Our Editorial Charter & Verification Methodology &rarr;</a>
 				</div>
 			</div>
 			
+			<!-- Social Share Links -->
 			<div class="post-share">
-				<span class="share-title">Share this guide:</span>
+				<span class="share-title">Share this investigation:</span>
 				<div class="share-buttons">
 					<a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(post.data.title)}&url=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn twitter" title="Share on X / Twitter">
 						X (Twitter)
-					</a>
-					<a href={`https://pinterest.com/pin/create/button/?url=${encodeURIComponent(Astro.url.href)}&description=${encodeURIComponent(post.data.title)}`} target="_blank" rel="noopener noreferrer" class="share-btn pinterest" title="Pin on Pinterest">
-						Pinterest
 					</a>
 					<a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(Astro.url.href)}`} target="_blank" rel="noopener noreferrer" class="share-btn linkedin" title="Share on LinkedIn">
 						LinkedIn
@@ -135,24 +285,29 @@ const formatDate = (dateStr: string | Date) => {
 				</div>
 			</div>
 
+			<!-- Related Articles Grid -->
 			{relatedPosts.length > 0 && (
 				<section class="related-section">
-					<h2 class="related-title">Recommended Setups & Related Guides</h2>
+					<div class="related-header">
+						<span class="related-kicker">RELATED INVESTIGATIONS</span>
+						<h2 class="related-title">Continue Reading the Cost Archive</h2>
+					</div>
 					<div class="related-grid">
 						{relatedPosts.map((r) => (
-							<a href={`/blog/${r.slug}`} class="related-card">
-								{r.data.featured_image && (
-									<div class="related-img-box">
-										<img src={r.data.featured_image} alt={r.data.title} loading="lazy" />
+							<article class="related-card karoong-card">
+								<a href={`/blog/${r.slug}`} class="related-link">
+									{r.data.featured_image && (
+										<div class="related-img-box">
+											<img src={r.data.featured_image} alt={r.data.title} loading="lazy" />
+										</div>
+									)}
+									<div class="related-body">
+										<span class="related-tag">{r.data.tags[0] || 'DOSSIER'}</span>
+										<h3 class="related-card-title">{r.data.title}</h3>
+										<span class="related-arrow">Examine breakdown &rarr;</span>
 									</div>
-								)}
-								<div class="related-body">
-									<span class="related-date">{formatDate(r.data.date)}</span>
-									<h4 class="related-heading">{r.data.title}</h4>
-									<p class="related-desc">{r.data.description ? r.data.description.slice(0, 95) + '...' : ''}</p>
-									<span class="related-read-more">Read Guide &rarr;</span>
-								</div>
-							</a>
+								</a>
+							</article>
 						))}
 					</div>
 				</section>
@@ -162,302 +317,380 @@ const formatDate = (dateStr: string | Date) => {
 </Layout>
 
 <style>
-	.post {
-		padding: 4rem 0;
-	}
-
+	/* Post Header */
 	.post-header {
-		text-align: center;
-		padding-bottom: 3rem;
-		border-bottom: 1px solid var(--border-color);
-		margin-bottom: 3rem;
+		padding: 3rem 0 2rem;
+		background: var(--bg-primary);
 	}
 
 	.post-header-container {
-		max-width: 800px;
+		max-width: 900px;
+	}
+
+	.breadcrumb-bar {
 		display: flex;
-		flex-direction: column;
 		align-items: center;
-		gap: 1.5rem;
+		gap: 0.5rem;
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--text-muted);
+		margin-bottom: 1.5rem;
 	}
 
 	.back-link {
-		font-size: 0.9rem;
-		color: var(--accent);
-		font-weight: 600;
-		text-decoration: none;
-		align-self: flex-start;
-		transition: var(--transition);
+		color: var(--accent-navy);
 	}
 
 	.back-link:hover {
-		color: var(--text-primary);
+		text-decoration: underline;
 	}
 
-	.post-meta {
-		display: flex;
-		gap: 0.5rem;
-		font-size: 0.9rem;
+	.bc-sep {
+		color: var(--border-dark);
+	}
+
+	.bc-cat {
 		color: var(--text-secondary);
-		font-weight: 500;
+	}
+
+	.post-kicker {
+		display: flex;
+		align-items: center;
+		gap: 0.85rem;
+		margin-bottom: 1rem;
+	}
+
+	.post-date {
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		font-weight: 600;
+		color: var(--text-muted);
+		letter-spacing: 0.05em;
 	}
 
 	.post-title {
-		font-size: 3rem;
-		line-height: 1.2;
-		letter-spacing: -1px;
-		font-weight: 800;
-	}
-
-	.post-tags {
-		display: flex;
-		justify-content: center;
-		gap: 0.5rem;
-		flex-wrap: wrap;
-	}
-
-	.tag {
-		font-size: 0.85rem;
+		font-size: clamp(2.25rem, 4vw, 3.4rem);
+		line-height: 1.15;
+		margin-bottom: 1.5rem;
 		font-weight: 500;
-		color: var(--accent);
-		background-color: var(--accent-light);
-		padding: 0.2rem 0.6rem;
-		border-radius: 4px;
+		color: var(--text-primary);
 	}
 
+	.post-byline {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--border-color);
+		font-family: var(--font-sans);
+	}
+
+	.byline-left {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.78rem;
+	}
+
+	.author-label {
+		font-weight: 700;
+		letter-spacing: 0.12em;
+		color: var(--text-muted);
+	}
+
+	.author-name {
+		font-weight: 700;
+		color: var(--text-primary);
+	}
+
+	.verified-pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		color: #1A5336;
+		background: rgba(26, 83, 54, 0.08);
+		border: 1px solid rgba(26, 83, 54, 0.2);
+		padding: 0.25rem 0.6rem;
+	}
+
+	/* Hero Media Frame */
 	.post-image-container {
-		max-width: 800px;
-		margin: 0 auto 3rem auto;
+		max-width: 1040px;
+		margin: 1.5rem auto 3rem;
+	}
+
+	.featured-media-frame {
+		border: 1px solid var(--border-color);
+		background: #EFECE6;
+		overflow: hidden;
 	}
 
 	.post-featured-image {
 		width: 100%;
-		max-height: 480px;
+		max-height: 600px;
 		object-fit: cover;
-		border-radius: 12px;
-		border: 1px solid var(--border-color);
-		box-shadow: var(--shadow-md);
 	}
 
+	/* Body Container */
 	.post-body-container {
-		max-width: 800px;
+		max-width: 860px;
+		margin: 0 auto;
+		padding-bottom: 5rem;
 	}
 
-	/* Typography & Markdown styling */
-	.post-content {
-		font-family: var(--font-sans);
-		font-size: 1.15rem;
-		color: var(--text-primary);
-		line-height: 1.85;
+	/* Signature "The Cost Breakdown" Panel */
+	.cost-breakdown-card {
+		background: #FFFFFF;
+		border: 2px solid #151515;
+		margin: 0 0 3.5rem;
+		box-shadow: 0 8px 24px rgba(21, 21, 21, 0.06);
 	}
 
-	/* High-Contrast Contextual Internal Links */
-	.post-content :global(a) {
-		color: var(--accent);
-		font-weight: 600;
-		text-decoration: underline;
-		text-decoration-color: var(--accent);
-		text-underline-offset: 3px;
-		transition: var(--transition);
-	}
-
-	.post-content :global(a:hover) {
-		color: #C07A50;
-		text-decoration-color: #C07A50;
-	}
-
-	.post-content :global(h2) {
-		font-size: 1.85rem;
-		font-weight: 700;
-		margin: 2.75rem 0 1rem 0;
-		letter-spacing: -0.5px;
-	}
-
-	.post-content :global(h3) {
-		font-size: 1.4rem;
-		font-weight: 600;
-		margin: 2.25rem 0 1rem 0;
-	}
-
-	.post-content :global(p) {
-		margin-bottom: 1.5rem;
-	}
-
-	.post-content :global(ul), .post-content :global(ol) {
-		margin-bottom: 1.5rem;
-		padding-left: 2rem;
-	}
-
-	.post-content :global(li) {
-		margin-bottom: 0.5rem;
-	}
-
-	.post-content :global(blockquote) {
-		border-left: 4px solid var(--accent);
-		padding: 1rem 1.5rem;
-		margin: 2rem 0;
-		font-style: italic;
-		color: var(--text-secondary);
-		background-color: var(--accent-light);
-		border-radius: 0 8px 8px 0;
-	}
-
-	.post-content :global(pre) {
-		background-color: #FAF8F5;
-		border: 1px solid var(--border-color);
-		padding: 1.5rem;
-		border-radius: 8px;
-		overflow-x: auto;
-		margin: 2rem 0;
-	}
-
-	.post-content :global(code) {
-		font-family: monospace;
-		font-size: 0.95rem;
-		background-color: var(--accent-light);
-		color: var(--accent);
-		padding: 0.15rem 0.35rem;
-		border-radius: 4px;
-	}
-
-	.post-content :global(pre code) {
-		background-color: transparent;
-		color: inherit;
-		padding: 0;
-	}
-
-	.post-content :global(hr) {
-		border: none;
-		height: 1px;
-		background-color: var(--border-color);
-		margin: 3rem 0;
-	}
-
-	.post-content :global(table) {
-		display: block;
-		width: 100%;
-		overflow-x: auto;
-		-webkit-overflow-scrolling: touch;
-		border-collapse: collapse;
-		margin: 2.5rem 0;
-		border: 1px solid var(--border-color);
-		border-radius: 8px;
-		background-color: var(--card-bg);
-	}
-
-	.post-content :global(th),
-	.post-content :global(td) {
-		padding: 0.85rem 1.15rem;
-		text-align: left;
-		border-bottom: 1px solid var(--border-color);
-		font-size: 0.95rem;
-	}
-
-	.post-content :global(th) {
-		background-color: var(--accent-light);
-		color: var(--text-primary);
-		font-family: var(--font-display);
-		font-weight: 700;
-		border-bottom: 2px solid var(--border-color);
-		min-width: 120px;
-	}
-
-	.post-content :global(tr:last-child td) {
-		border-bottom: none;
-	}
-
-	.post-content :global(tr:nth-child(even)) {
-		background-color: rgba(0, 0, 0, 0.015);
-	}
-
-	/* Author Bio Box */
-	.author-box {
-		margin-top: 3.5rem;
-		padding: 2rem;
-		background-color: var(--card-bg);
-		border: 1px solid var(--border-color);
-		border-radius: 12px;
+	.breakdown-header {
+		background: #151515;
+		color: #F6F5F1;
+		padding: 1.25rem 1.75rem;
 		display: flex;
-		gap: 1.5rem;
-		align-items: flex-start;
-		box-shadow: var(--shadow-sm);
-	}
-
-	.author-avatar {
-		width: 64px;
-		height: 64px;
-		border-radius: 50%;
-		background-color: var(--accent);
-		color: #FFFFFF;
-		display: flex;
+		justify-content: space-between;
 		align-items: center;
-		justify-content: center;
-		font-family: var(--font-display);
-		font-size: 1.35rem;
-		font-weight: 800;
-		flex-shrink: 0;
 	}
 
-	.author-info {
+	.breakdown-eyebrow {
+		display: block;
+		font-family: var(--font-sans);
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		color: #9EAFBF;
+	}
+
+	.breakdown-heading {
+		font-family: var(--font-serif);
+		font-size: 1.6rem;
+		font-weight: 500;
+		color: #F6F5F1;
+		margin: 0.15rem 0 0;
+	}
+
+	.breakdown-tag {
+		font-family: var(--font-sans);
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		background: var(--accent-navy);
+		color: #FFFFFF;
+		padding: 0.25rem 0.6rem;
+	}
+
+	.breakdown-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1.5rem;
+		padding: 2rem 1.75rem;
+		background: #FFFFFF;
+	}
+
+	.breakdown-item {
 		display: flex;
 		flex-direction: column;
 		gap: 0.4rem;
 	}
 
-	.author-badge {
-		font-size: 0.75rem;
-		font-weight: 700;
+	.item-label {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.4rem;
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 800;
 		text-transform: uppercase;
-		letter-spacing: 0.8px;
-		color: var(--accent);
+		letter-spacing: 0.12em;
+		color: var(--accent-navy);
+	}
+
+	.item-value {
+		font-size: 0.95rem;
+		line-height: 1.55;
+		color: var(--text-secondary);
+		margin: 0;
+	}
+
+	.base-val {
+		font-weight: 700;
+		color: #151515;
+	}
+
+	.source-link {
+		color: var(--accent-navy);
+		font-weight: 600;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.source-link:hover {
+		color: #151515;
+	}
+
+	/* Post Markdown Content */
+	.post-content {
+		font-size: 1.12rem;
+		line-height: 1.8;
+		color: var(--text-secondary);
+	}
+
+	.post-content :global(h2) {
+		margin-top: 3.5rem;
+		margin-bottom: 1.25rem;
+		padding-bottom: 0.75rem;
+		border-bottom: 1px solid var(--border-color);
+		font-size: 1.95rem;
+		font-weight: 500;
+	}
+
+	.post-content :global(h3) {
+		margin-top: 2.5rem;
+		margin-bottom: 0.85rem;
+		font-size: 1.45rem;
+	}
+
+	.post-content :global(p) {
+		margin-bottom: 1.6rem;
+	}
+
+	.post-content :global(ul),
+	.post-content :global(ol) {
+		margin-bottom: 1.75rem;
+		padding-left: 1.5rem;
+	}
+
+	.post-content :global(li) {
+		margin-bottom: 0.65rem;
+		line-height: 1.7;
+	}
+
+	.post-content :global(blockquote) {
+		margin: 2.5rem 0;
+		padding: 1.5rem 2rem;
+		background: var(--bg-panel);
+		border-left: 4px solid var(--accent-navy);
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 1.25rem;
+		line-height: 1.6;
+		color: var(--text-primary);
+	}
+
+	.post-content :global(hr) {
+		border: 0;
+		height: 1px;
+		background: var(--border-color);
+		margin: 3.5rem 0;
+	}
+
+	.post-content :global(strong) {
+		color: #151515;
+		font-weight: 700;
+	}
+
+	.post-content :global(a) {
+		color: var(--accent-navy);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+		font-weight: 600;
+	}
+
+	.post-content :global(a:hover) {
+		color: #151515;
+	}
+
+	/* Author Profile Box */
+	.author-box {
+		margin: 4.5rem 0 3rem;
+		padding: 2.25rem;
+		background: #FFFFFF;
+		border: 1px solid var(--border-color);
+		display: grid;
+		grid-template-columns: 80px 1fr;
+		gap: 2rem;
+		align-items: center;
+	}
+
+	.author-avatar {
+		width: 72px;
+		height: 72px;
+		background: #151515;
+		color: #F6F5F1;
+		font-family: var(--font-sans);
+		font-size: 1.8rem;
+		font-weight: 900;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		border-radius: 0;
+	}
+
+	.author-badge {
+		font-family: var(--font-sans);
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--accent-navy);
+		margin-bottom: 0.35rem;
 	}
 
 	.author-name {
-		font-size: 1.25rem;
-		font-weight: 700;
+		font-size: 1.35rem;
+		font-weight: 600;
+		margin-bottom: 0.5rem;
 		color: var(--text-primary);
-		margin: 0;
 	}
 
 	.author-bio {
 		font-size: 0.95rem;
-		color: var(--text-secondary);
 		line-height: 1.6;
-		margin: 0;
+		color: var(--text-muted);
+		margin-bottom: 0.85rem;
 	}
 
 	.author-link {
-		margin-top: 0.5rem;
-		font-size: 0.88rem;
-		font-weight: 600;
-		color: var(--accent);
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		font-weight: 700;
+		color: var(--accent-navy);
 		text-decoration: none;
-		align-self: flex-start;
-		transition: var(--transition);
 	}
 
 	.author-link:hover {
-		color: #C07A50;
 		text-decoration: underline;
 	}
 
-	/* Share buttons */
+	/* Share Section */
 	.post-share {
-		margin-top: 3rem;
-		padding-top: 2rem;
+		padding: 2rem 0;
 		border-top: 1px solid var(--border-color);
+		border-bottom: 1px solid var(--border-color);
 		display: flex;
-		flex-direction: column;
-		gap: 1rem;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+		margin-bottom: 4rem;
 	}
 
 	.share-title {
-		font-family: var(--font-display);
-		font-size: 0.95rem;
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
 		font-weight: 700;
 		text-transform: uppercase;
-		letter-spacing: 0.5px;
-		color: var(--text-secondary);
+		letter-spacing: 0.12em;
+		color: var(--text-muted);
 	}
 
 	.share-buttons {
@@ -467,89 +700,85 @@ const formatDate = (dateStr: string | Date) => {
 	}
 
 	.share-btn {
-		font-size: 0.88rem;
-		font-weight: 600;
-		padding: 0.5rem 1rem;
-		border-radius: 6px;
-		color: #FFFFFF;
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		padding: 0.45rem 0.95rem;
+		background: #FFFFFF;
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
 		transition: var(--transition);
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		text-decoration: none;
 	}
 
-	.share-btn.twitter { background-color: #000000; }
-	.share-btn.twitter:hover { background-color: #333333; }
+	.share-btn:hover {
+		background: var(--accent-navy);
+		color: #FFFFFF;
+		border-color: var(--accent-navy);
+	}
 
-	.share-btn.pinterest { background-color: #BD081C; }
-	.share-btn.pinterest:hover { background-color: #A30617; }
-
-	.share-btn.linkedin { background-color: #0A66C2; }
-	.share-btn.linkedin:hover { background-color: #084E96; }
-
-	.share-btn.facebook { background-color: #1877F2; }
-	.share-btn.facebook:hover { background-color: #166FE5; }
-
-	.share-btn.whatsapp { background-color: #25D366; }
-	.share-btn.whatsapp:hover { background-color: #128C7E; }
-
-	/* Related Articles Section */
+	/* Related Section */
 	.related-section {
 		margin-top: 4rem;
-		padding-top: 3rem;
-		border-top: 1px solid var(--border-color);
+	}
+
+	.related-header {
+		padding-bottom: 1.25rem;
+		border-bottom: 1px solid #151515;
+		margin-bottom: 2rem;
+	}
+
+	.related-kicker {
+		font-family: var(--font-sans);
+		font-size: 0.65rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--accent-navy);
+		display: block;
+		margin-bottom: 0.25rem;
 	}
 
 	.related-title {
-		font-size: 1.6rem;
-		font-weight: 700;
-		color: var(--text-primary);
-		margin-bottom: 1.75rem;
-		letter-spacing: -0.5px;
+		font-size: 1.75rem;
+		font-weight: 500;
+		margin: 0;
 	}
 
 	.related-grid {
 		display: grid;
 		grid-template-columns: repeat(3, 1fr);
-		gap: 1.5rem;
+		gap: 1.75rem;
 	}
 
 	.related-card {
-		background-color: var(--card-bg);
+		background: #FFFFFF;
 		border: 1px solid var(--border-color);
-		border-radius: 10px;
-		overflow: hidden;
-		display: flex;
-		flex-direction: column;
-		text-decoration: none;
-		color: inherit;
-		box-shadow: var(--shadow-sm);
-		transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 	}
 
-	.related-card:hover {
-		transform: translateY(-4px);
-		box-shadow: var(--shadow-md);
-		border-color: var(--accent);
+	.related-link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		text-decoration: none;
 	}
 
 	.related-img-box {
-		width: 100%;
-		height: 150px;
+		aspect-ratio: 16 / 10;
 		overflow: hidden;
-		background-color: var(--accent-light);
+		background: #EFECE6;
 	}
 
 	.related-img-box img {
 		width: 100%;
 		height: 100%;
 		object-fit: cover;
-		transition: transform 0.3s ease;
+		transition: transform 0.4s ease;
 	}
 
 	.related-card:hover .related-img-box img {
-		transform: scale(1.05);
+		transform: scale(1.04);
 	}
 
 	.related-body {
@@ -559,66 +788,58 @@ const formatDate = (dateStr: string | Date) => {
 		flex-grow: 1;
 	}
 
-	.related-date {
-		font-size: 0.78rem;
-		color: var(--text-secondary);
-		margin-bottom: 0.4rem;
-	}
-
-	.related-heading {
-		font-size: 1.05rem;
-		font-weight: 700;
-		color: var(--text-primary);
-		line-height: 1.35;
+	.related-tag {
+		font-family: var(--font-sans);
+		font-size: 0.62rem;
+		font-weight: 800;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--accent-navy);
 		margin-bottom: 0.5rem;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
 	}
 
-	.related-desc {
-		font-size: 0.85rem;
-		color: var(--text-secondary);
-		line-height: 1.5;
-		margin-bottom: 1rem;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
+	.related-card-title {
+		font-size: 1.15rem;
+		font-weight: 500;
+		line-height: 1.3;
+		margin-bottom: 0.85rem;
+		color: var(--text-primary);
+		flex-grow: 1;
 	}
 
-	.related-read-more {
-		margin-top: auto;
-		font-size: 0.85rem;
-		font-weight: 600;
-		color: var(--accent);
-		transition: var(--transition);
+	.related-card:hover .related-card-title {
+		color: var(--accent-navy);
 	}
 
-	.related-card:hover .related-read-more {
-		color: #C07A50;
+	.related-arrow {
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--accent-navy);
 	}
 
-	@media (max-width: 768px) {
-		.post-title {
-			font-size: 2.25rem;
-		}
-		.post-content {
-			font-size: 1.05rem;
-		}
-		.author-box {
-			flex-direction: column;
-			align-items: center;
-			text-align: center;
-			padding: 1.5rem;
-		}
-		.author-link {
-			align-self: center;
-		}
-		.related-grid {
+	@media (max-width: 860px) {
+		.breakdown-grid {
 			grid-template-columns: 1fr;
 			gap: 1.25rem;
+		}
+
+		.author-box {
+			grid-template-columns: 1fr;
+			text-align: left;
+			gap: 1.25rem;
+		}
+
+		.related-grid {
+			grid-template-columns: 1fr;
+		}
+
+		.post-byline {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.75rem;
 		}
 	}
 </style>

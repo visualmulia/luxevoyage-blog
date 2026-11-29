@@ -15,29 +15,29 @@ const searchIndex = posts.map((post) => ({
 ---
 
 <Layout 
-	title="Search Intelligence Dossiers - LuxeVoyageLab" 
-	description="Search our complete repository of verified rate cards, superyacht charters, private island buyouts, and luxury rail comparisons.">
+	title="Search the Cost Archive — KAROONG" 
+	description="Search our complete archive of verified rate cards, superyacht APA models, private island buyouts, and luxury sleeper train comparisons.">
 	
 	<!-- Search Hero -->
 	<section class="search-hero">
 		<div class="container hero-inner">
-			<span class="luxury-badge">INTELLIGENCE ARCHIVE</span>
-			<h1>Search LuxeVoyageLab</h1>
-			<p class="lead">Query verified rate cards, superyacht APA models, luxury sleeper train cabins, and private aviation dossiers.</p>
+			<span class="karoong-badge">FINANCIAL ARCHIVE</span>
+			<h1 class="search-title">Search KAROONG</h1>
+			<p class="search-subtitle">Query verified rate cards, superyacht APA accounting models, luxury sleeper train suites, and private aviation charter costs.</p>
 			
 			<div class="search-input-wrap">
-				<svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+				<svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
 				<input 
 					type="text" 
 					id="search-input" 
-					placeholder="Search queries (e.g. Orient Express, superyacht APA, Necker Island, private jet)..." 
+					placeholder="Search by topic (e.g. Orient Express, superyacht APA, private island, private jet)..." 
 					autocomplete="off"
 					autofocus 
 				/>
 				<button id="clear-search-btn" class="clear-btn" style="display: none;" title="Clear search">✕</button>
 			</div>
 			
-			<!-- Popular Tag Badges -->
+			<!-- Trending Tags -->
 			<div class="popular-tags">
 				<span class="tags-label">Trending topics:</span>
 				<button class="tag-pill" data-query="private island">#private island</button>
@@ -52,23 +52,24 @@ const searchIndex = posts.map((post) => ({
 	<section class="results-section">
 		<div class="container results-container">
 			<div id="results-meta" class="results-meta" style="display: none;">
-				<span id="results-count">0</span> guides found
+				<span id="results-count">0</span> investigations found
 			</div>
 
 			<div id="results-grid" class="results-grid"></div>
 
 			<!-- Initial empty state -->
 			<div id="empty-state" class="empty-state">
-				<div class="empty-icon">🔍</div>
-				<h3>Start Typing to Search</h3>
-				<p>Search across titles, descriptions, and topics in our complete workspace library.</p>
+				<div class="empty-icon">
+					<svg width="42" height="42" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+				</div>
+				<h3>Type to Query the Archive</h3>
+				<p>Search across verified rate schedules, contract line items, and expense audits.</p>
 			</div>
 
 			<!-- No Results Found State -->
 			<div id="not-found-state" class="empty-state" style="display: none;">
-				<div class="empty-icon">📂</div>
-				<h3>No Matching Guides Found</h3>
-				<p>Try different keywords or browse our full <a href="/sitemap">Topic Sitemap</a>.</p>
+				<h3>No Matching Investigations Found</h3>
+				<p>Try different keywords or explore our complete <a href="/sitemap">Topic Compendium</a>.</p>
 			</div>
 		</div>
 	</section>
@@ -123,14 +124,22 @@ const searchIndex = posts.map((post) => ({
 			}
 
 			notFoundState.style.display = 'none';
-			resultsGrid.innerHTML = matched.map(post => `
-				<article class="search-card">
-					<a href="/blog/${post.slug}" class="search-card-link">
-						<div class="search-card-body">
-							<span class="search-date">${formatDate(post.date)}</span>
-							<h3 class="search-title">${post.title}</h3>
-							<p class="search-desc">${post.description ? (post.description.slice(0, 110) + '...') : ''}</p>
-							<span class="search-read-link">Read Guide &rarr;</span>
+			resultsGrid.innerHTML = matched.map(item => `
+				<article class="search-card karoong-card">
+					<a href="/blog/${item.slug}" class="search-card-link">
+						${item.featured_image ? `
+							<div class="search-media">
+								<img src="${item.featured_image}" alt="${item.title}" loading="lazy" />
+							</div>
+						` : ''}
+						<div class="search-body">
+							<div class="search-meta">
+								<span class="search-date">${formatDate(item.date)}</span>
+								${item.tags[0] ? `<span class="search-tag">${item.tags[0]}</span>` : ''}
+							</div>
+							<h3 class="search-item-title">${item.title}</h3>
+							<p class="search-desc">${item.description ? item.description.slice(0, 140) + '...' : ''}</p>
+							<span class="search-read-link">Examine Breakdown &rarr;</span>
 						</div>
 					</a>
 				</article>
@@ -164,83 +173,82 @@ const searchIndex = posts.map((post) => ({
 
 <style>
 	.search-hero {
-		background-color: var(--card-bg);
+		background-color: var(--bg-primary);
 		border-bottom: 1px solid var(--border-color);
-		padding: 4.5rem 0 3.5rem 0;
+		padding: 4.5rem 0 3.5rem;
 		text-align: center;
 	}
+
 	.hero-inner {
-		max-width: 720px;
+		max-width: 780px;
 		margin: 0 auto;
 		display: flex;
 		flex-direction: column;
 		align-items: center;
 		gap: 1.25rem;
 	}
-	.badge {
-		font-size: 0.8rem;
-		font-weight: 700;
-		letter-spacing: 1.5px;
-		text-transform: uppercase;
-		color: var(--accent);
-		background-color: var(--accent-light);
-		padding: 0.35rem 0.9rem;
-		border-radius: 9999px;
-	}
-	.hero-inner h1 {
-		font-size: 2.75rem;
-		font-weight: 800;
-		letter-spacing: -1px;
+
+	.search-title {
+		font-size: clamp(2.25rem, 4vw, 3.25rem);
+		font-weight: 500;
 		color: var(--text-primary);
 		margin: 0;
 	}
-	.lead {
-		font-size: 1.1rem;
-		color: var(--text-secondary);
+
+	.search-subtitle {
+		font-size: 1.05rem;
+		color: var(--text-muted);
 		line-height: 1.6;
 		margin: 0;
+		max-width: 600px;
 	}
+
 	.search-input-wrap {
 		width: 100%;
-		max-width: 620px;
+		max-width: 660px;
 		position: relative;
 		margin-top: 1rem;
 		display: flex;
 		align-items: center;
 	}
+
 	.search-icon {
 		position: absolute;
 		left: 1.25rem;
-		color: var(--text-secondary);
+		color: var(--text-muted);
 		pointer-events: none;
 	}
+
 	#search-input {
 		width: 100%;
-		padding: 1.1rem 3.5rem 1.1rem 3.25rem;
-		font-size: 1.05rem;
-		border: 2px solid var(--border-color);
-		border-radius: 9999px;
-		background-color: var(--bg-color);
+		padding: 1.15rem 3.5rem 1.15rem 3.25rem;
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		border: 2px solid #151515;
+		border-radius: 0;
+		background-color: #FFFFFF;
 		color: var(--text-primary);
 		outline: none;
 		transition: var(--transition);
-		box-shadow: var(--shadow-sm);
+		box-shadow: 0 4px 16px rgba(21, 21, 21, 0.05);
 	}
+
 	#search-input:focus {
-		border-color: var(--accent);
-		background-color: var(--card-bg);
-		box-shadow: var(--shadow-md);
+		border-color: var(--accent-navy);
+		box-shadow: 0 6px 24px rgba(34, 59, 83, 0.12);
 	}
+
 	.clear-btn {
 		position: absolute;
 		right: 1.25rem;
 		background: none;
 		border: none;
 		font-size: 1.1rem;
-		color: var(--text-secondary);
+		color: var(--text-muted);
 		cursor: pointer;
 		padding: 0.25rem;
 	}
+
 	.popular-tags {
 		display: flex;
 		align-items: center;
@@ -249,88 +257,142 @@ const searchIndex = posts.map((post) => ({
 		justify-content: center;
 		margin-top: 0.5rem;
 	}
+
 	.tags-label {
-		font-size: 0.85rem;
-		color: var(--text-secondary);
-		font-weight: 600;
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
 	}
+
 	.tag-pill {
-		background-color: var(--accent-light);
-		color: var(--accent);
-		border: 1px solid transparent;
-		border-radius: 9999px;
-		padding: 0.25rem 0.75rem;
-		font-size: 0.82rem;
-		font-weight: 600;
+		background-color: #FFFFFF;
+		color: var(--text-primary);
+		border: 1px solid var(--border-color);
+		padding: 0.3rem 0.75rem;
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
 		cursor: pointer;
 		transition: var(--transition);
 	}
+
 	.tag-pill:hover {
-		background-color: var(--card-bg);
-		border-color: var(--accent);
+		background-color: var(--accent-navy);
+		color: #FFFFFF;
+		border-color: var(--accent-navy);
 	}
+
 	.results-section {
-		padding: 3.5rem 0 5rem 0;
+		padding: 3.5rem 0 5rem;
 	}
+
 	.results-container {
-		max-width: 900px;
+		max-width: 960px;
 		margin: 0 auto;
 	}
+
 	.results-meta {
-		font-size: 0.95rem;
-		color: var(--text-secondary);
-		margin-bottom: 1.75rem;
-		font-weight: 600;
+		font-family: var(--font-sans);
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		margin-bottom: 2rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
 	}
+
+	.results-meta span {
+		color: var(--accent-navy);
+	}
+
 	.results-grid {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 1.5rem;
+		gap: 1.75rem;
 	}
-	.search-card {
-		background-color: var(--card-bg);
+
+	:global(.search-card) {
+		background: #FFFFFF;
 		border: 1px solid var(--border-color);
-		border-radius: 12px;
-		box-shadow: var(--shadow-sm);
-		transition: var(--transition);
+		display: flex;
+		flex-direction: column;
 	}
-	.search-card:hover {
-		transform: translateY(-3px);
-		box-shadow: var(--shadow-md);
-		border-color: var(--accent);
-	}
-	.search-card-link {
-		padding: 1.5rem;
+
+	:global(.search-card-link) {
 		display: flex;
 		flex-direction: column;
 		height: 100%;
 		text-decoration: none;
 		color: inherit;
 	}
-	.search-date {
-		font-size: 0.8rem;
-		color: var(--text-secondary);
-		margin-bottom: 0.4rem;
+
+	:global(.search-media) {
+		aspect-ratio: 16 / 9;
+		overflow: hidden;
+		background: #EFECE6;
+		border-bottom: 1px solid var(--border-color);
 	}
-	.search-title {
-		font-size: 1.15rem;
-		font-weight: 700;
+
+	:global(.search-media img) {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	:global(.search-body) {
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+	}
+
+	:global(.search-meta) {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		margin-bottom: 0.75rem;
+		font-family: var(--font-sans);
+		font-size: 0.7rem;
+		color: var(--text-muted);
+	}
+
+	:global(.search-tag) {
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--accent-navy);
+	}
+
+	:global(.search-item-title) {
+		font-size: 1.25rem;
+		font-weight: 500;
+		line-height: 1.3;
+		margin-bottom: 0.65rem;
 		color: var(--text-primary);
-		line-height: 1.35;
-		margin-bottom: 0.5rem;
 	}
-	.search-desc {
+
+	:global(.search-desc) {
 		font-size: 0.9rem;
 		color: var(--text-secondary);
 		line-height: 1.6;
-		margin-bottom: 1rem;
+		margin-bottom: 1.25rem;
+		flex-grow: 1;
 	}
-	.search-read-link {
-		margin-top: auto;
-		font-size: 0.85rem;
-		font-weight: 600;
-		color: var(--accent);
+
+	:global(.search-read-link) {
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+		color: var(--accent-navy);
 	}
+
 	.empty-state {
 		display: flex;
 		flex-direction: column;
@@ -339,22 +401,33 @@ const searchIndex = posts.map((post) => ({
 		padding: 4.5rem 1rem;
 		text-align: center;
 		gap: 0.75rem;
+		color: var(--text-muted);
 	}
+
 	.empty-icon {
-		font-size: 2.75rem;
+		color: var(--accent-navy);
 		margin-bottom: 0.5rem;
 	}
+
 	.empty-state h3 {
-		font-size: 1.4rem;
+		font-size: 1.35rem;
 		color: var(--text-primary);
 		margin: 0;
 	}
+
 	.empty-state p {
 		font-size: 0.95rem;
-		color: var(--text-secondary);
-		max-width: 450px;
+		max-width: 480px;
 		margin: 0;
+		line-height: 1.6;
 	}
+
+	.empty-state a {
+		color: var(--accent-navy);
+		text-decoration: underline;
+		font-weight: 600;
+	}
+
 	@media (max-width: 768px) {
 		.results-grid {
 			grid-template-columns: 1fr;

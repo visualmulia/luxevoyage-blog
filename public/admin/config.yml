@@ -10,15 +10,15 @@ public_folder: "/images/uploads"
 
 collections:
   - name: "blog"
-    label: "Intelligence Dossiers"
+    label: "KAROONG Stories & Dossiers"
     folder: "src/content/blog"
     create: true
     slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
       - { label: "Publish Date", name: "date", widget: "date" }
-      - { label: "Author", name: "author", widget: "string", default: "LuxeVoyage Editorial Desk" }
+      - { label: "Author", name: "author", widget: "string", default: "KAROONG Editorial Desk" }
       - { label: "Featured Image", name: "featured_image", widget: "image", required: false }
       - { label: "Description", name: "description", widget: "text" }
-      - { label: "Tags", name: "tags", widget: "list", default: ["Ultra-Luxury", "Charter Intelligence"] }
+      - { label: "Tags", name: "tags", widget: "list", default: ["Ultra-Luxury", "Financial Audit", "Rate Audit"] }
       - { label: "Body", name: "body", widget: "markdown" }

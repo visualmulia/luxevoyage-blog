@@ -3,15 +3,15 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout 
-	title="Editorial Charter & Methodology - LuxeVoyageLab" 
-	description="Our editorial charter, rate card verification methodology, and research standards for ultra-luxury hospitality and charter intelligence.">
+	title="Editorial Charter & Verification Methodology — KAROONG" 
+	description="Our editorial charter, rate card verification methodology, and investigative standards for ultra-luxury hospitality and charter intelligence.">
 	
 	<section class="about-hero">
 		<div class="container hero-container">
-			<span class="luxury-badge">EDITORIAL CHARTER</span>
-			<h1>The Economics Behind the 1%.</h1>
-			<p class="lead">
-				LuxeVoyageLab was established to bridge the information chasm in ultra-luxury travel: providing rigorous financial data, contract terms, and operational reality where PR puff pieces dominate.
+			<span class="karoong-badge">EDITORIAL CHARTER</span>
+			<h1 class="hero-title">What Luxury Really Costs.</h1>
+			<p class="hero-lead">
+				KAROONG was founded to dismantle the opacity of ultra-luxury travel: providing rigorous financial data, contract fine print, and operational reality where PR puff pieces dominate.
 			</p>
 		</div>
 	</section>
@@ -21,47 +21,48 @@ import Layout from '../layouts/Layout.astro';
 			<div class="prose">
 				<h2>Why We Dissect Ultra-Luxury Rates</h2>
 				<p>
-					The high-end travel media ecosystem is overwhelmingly financed by hospitality marketing boards and luxury resorts. Articles overflow with poetic descriptions of sunsets and linen sheets, but systematically evade the critical operational questions:
+					The luxury travel media landscape is overwhelmingly financed by hospitality marketing boards and resort PR agencies. Glossy magazines overflow with poetic prose about sunsets and linen robes, but systematically evade the fundamental financial questions:
 				</p>
-				<ul class="luxury-list">
+				<ul class="editorial-list">
 					<li>What is the true end-to-end total after mandatory APA, VAT, and crew gratuities?</li>
-					<li>How does private island staffing scale between a 10-person retreat and a 30-person buyout?</li>
-					<li>What clauses in luxury rail cancellation policies protect your non-refundable deposit?</li>
+					<li>How does private island staffing scale between a 10-person retreat and a 14-guest buyout?</li>
+					<li>What contract clauses protect your non-refundable deposit in luxury rail and superyacht charters?</li>
 				</ul>
 
-				<h2>Our 4 Pillar Principles</h2>
+				<h2>Our 4 Core Principles</h2>
 				<div class="charter-grid">
-					<div class="charter-card luxury-card">
-						<span class="c-num">I</span>
+					<div class="charter-card karoong-card">
+						<span class="c-num">01</span>
 						<h3>Primary Rate Verification</h3>
-						<p>Every dollar figure is cross-verified against official operator rate cards, broker charters (Burgess, Northrop & Johnson), and verified booking desks.</p>
+						<p>Every dollar and euro figure is cross-verified against official operator published rate cards, broker charters (Burgess, Northrop & Johnson), and verified commercial booking desks.</p>
 					</div>
-					<div class="charter-card luxury-card">
-						<span class="c-num">II</span>
+					<div class="charter-card karoong-card">
+						<span class="c-num">02</span>
 						<h3>Contract & Fine Print Audits</h3>
-						<p>We explain obscure charter terminology—from Advance Provisioning Allowance (APA) reconciliations to minimum stay stipulations.</p>
+						<p>We demystify obscure maritime and hospitality accounting—from Advance Provisioning Allowance (APA) escrow reconciliations to minimum stay stipulations and fuel index charges.</p>
 					</div>
-					<div class="charter-card luxury-card">
-						<span class="c-num">III</span>
+					<div class="charter-card karoong-card">
+						<span class="c-num">03</span>
 						<h3>Direct Mathematical Models</h3>
-						<p>Transparent calculations. We separate base nightly rates from end-to-end voyage expenses so clients can forecast realistic budgets.</p>
+						<p>Transparent simulations. We separate base nightly rates from mandatory transport add-ons and optional consumption tiers so clients can forecast realistic budgets.</p>
 					</div>
-					<div class="charter-card luxury-card">
-						<span class="c-num">IV</span>
+					<div class="charter-card karoong-card">
+						<span class="c-num">04</span>
 						<h3>Uncompromising Independence</h3>
-						<p>Zero sponsored promotional placements. Our dossiers are researched as financial intelligence for high-net-worth decision makers.</p>
+						<p>Zero sponsored promotional placements. Our dossiers are researched as independent financial intelligence for high-net-worth decision makers.</p>
 					</div>
 				</div>
 
 				<h2>Who We Serve</h2>
 				<p>
-					Our dossiers are referenced by family office managers, executive assistants, luxury travel advisors, and discerning travelers comparing exclusive buyouts against bespoke multi-room bookings.
+					KAROONG investigations are read by family offices, executive assistants, charter brokers, luxury travel advisors, and discerning travelers comparing exclusive buyouts against bespoke multi-room bookings.
 				</p>
 
-				<div class="desk-contact-box luxury-card">
-					<h3>Confidential Editorial Inquiries</h3>
+				<div class="desk-contact-box karoong-card">
+					<span class="box-kicker">EDITORIAL DESK</span>
+					<h3>Confidential Research Inquiries</h3>
 					<p>Brokers, operators, and aviation charter desks wishing to submit verified rate cards or clarify inclusions may contact our research desk directly.</p>
-					<a href="/contact" class="gold-btn">Contact the Intelligence Desk →</a>
+					<a href="/contact" class="karoong-btn">Contact the Intelligence Desk &rarr;</a>
 				</div>
 			</div>
 		</div>
@@ -70,44 +71,52 @@ import Layout from '../layouts/Layout.astro';
 
 <style>
 	.about-hero {
-		padding: 6rem 0 3.5rem;
+		padding: 5rem 0 3.5rem;
 		text-align: center;
-		position: relative;
+		background: var(--bg-primary);
+		border-bottom: 1px solid var(--border-color);
 	}
 
 	.hero-container {
-		max-width: 800px;
+		max-width: 820px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
 	}
 
-	.about-hero h1 {
-		font-size: 3.25rem;
+	.hero-title {
+		font-size: clamp(2.5rem, 4.5vw, 3.75rem);
 		font-weight: 500;
 		color: var(--text-primary);
 		line-height: 1.15;
-		margin: 1.75rem 0 1.25rem;
+		margin: 0;
 	}
 
-	.lead {
+	.hero-lead {
 		font-size: 1.15rem;
-		color: var(--text-secondary);
+		color: var(--text-muted);
 		line-height: 1.7;
-		font-weight: 300;
+		margin: 0;
 	}
 
 	.about-content {
-		padding: 2.5rem 0 6rem;
+		padding: 3.5rem 0 6rem;
 	}
 
 	.content-container {
-		max-width: 820px;
+		max-width: 860px;
+		margin: 0 auto;
 	}
 
 	.prose h2 {
-		font-size: 1.85rem;
-		margin: 3rem 0 1.25rem;
+		font-size: 1.95rem;
+		margin: 3.5rem 0 1.25rem;
 		color: var(--text-primary);
-		border-left: 2px solid var(--gold-primary);
+		border-left: 3px solid var(--accent-navy);
 		padding-left: 1rem;
+		font-weight: 500;
 	}
 
 	.prose p {
@@ -115,112 +124,123 @@ import Layout from '../layouts/Layout.astro';
 		line-height: 1.8;
 		color: var(--text-secondary);
 		margin-bottom: 1.5rem;
-		font-weight: 300;
 	}
 
-	.luxury-list {
+	.editorial-list {
 		list-style: none;
-		margin: 1.5rem 0 2rem;
+		margin: 1.75rem 0 2.5rem;
 		padding: 0;
 	}
 
-	.luxury-list li {
+	.editorial-list li {
 		position: relative;
 		padding-left: 1.75rem;
-		margin-bottom: 0.85rem;
+		margin-bottom: 0.95rem;
 		color: var(--text-primary);
-		font-size: 1rem;
+		font-size: 1.05rem;
 		line-height: 1.6;
 	}
 
-	.luxury-list li::before {
-		content: '✦';
+	.editorial-list li::before {
+		content: '—';
 		position: absolute;
 		left: 0;
-		color: var(--gold-primary);
-		font-size: 0.8rem;
+		color: var(--accent-navy);
+		font-weight: 700;
 	}
 
 	.charter-grid {
 		display: grid;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 1.5rem;
-		margin: 2.5rem 0;
+		gap: 1.75rem;
+		margin: 2.5rem 0 3.5rem;
 	}
 
 	.charter-card {
-		padding: 2rem 1.75rem;
-		background: #0D0E13;
+		padding: 2.25rem 2rem;
+		background: #FFFFFF;
+		border: 1px solid var(--border-color);
 	}
 
 	.c-num {
-		font-family: var(--font-serif);
-		font-size: 1.35rem;
-		font-weight: 600;
-		color: var(--gold-primary);
+		font-family: var(--font-sans);
+		font-size: 0.75rem;
+		font-weight: 800;
+		color: var(--accent-navy);
+		letter-spacing: 0.14em;
 		display: block;
-		margin-bottom: 0.5rem;
+		margin-bottom: 0.65rem;
 	}
 
 	.charter-card h3 {
-		font-family: var(--font-serif);
-		font-size: 1.25rem;
+		font-size: 1.35rem;
 		color: var(--text-primary);
-		margin-bottom: 0.6rem;
+		margin-bottom: 0.75rem;
+		font-weight: 500;
 	}
 
 	.charter-card p {
-		font-size: 0.9rem;
+		font-size: 0.925rem;
 		color: var(--text-muted);
 		line-height: 1.6;
 		margin-bottom: 0;
 	}
 
 	.desk-contact-box {
-		margin-top: 4rem;
-		padding: 2.75rem 2rem;
+		margin-top: 4.5rem;
+		padding: 3rem 2.5rem;
 		text-align: center;
-		background: #0E1015;
-		border-color: var(--border-gold);
+		background: #FFFFFF;
+		border: 2px solid #151515;
+	}
+
+	.box-kicker {
+		font-family: var(--font-sans);
+		font-size: 0.68rem;
+		font-weight: 800;
+		letter-spacing: 0.18em;
+		color: var(--accent-navy);
+		margin-bottom: 0.5rem;
+		display: block;
 	}
 
 	.desk-contact-box h3 {
-		font-size: 1.6rem;
-		margin-bottom: 0.75rem;
-		color: var(--gold-primary);
+		font-size: 1.85rem;
+		margin-bottom: 0.85rem;
+		color: var(--text-primary);
+		font-weight: 500;
 	}
 
 	.desk-contact-box p {
-		max-width: 600px;
-		margin: 0 auto 1.75rem;
+		max-width: 580px;
+		margin: 0 auto 1.85rem;
 		font-size: 0.95rem;
+		color: var(--text-muted);
 	}
 
-	.gold-btn {
-		display: inline-block;
-		background: var(--gold-primary);
-		color: #08090C;
+	.karoong-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: #151515;
+		color: #F6F5F1;
 		font-family: var(--font-sans);
-		font-weight: 700;
-		font-size: 0.825rem;
+		font-size: 0.75rem;
+		font-weight: 800;
 		text-transform: uppercase;
 		letter-spacing: 0.12em;
-		padding: 0.85rem 2rem;
-		border-radius: 2px;
+		padding: 0.85rem 1.85rem;
 		transition: var(--transition);
 	}
 
-	.gold-btn:hover {
-		background: var(--gold-hover);
-		box-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+	.karoong-btn:hover {
+		background: var(--accent-navy);
+		color: #FFFFFF;
 	}
 
 	@media (max-width: 640px) {
 		.charter-grid {
 			grid-template-columns: 1fr;
-		}
-		.about-hero h1 {
-			font-size: 2.5rem;
 		}
 	}
 </style>
