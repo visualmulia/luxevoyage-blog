@@ -100,7 +100,8 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 						</a>
 					</div>
 
-					<nav class="nav">
+					<!-- Desktop Navigation -->
+					<nav class="nav desktop-nav">
 						<a href="/" class="nav-link">Stories</a>
 						<a href="/sitemap" class="nav-link">The Compendium</a>
 						<a href="/about" class="nav-link">Editorial Charter</a>
@@ -109,6 +110,47 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 							<span>Search</span>
 						</a>
 					</nav>
+
+					<!-- Mobile Actions (Direct Search + Hamburger Menu) -->
+					<div class="mobile-actions">
+						<a href="/search" class="mobile-search-btn" aria-label="Search KAROONG" title="Search Dossiers">
+							<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+						</a>
+						<button id="hamburger-btn" class="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+							<span class="hamburger-line line-top"></span>
+							<span class="hamburger-line line-mid"></span>
+							<span class="hamburger-line line-bot"></span>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<!-- Mobile Navigation Drawer / Dropdown -->
+			<div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+				<div class="container mobile-menu-inner">
+					<nav class="mobile-nav-list">
+						<a href="/" class="mobile-nav-item">
+							<span class="mobile-nav-label">Stories</span>
+							<span class="mobile-nav-sub">Frontpage financial & operational dossiers</span>
+						</a>
+						<a href="/sitemap" class="mobile-nav-item">
+							<span class="mobile-nav-label">The Compendium</span>
+							<span class="mobile-nav-sub">Complete topic index & verified rate archive</span>
+						</a>
+						<a href="/about" class="mobile-nav-item">
+							<span class="mobile-nav-label">Editorial Charter</span>
+							<span class="mobile-nav-sub">Verification methodology & investigative standards</span>
+						</a>
+					</nav>
+					<div class="mobile-menu-search-block">
+						<a href="/search" class="mobile-menu-search-link">
+							<svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+							<span>Search Rate Cards & Contracts</span>
+						</a>
+					</div>
+					<div class="mobile-menu-footer">
+						<span class="mobile-footer-tag">THE KAROONG STANDARD &bull; WHAT LUXURY REALLY COSTS</span>
+					</div>
 				</div>
 			</div>
 		</header>
@@ -163,6 +205,56 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 				</div>
 			</div>
 		</footer>
+
+		<!-- Mobile Navigation Menu Toggle Script -->
+		<script is:inline>
+			(function() {
+				const hamburgerBtn = document.getElementById('hamburger-btn');
+				const mobileMenu = document.getElementById('mobile-menu');
+				if (!hamburgerBtn || !mobileMenu) return;
+
+				function toggleMenu(forceOpen) {
+					const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !mobileMenu.classList.contains('is-open');
+					if (shouldOpen) {
+						mobileMenu.classList.add('is-open');
+						hamburgerBtn.classList.add('is-active');
+						hamburgerBtn.setAttribute('aria-expanded', 'true');
+						mobileMenu.setAttribute('aria-hidden', 'false');
+					} else {
+						mobileMenu.classList.remove('is-open');
+						hamburgerBtn.classList.remove('is-active');
+						hamburgerBtn.setAttribute('aria-expanded', 'false');
+						mobileMenu.setAttribute('aria-hidden', 'true');
+					}
+				}
+
+				hamburgerBtn.addEventListener('click', (e) => {
+					e.stopPropagation();
+					toggleMenu();
+				});
+
+				// Close menu when clicking outside
+				document.addEventListener('click', (e) => {
+					if (mobileMenu.classList.contains('is-open')) {
+						if (!mobileMenu.contains(e.target) && !hamburgerBtn.contains(e.target)) {
+							toggleMenu(false);
+						}
+					}
+				});
+
+				// Close when clicking any nav link
+				mobileMenu.querySelectorAll('a').forEach((link) => {
+					link.addEventListener('click', () => toggleMenu(false));
+				});
+
+				// Close on Escape key
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+						toggleMenu(false);
+					}
+				});
+			})();
+		</script>
 	</body>
 </html>
 
@@ -331,6 +423,162 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 		background: #FFFFFF;
 	}
 
+	/* Mobile Header Actions & Menu */
+	.mobile-actions {
+		display: none;
+	}
+
+	.mobile-search-btn {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 38px;
+		height: 38px;
+		background: #FFFFFF;
+		border: 1px solid var(--border-color);
+		color: var(--text-primary);
+		transition: var(--transition);
+		text-decoration: none;
+	}
+
+	.mobile-search-btn:hover {
+		border-color: var(--accent-navy);
+		color: var(--accent-navy);
+	}
+
+	.hamburger-btn {
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		align-items: center;
+		gap: 5px;
+		width: 38px;
+		height: 38px;
+		background: #FFFFFF;
+		border: 1px solid var(--border-color);
+		cursor: pointer;
+		padding: 0;
+		transition: var(--transition);
+	}
+
+	.hamburger-btn:hover {
+		border-color: var(--accent-navy);
+	}
+
+	.hamburger-line {
+		width: 18px;
+		height: 2px;
+		background-color: var(--text-primary);
+		transition: transform 0.25s ease, opacity 0.25s ease;
+		display: block;
+	}
+
+	.hamburger-btn.is-active .line-top {
+		transform: translateY(7px) rotate(45deg);
+	}
+
+	.hamburger-btn.is-active .line-mid {
+		opacity: 0;
+	}
+
+	.hamburger-btn.is-active .line-bot {
+		transform: translateY(-7px) rotate(-45deg);
+	}
+
+	.mobile-menu {
+		display: none;
+		background: #FFFFFF;
+		border-top: 1px solid var(--border-color);
+		border-bottom: 2px solid #151515;
+		box-shadow: 0 16px 36px rgba(21, 21, 21, 0.1);
+	}
+
+	.mobile-menu.is-open {
+		display: block;
+	}
+
+	.mobile-menu-inner {
+		padding: 1.25rem 1rem 1.5rem;
+	}
+
+	.mobile-nav-list {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.mobile-nav-item {
+		display: flex;
+		flex-direction: column;
+		padding: 0.9rem 0;
+		border-bottom: 1px solid var(--border-color);
+		text-decoration: none;
+	}
+
+	.mobile-nav-item:last-child {
+		border-bottom: none;
+	}
+
+	.mobile-nav-label {
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 800;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		color: var(--text-primary);
+	}
+
+	.mobile-nav-sub {
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		margin-top: 0.2rem;
+		line-height: 1.4;
+	}
+
+	.mobile-nav-item:hover .mobile-nav-label {
+		color: var(--accent-navy);
+	}
+
+	.mobile-menu-search-block {
+		margin-top: 1.25rem;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border-color);
+	}
+
+	.mobile-menu-search-link {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		gap: 0.6rem;
+		width: 100%;
+		padding: 0.85rem 1rem;
+		background: #151515;
+		color: #F6F5F1;
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.1em;
+	}
+
+	.mobile-menu-search-link:hover {
+		background: var(--accent-navy);
+		color: #FFFFFF;
+	}
+
+	.mobile-menu-footer {
+		margin-top: 1rem;
+		text-align: center;
+	}
+
+	.mobile-footer-tag {
+		font-family: var(--font-sans);
+		font-size: 0.6rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		color: var(--text-muted);
+		text-transform: uppercase;
+	}
+
 	/* Magazine Footer */
 	.footer {
 		background-color: #151515;
@@ -479,16 +727,65 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 			display: none;
 		}
 
-		.masthead-container {
-			flex-direction: column;
-			align-items: flex-start;
-			gap: 1.25rem;
+		.ticker-container {
+			justify-content: center;
+			padding: 0 0.5rem;
 		}
 
-		.nav {
-			width: 100%;
+		.ticker-left {
+			max-width: 100%;
+			overflow: hidden;
+		}
+
+		.ticker-text {
+			white-space: nowrap;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			max-width: calc(100vw - 110px);
+			font-size: 0.62rem;
+		}
+
+		.masthead {
+			padding: 0.85rem 0;
+		}
+
+		.masthead-container {
+			flex-direction: row;
 			justify-content: space-between;
-			gap: 1rem;
+			align-items: center;
+			gap: 0.5rem;
+		}
+
+		.desktop-nav {
+			display: none !important;
+		}
+
+		.mobile-actions {
+			display: flex;
+			align-items: center;
+			gap: 0.5rem;
+			flex-shrink: 0;
+		}
+
+		.brand-link {
+			gap: 0.65rem;
+		}
+
+		.brand-logo-img {
+			height: 38px;
+		}
+
+		.wordmark-main {
+			font-size: 1.65rem;
+		}
+
+		.wordmark-dot {
+			font-size: 1.85rem;
+		}
+
+		.brand-tagline {
+			font-size: 0.56rem;
+			letter-spacing: 0.1em;
 		}
 
 		.footer-top {

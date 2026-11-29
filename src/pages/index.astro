@@ -31,9 +31,6 @@ const formatDate = (dateStr: string | Date) => {
 					<span class="live-dot"></span>
 					<span>FINANCIAL & OPERATIONAL DOSSIERS &bull; PUBLISHED IN ENGLISH</span>
 				</div>
-				<div class="meta-count">
-					<span><strong>{posts.length}</strong> INVESTIGATIVE STORIES</span>
-				</div>
 			</div>
 		</div>
 	</section>
@@ -485,6 +482,25 @@ const formatDate = (dateStr: string | Date) => {
 			padding: 2.25rem 1.75rem;
 			border-left: none;
 			border-top: 1px solid var(--border-color);
+		}
+	}
+
+	@media (max-width: 768px) {
+		.journal-hero {
+			display: none;
+		}
+
+		.featured-section {
+			padding: 1.25rem 0 2rem;
+		}
+
+		.featured-content {
+			padding: 1.5rem 1.25rem;
+		}
+
+		.featured-title {
+			font-size: 1.75rem;
+			line-height: 1.25;
 		}
 	}
 

@@ -856,4 +856,39 @@ const formatDate = (dateStr: string | Date) => {
 			gap: 0.75rem;
 		}
 	}
+
+	@media (max-width: 640px) {
+		.post-header {
+			padding: 1.75rem 0 1.25rem;
+		}
+
+		.post-title {
+			font-size: 1.85rem;
+			line-height: 1.2;
+		}
+
+		.breakdown-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 0.75rem;
+			padding: 1rem 1.25rem;
+		}
+
+		.breakdown-heading {
+			font-size: 1.35rem;
+		}
+
+		.breakdown-grid {
+			padding: 1.25rem 1rem;
+		}
+
+		.author-box {
+			padding: 1.5rem 1.25rem;
+		}
+
+		.post-content {
+			font-size: 1.05rem;
+			line-height: 1.7;
+		}
+	}
 </style>

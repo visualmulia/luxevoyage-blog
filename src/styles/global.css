@@ -40,6 +40,9 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
 }
 
 body {
@@ -49,6 +52,10 @@ body {
   line-height: 1.75;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  max-width: 100vw;
+  width: 100%;
+  position: relative;
 }
 
 /* Typography Hierarchy */
@@ -104,6 +111,12 @@ img {
   padding: 0 1.5rem;
 }
 
+@media (max-width: 640px) {
+  .container {
+    padding: 0 1rem;
+  }
+}
+
 /* Editorial Badges & Pills */
 .karoong-badge {
   display: inline-flex;
@@ -156,11 +169,15 @@ img {
 /* Highsnobiety-Inspired Magazine Tables */
 table {
   width: 100%;
+  max-width: 100%;
   border-collapse: collapse;
   margin: 2rem 0;
   background: var(--bg-card);
   border: 1px solid var(--border-color);
   font-size: 0.95rem;
+  display: block;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 table th {
