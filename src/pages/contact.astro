@@ -1,0 +1,73 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout 
+	title="Desk Inquiries & Rate Card Submissions - LuxeVoyageLab" 
+	description="Direct contact channels for family offices, luxury charter brokers, private aviation desks, and editorial verification.">
+	
+	<section class="page-hero">
+		<div class="container hero-container">
+			<span class="luxury-badge">COMMUNICATIONS</span>
+			<h1>Intelligence Desk Inquiries</h1>
+			<p class="lead">Direct channels for verified rate card updates, private charter clarifications, and confidential editorial communications.</p>
+		</div>
+	</section>
+
+	<section class="page-content">
+		<div class="container content-container">
+			<div class="contact-card luxury-card">
+				<h2>The Research Desk</h2>
+				<p>For inquiries regarding specific rate audits or rate card adjustments:</p>
+				<a href="mailto:desk@luxevoyagelab.com" class="email-link">desk@luxevoyagelab.com</a>
+				
+				<div class="info-blocks">
+					<div class="info-item">
+						<h3>Rate Card & Fact Sheet Submissions</h3>
+						<p>Operators of private islands, superyacht management agencies, and luxury rail operators may submit official seasonal rate sheets and inclusion updates for editorial review.</p>
+					</div>
+					<div class="info-item">
+						<h3>Confidential Charter Corrections</h3>
+						<p>If an inclusions schedule, minimum stay condition, or APA formula requires recalibration, our desk verifies and updates dossiers within 24 hours.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.page-hero {
+		padding: 5.5rem 0 3rem;
+		text-align: center;
+	}
+	.hero-container { max-width: 720px; }
+	.page-hero h1 { font-size: 2.85rem; margin: 1.5rem 0 1rem; }
+	.lead { font-size: 1.1rem; color: var(--text-secondary); line-height: 1.7; font-weight: 300; }
+	.page-content { padding: 2.5rem 0 6rem; }
+	.content-container { max-width: 720px; }
+	.contact-card {
+		padding: 3rem;
+		background: #0E1015;
+		border-color: var(--border-gold);
+	}
+	.contact-card h2 { font-size: 1.6rem; margin-bottom: 0.5rem; color: var(--text-primary); }
+	.email-link {
+		display: inline-block;
+		font-family: var(--font-serif);
+		font-size: 1.65rem;
+		font-weight: 500;
+		color: var(--gold-primary);
+		margin: 0.5rem 0 2.25rem;
+		letter-spacing: 0.05em;
+	}
+	.email-link:hover { color: var(--gold-hover); }
+	.info-blocks {
+		display: grid;
+		gap: 2rem;
+		border-top: 1px solid var(--border-color);
+		padding-top: 2rem;
+	}
+	.info-item h3 { font-size: 1.15rem; margin-bottom: 0.4rem; color: var(--text-primary); }
+	.info-item p { font-size: 0.925rem; color: var(--text-muted); line-height: 1.6; }
+</style>

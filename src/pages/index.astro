@@ -1,0 +1,382 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+// Fetch and sort posts by date
+const posts = await getCollection('blog');
+const sortedPosts = posts.sort((a, b) => {
+	const dateA = new Date(a.data.date).getTime();
+	const dateB = new Date(b.data.date).getTime();
+	return dateB - dateA;
+});
+
+// Format date helper
+const formatDate = (dateStr: string | Date) => {
+	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
+	return new Date(dateStr).toLocaleDateString('en-US', options);
+};
+---
+
+<Layout title="LuxeVoyageLab - The Economics of Ultra-Luxury Travel & Private Charters">
+	<!-- Hero Section -->
+	<section class="hero">
+		<div class="container hero-container">
+			<div class="hero-badge">
+				<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+				</svg>
+				<span>EDITORIAL INTELLIGENCE & VERIFIED RATE CARDS</span>
+			</div>
+			<h1 class="hero-title">The Economics of<br /><em>Ultra-Luxury Travel.</em></h1>
+			<p class="hero-subtitle">
+				Beyond the glossy PR brochures: rigorous, independent financial and operational breakdowns of private island buyouts, superyacht charters, historic sleeper trains, and private aviation.
+			</p>
+			
+			<div class="hero-meta-stats">
+				<div class="meta-stat">
+					<span class="stat-val">{posts.length}</span>
+					<span class="stat-lbl">Intelligence Dossiers</span>
+				</div>
+				<div class="meta-sep"></div>
+				<div class="meta-stat">
+					<span class="stat-val">100%</span>
+					<span class="stat-lbl">Primary Rate Verified</span>
+				</div>
+				<div class="meta-sep"></div>
+				<div class="meta-stat">
+					<span class="stat-val">Tier 1</span>
+					<span class="stat-lbl">Global Benchmark</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Blog Articles Grid Section -->
+	<section class="articles-section" id="dossiers">
+		<div class="container">
+			<div class="section-header">
+				<div class="section-title-wrap">
+					<span class="section-sub">CURATED BRIEFS</span>
+					<h2 class="section-title">Latest Intelligence Dossiers</h2>
+				</div>
+				<a href="/sitemap" class="view-all-link">
+					<span>Browse The Compendium</span>
+					<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+				</a>
+			</div>
+
+			{sortedPosts.length === 0 ? (
+				<div class="no-posts">
+					<h3>No dossiers released yet.</h3>
+					<p>The research desk is finalizing verified rate cards. Check back shortly.</p>
+				</div>
+			) : (
+				<div class="grid">
+					{sortedPosts.map((post) => (
+						<article class="luxury-card card">
+							<a href={`/blog/${post.slug}`} class="card-link">
+								{post.data.featured_image && (
+									<div class="card-image-box">
+										<img src={post.data.featured_image} alt={post.data.title} loading="lazy" />
+										<div class="image-overlay"></div>
+									</div>
+								)}
+								<div class="card-body">
+									<div class="card-meta">
+										<span class="card-tag-primary">{post.data.tags[0] || 'DOSSIER'}</span>
+										<span class="card-dot">•</span>
+										<span class="card-date">{formatDate(post.data.date)}</span>
+									</div>
+									<h2 class="card-title">{post.data.title}</h2>
+									<p class="card-desc">
+										{post.data.description || (post.body ? post.body.slice(0, 140) + '...' : '')}
+									</p>
+									<div class="card-footer">
+										<span class="read-text">Examine Breakdown</span>
+										<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+									</div>
+								</div>
+							</a>
+						</article>
+					))}
+				</div>
+			)}
+		</div>
+	</section>
+</Layout>
+
+<style>
+	.hero {
+		padding: 6.5rem 0 4.5rem;
+		text-align: center;
+		position: relative;
+	}
+
+	.hero-container {
+		max-width: 860px;
+	}
+
+	.hero-badge {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-family: var(--font-sans);
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		color: var(--gold-primary);
+		background: rgba(197, 160, 89, 0.08);
+		border: 1px solid var(--border-gold);
+		padding: 0.4rem 1.15rem;
+		border-radius: 2px;
+		margin-bottom: 2rem;
+	}
+
+	.hero-title {
+		font-size: 3.85rem;
+		font-weight: 400;
+		letter-spacing: -0.01em;
+		color: var(--text-primary);
+		line-height: 1.12;
+		margin-bottom: 1.5rem;
+	}
+
+	.hero-title em {
+		font-style: italic;
+		font-family: var(--font-serif);
+		color: var(--gold-primary);
+		font-weight: 400;
+	}
+
+	.hero-subtitle {
+		font-size: 1.15rem;
+		color: var(--text-secondary);
+		line-height: 1.7;
+		margin: 0 auto 3rem;
+		max-width: 720px;
+		font-weight: 300;
+	}
+
+	.hero-meta-stats {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--bg-surface);
+		border: 1px solid var(--border-color);
+		padding: 1rem 2.25rem;
+		border-radius: 4px;
+		gap: 2.5rem;
+	}
+
+	.meta-stat {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.stat-val {
+		font-family: var(--font-serif);
+		font-size: 1.4rem;
+		font-weight: 600;
+		color: var(--gold-primary);
+		line-height: 1.1;
+	}
+
+	.stat-lbl {
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--text-muted);
+		margin-top: 0.25rem;
+	}
+
+	.meta-sep {
+		width: 1px;
+		height: 28px;
+		background: var(--border-color);
+	}
+
+	/* Articles Section */
+	.articles-section {
+		padding: 3rem 0 6rem;
+	}
+
+	.section-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: flex-end;
+		margin-bottom: 2.5rem;
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 1.25rem;
+	}
+
+	.section-sub {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		color: var(--gold-primary);
+		margin-bottom: 0.4rem;
+		display: block;
+	}
+
+	.section-title {
+		font-size: 2rem;
+		font-weight: 500;
+		color: var(--text-primary);
+	}
+
+	.view-all-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.825rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--gold-primary);
+	}
+
+	.view-all-link:hover {
+		color: var(--gold-hover);
+		gap: 0.75rem;
+	}
+
+	.grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+		gap: 2.25rem;
+	}
+
+	.card {
+		overflow: hidden;
+		display: flex;
+		flex-direction: column;
+		background: #0D0E13;
+	}
+
+	.card-link {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+	}
+
+	.card-image-box {
+		width: 100%;
+		height: 230px;
+		overflow: hidden;
+		position: relative;
+		background-color: #151820;
+	}
+
+	.card-image-box img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+		filter: brightness(0.92) contrast(1.05);
+	}
+
+	.image-overlay {
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, transparent 60%, rgba(13, 14, 19, 0.95) 100%);
+	}
+
+	.card:hover .card-image-box img {
+		transform: scale(1.06);
+		filter: brightness(1) contrast(1.05);
+	}
+
+	.card-body {
+		padding: 1.75rem 1.6rem;
+		display: flex;
+		flex-direction: column;
+		flex-grow: 1;
+	}
+
+	.card-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.75rem;
+		color: var(--text-muted);
+		margin-bottom: 0.85rem;
+	}
+
+	.card-tag-primary {
+		color: var(--gold-primary);
+		font-weight: 600;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		font-size: 0.68rem;
+	}
+
+	.card-title {
+		font-family: var(--font-serif);
+		font-size: 1.4rem;
+		font-weight: 600;
+		line-height: 1.3;
+		color: var(--text-primary);
+		margin-bottom: 0.85rem;
+		transition: color 0.25s ease;
+	}
+
+	.card:hover .card-title {
+		color: var(--gold-primary);
+	}
+
+	.card-desc {
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+		line-height: 1.6;
+		margin-bottom: 1.5rem;
+		flex-grow: 1;
+		font-weight: 300;
+	}
+
+	.card-footer {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.8rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--gold-primary);
+		border-top: 1px solid rgba(255, 255, 255, 0.05);
+		padding-top: 1rem;
+		transition: gap 0.2s ease;
+	}
+
+	.card:hover .card-footer {
+		gap: 0.75rem;
+		color: var(--gold-light);
+	}
+
+	@media (max-width: 768px) {
+		.hero-title {
+			font-size: 2.75rem;
+		}
+
+		.hero-meta-stats {
+			flex-direction: column;
+			gap: 1.25rem;
+			padding: 1.25rem;
+		}
+
+		.meta-sep {
+			width: 60px;
+			height: 1px;
+		}
+
+		.section-header {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 1rem;
+		}
+
+		.grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

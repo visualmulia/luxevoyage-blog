@@ -1,0 +1,363 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+// Fetch all posts to generate searchable client-side index
+const posts = await getCollection('blog');
+const searchIndex = posts.map((post) => ({
+	title: post.data.title,
+	slug: post.slug,
+	description: post.data.description,
+	tags: post.data.tags || [],
+	date: post.data.date,
+	featured_image: post.data.featured_image || ''
+}));
+---
+
+<Layout 
+	title="Search Intelligence Dossiers - LuxeVoyageLab" 
+	description="Search our complete repository of verified rate cards, superyacht charters, private island buyouts, and luxury rail comparisons.">
+	
+	<!-- Search Hero -->
+	<section class="search-hero">
+		<div class="container hero-inner">
+			<span class="luxury-badge">INTELLIGENCE ARCHIVE</span>
+			<h1>Search LuxeVoyageLab</h1>
+			<p class="lead">Query verified rate cards, superyacht APA models, luxury sleeper train cabins, and private aviation dossiers.</p>
+			
+			<div class="search-input-wrap">
+				<svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+				<input 
+					type="text" 
+					id="search-input" 
+					placeholder="Search queries (e.g. Orient Express, superyacht APA, Necker Island, private jet)..." 
+					autocomplete="off"
+					autofocus 
+				/>
+				<button id="clear-search-btn" class="clear-btn" style="display: none;" title="Clear search">✕</button>
+			</div>
+			
+			<!-- Popular Tag Badges -->
+			<div class="popular-tags">
+				<span class="tags-label">Trending topics:</span>
+				<button class="tag-pill" data-query="private island">#private island</button>
+				<button class="tag-pill" data-query="superyacht">#superyacht</button>
+				<button class="tag-pill" data-query="luxury train">#luxury train</button>
+				<button class="tag-pill" data-query="private jet">#private jet</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Search Results Section -->
+	<section class="results-section">
+		<div class="container results-container">
+			<div id="results-meta" class="results-meta" style="display: none;">
+				<span id="results-count">0</span> guides found
+			</div>
+
+			<div id="results-grid" class="results-grid"></div>
+
+			<!-- Initial empty state -->
+			<div id="empty-state" class="empty-state">
+				<div class="empty-icon">🔍</div>
+				<h3>Start Typing to Search</h3>
+				<p>Search across titles, descriptions, and topics in our complete workspace library.</p>
+			</div>
+
+			<!-- No Results Found State -->
+			<div id="not-found-state" class="empty-state" style="display: none;">
+				<div class="empty-icon">📂</div>
+				<h3>No Matching Guides Found</h3>
+				<p>Try different keywords or browse our full <a href="/sitemap">Topic Sitemap</a>.</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Store Search Index Data -->
+	<script is:inline id="search-data" type="application/json" set:html={JSON.stringify(searchIndex)} />
+
+	<script is:inline>
+		const searchData = JSON.parse(document.getElementById('search-data').textContent);
+		const input = document.getElementById('search-input');
+		const clearBtn = document.getElementById('clear-search-btn');
+		const resultsGrid = document.getElementById('results-grid');
+		const resultsMeta = document.getElementById('results-meta');
+		const resultsCount = document.getElementById('results-count');
+		const emptyState = document.getElementById('empty-state');
+		const notFoundState = document.getElementById('not-found-state');
+		const tagPills = document.querySelectorAll('.tag-pill');
+
+		function formatDate(dateStr) {
+			const d = new Date(dateStr);
+			return d.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
+		}
+
+		function renderResults(query) {
+			const q = query.trim().toLowerCase();
+			if (!q) {
+				resultsGrid.innerHTML = '';
+				resultsMeta.style.display = 'none';
+				notFoundState.style.display = 'none';
+				emptyState.style.display = 'flex';
+				clearBtn.style.display = 'none';
+				return;
+			}
+
+			clearBtn.style.display = 'block';
+			emptyState.style.display = 'none';
+
+			const matched = searchData.filter(item => {
+				const inTitle = item.title.toLowerCase().includes(q);
+				const inDesc = item.description ? item.description.toLowerCase().includes(q) : false;
+				const inTags = item.tags.some(t => t.toLowerCase().includes(q));
+				return inTitle || inDesc || inTags;
+			});
+
+			resultsMeta.style.display = 'block';
+			resultsCount.textContent = matched.length;
+
+			if (matched.length === 0) {
+				resultsGrid.innerHTML = '';
+				notFoundState.style.display = 'flex';
+				return;
+			}
+
+			notFoundState.style.display = 'none';
+			resultsGrid.innerHTML = matched.map(post => `
+				<article class="search-card">
+					<a href="/blog/${post.slug}" class="search-card-link">
+						<div class="search-card-body">
+							<span class="search-date">${formatDate(post.date)}</span>
+							<h3 class="search-title">${post.title}</h3>
+							<p class="search-desc">${post.description ? (post.description.slice(0, 110) + '...') : ''}</p>
+							<span class="search-read-link">Read Guide &rarr;</span>
+						</div>
+					</a>
+				</article>
+			`).join('');
+		}
+
+		input.addEventListener('input', (e) => renderResults(e.target.value));
+		clearBtn.addEventListener('click', () => {
+			input.value = '';
+			renderResults('');
+			input.focus();
+		});
+
+		tagPills.forEach(pill => {
+			pill.addEventListener('click', () => {
+				const query = pill.getAttribute('data-query');
+				input.value = query;
+				renderResults(query);
+			});
+		});
+
+		// Read query parameter if provided via URL (e.g. /search?q=desk)
+		const urlParams = new URLSearchParams(window.location.search);
+		const initialQuery = urlParams.get('q');
+		if (initialQuery) {
+			input.value = initialQuery;
+			renderResults(initialQuery);
+		}
+	</script>
+</Layout>
+
+<style>
+	.search-hero {
+		background-color: var(--card-bg);
+		border-bottom: 1px solid var(--border-color);
+		padding: 4.5rem 0 3.5rem 0;
+		text-align: center;
+	}
+	.hero-inner {
+		max-width: 720px;
+		margin: 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 1.25rem;
+	}
+	.badge {
+		font-size: 0.8rem;
+		font-weight: 700;
+		letter-spacing: 1.5px;
+		text-transform: uppercase;
+		color: var(--accent);
+		background-color: var(--accent-light);
+		padding: 0.35rem 0.9rem;
+		border-radius: 9999px;
+	}
+	.hero-inner h1 {
+		font-size: 2.75rem;
+		font-weight: 800;
+		letter-spacing: -1px;
+		color: var(--text-primary);
+		margin: 0;
+	}
+	.lead {
+		font-size: 1.1rem;
+		color: var(--text-secondary);
+		line-height: 1.6;
+		margin: 0;
+	}
+	.search-input-wrap {
+		width: 100%;
+		max-width: 620px;
+		position: relative;
+		margin-top: 1rem;
+		display: flex;
+		align-items: center;
+	}
+	.search-icon {
+		position: absolute;
+		left: 1.25rem;
+		color: var(--text-secondary);
+		pointer-events: none;
+	}
+	#search-input {
+		width: 100%;
+		padding: 1.1rem 3.5rem 1.1rem 3.25rem;
+		font-size: 1.05rem;
+		border: 2px solid var(--border-color);
+		border-radius: 9999px;
+		background-color: var(--bg-color);
+		color: var(--text-primary);
+		outline: none;
+		transition: var(--transition);
+		box-shadow: var(--shadow-sm);
+	}
+	#search-input:focus {
+		border-color: var(--accent);
+		background-color: var(--card-bg);
+		box-shadow: var(--shadow-md);
+	}
+	.clear-btn {
+		position: absolute;
+		right: 1.25rem;
+		background: none;
+		border: none;
+		font-size: 1.1rem;
+		color: var(--text-secondary);
+		cursor: pointer;
+		padding: 0.25rem;
+	}
+	.popular-tags {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		flex-wrap: wrap;
+		justify-content: center;
+		margin-top: 0.5rem;
+	}
+	.tags-label {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		font-weight: 600;
+	}
+	.tag-pill {
+		background-color: var(--accent-light);
+		color: var(--accent);
+		border: 1px solid transparent;
+		border-radius: 9999px;
+		padding: 0.25rem 0.75rem;
+		font-size: 0.82rem;
+		font-weight: 600;
+		cursor: pointer;
+		transition: var(--transition);
+	}
+	.tag-pill:hover {
+		background-color: var(--card-bg);
+		border-color: var(--accent);
+	}
+	.results-section {
+		padding: 3.5rem 0 5rem 0;
+	}
+	.results-container {
+		max-width: 900px;
+		margin: 0 auto;
+	}
+	.results-meta {
+		font-size: 0.95rem;
+		color: var(--text-secondary);
+		margin-bottom: 1.75rem;
+		font-weight: 600;
+	}
+	.results-grid {
+		display: grid;
+		grid-template-columns: repeat(2, 1fr);
+		gap: 1.5rem;
+	}
+	.search-card {
+		background-color: var(--card-bg);
+		border: 1px solid var(--border-color);
+		border-radius: 12px;
+		box-shadow: var(--shadow-sm);
+		transition: var(--transition);
+	}
+	.search-card:hover {
+		transform: translateY(-3px);
+		box-shadow: var(--shadow-md);
+		border-color: var(--accent);
+	}
+	.search-card-link {
+		padding: 1.5rem;
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		text-decoration: none;
+		color: inherit;
+	}
+	.search-date {
+		font-size: 0.8rem;
+		color: var(--text-secondary);
+		margin-bottom: 0.4rem;
+	}
+	.search-title {
+		font-size: 1.15rem;
+		font-weight: 700;
+		color: var(--text-primary);
+		line-height: 1.35;
+		margin-bottom: 0.5rem;
+	}
+	.search-desc {
+		font-size: 0.9rem;
+		color: var(--text-secondary);
+		line-height: 1.6;
+		margin-bottom: 1rem;
+	}
+	.search-read-link {
+		margin-top: auto;
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--accent);
+	}
+	.empty-state {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		padding: 4.5rem 1rem;
+		text-align: center;
+		gap: 0.75rem;
+	}
+	.empty-icon {
+		font-size: 2.75rem;
+		margin-bottom: 0.5rem;
+	}
+	.empty-state h3 {
+		font-size: 1.4rem;
+		color: var(--text-primary);
+		margin: 0;
+	}
+	.empty-state p {
+		font-size: 0.95rem;
+		color: var(--text-secondary);
+		max-width: 450px;
+		margin: 0;
+	}
+	@media (max-width: 768px) {
+		.results-grid {
+			grid-template-columns: 1fr;
+		}
+	}
+</style>

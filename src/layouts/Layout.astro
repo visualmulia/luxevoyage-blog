@@ -1,0 +1,352 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description?: string;
+	image?: string;
+	type?: 'website' | 'article';
+}
+
+const { 
+	title, 
+	description = "The Economics of Ultra-Luxury Travel. Rigorous, independent financial and operational breakdowns of private islands, superyacht charters, luxury sleeper trains, and private aviation.", 
+	image,
+	type = 'website'
+} = Astro.props;
+
+// Determine absolute canonical URL and image URL for metadata
+const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? Astro.url.origin).href;
+
+// Default social share card image if specific featured_image is empty
+const defaultOgImage = 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80';
+const resolvedImage = image && image.trim() !== '' ? image : defaultOgImage;
+const ogImage = resolvedImage.startsWith('http') 
+	? resolvedImage 
+	: new URL(resolvedImage, Astro.site ?? Astro.url.origin).href;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		
+		<!-- SEO Meta Tags -->
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonicalURL} />
+		
+		<!-- Open Graph / Facebook / WhatsApp -->
+		<meta property="og:type" content={type} />
+		<meta property="og:site_name" content="LuxeVoyageLab" />
+		<meta property="og:url" content={canonicalURL} />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:image" content={ogImage} />
+		<meta property="og:image:alt" content={title} />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content={canonicalURL} />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+
+		<!-- Google AdSense Verification & Auto Ads -->
+		<meta name="google-adsense-account" content="ca-pub-6193006802253158" />
+		<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6193006802253158" crossorigin="anonymous"></script>
+	</head>
+	<body>
+		<!-- Header Navbar -->
+		<header class="header">
+			<div class="container header-container">
+				<a href="/" class="logo" title="LuxeVoyageLab - Intelligence on Ultra-Luxury Travel">
+					<span class="logo-mark">
+						<!-- Premium Compass Rose SVG Icon -->
+						<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
+							<polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon>
+							<circle cx="12" cy="12" r="2.5"></circle>
+						</svg>
+					</span>
+					<span class="logo-text">LUXE<span>VOYAGE</span>LAB</span>
+				</a>
+				<nav class="nav">
+					<a href="/" class="nav-link">Dossiers</a>
+					<a href="/sitemap" class="nav-link">The Compendium</a>
+					<a href="/about" class="nav-link">Editorial Charter</a>
+					<a href="/search" class="nav-link search-nav-btn" title="Search Intelligence Dossiers">
+						<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+						<span>Search</span>
+					</a>
+				</nav>
+			</div>
+		</header>
+
+		<!-- Main Content Slot -->
+		<main>
+			<slot />
+		</main>
+
+		<!-- Footer -->
+		<footer class="footer">
+			<div class="container footer-container">
+				<div class="footer-top">
+					<div class="footer-brand">
+						<div class="footer-logo">
+							<span class="logo-text">LUXE<span>VOYAGE</span>LAB</span>
+						</div>
+						<p class="footer-desc">
+							The definitive analytical intelligence journal on ultra-luxury hospitality, private island buyouts, superyacht charters, and bespoke private aviation. Verified rates, contract fine print, and operational reality for the modern high-net-worth traveler.
+						</p>
+					</div>
+					<div class="footer-quote-box">
+						<span class="quote-tag">EDITORIAL CREDO</span>
+						<p class="quote-text">
+							"True luxury is uncompromising transparency. We dissect the fine print that glossy PR brochures omit."
+						</p>
+					</div>
+				</div>
+
+				<div class="footer-divider"></div>
+
+				<div class="footer-bottom">
+					<p>&copy; {new Date().getFullYear()} LuxeVoyageLab. All rights reserved. Published for high-net-worth travel research.</p>
+					<div class="footer-links">
+						<a href="/sitemap" class="footer-link">The Compendium</a>
+						<a href="/about" class="footer-link">Editorial Charter</a>
+						<a href="/privacy" class="footer-link">Privacy Policy</a>
+						<a href="/terms" class="footer-link">Terms of Service</a>
+						<a href="/contact" class="footer-link">Desk Inquiries</a>
+						<a href="/disclaimer" class="footer-link">Affiliate Disclosure</a>
+					</div>
+				</div>
+			</div>
+		</footer>
+	</body>
+</html>
+
+<style>
+	.header {
+		background-color: rgba(8, 9, 12, 0.88);
+		backdrop-filter: blur(16px);
+		border-bottom: 1px solid var(--border-color);
+		position: sticky;
+		top: 0;
+		z-index: 100;
+		padding: 1.15rem 0;
+		transition: var(--transition);
+	}
+
+	.header-container {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+	}
+
+	.logo {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.75rem;
+		text-decoration: none;
+	}
+
+	.logo-mark {
+		color: var(--gold-primary);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		background: rgba(197, 160, 89, 0.08);
+		border: 1px solid var(--border-gold);
+		border-radius: 2px;
+		transition: var(--transition);
+	}
+
+	.logo:hover .logo-mark {
+		background: rgba(197, 160, 89, 0.16);
+		transform: rotate(45deg);
+		color: var(--gold-light);
+	}
+
+	.logo-text {
+		font-family: var(--font-serif);
+		font-size: 1.35rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		color: var(--text-primary);
+	}
+
+	.logo-text span {
+		color: var(--gold-primary);
+	}
+
+	.nav {
+		display: flex;
+		align-items: center;
+		gap: 2rem;
+	}
+
+	.nav-link {
+		font-family: var(--font-sans);
+		font-size: 0.85rem;
+		font-weight: 500;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--text-secondary);
+		padding: 0.4rem 0.15rem;
+		position: relative;
+		transition: var(--transition);
+	}
+
+	.nav-link:hover {
+		color: var(--gold-primary);
+	}
+
+	.search-nav-btn {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.45rem;
+		background: var(--bg-surface);
+		border: 1px solid var(--border-color);
+		padding: 0.35rem 0.85rem;
+		border-radius: 2px;
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		color: var(--text-secondary);
+	}
+
+	.search-nav-btn:hover {
+		border-color: var(--gold-primary);
+		color: var(--gold-primary);
+		box-shadow: 0 0 12px rgba(197, 160, 89, 0.15);
+	}
+
+	/* Footer */
+	.footer {
+		background-color: #060709;
+		border-top: 1px solid var(--border-color);
+		padding: 5rem 0 3.5rem;
+		margin-top: 6rem;
+		position: relative;
+	}
+
+	.footer::before {
+		content: '';
+		position: absolute;
+		top: 0;
+		left: 50%;
+		transform: translateX(-50%);
+		width: 200px;
+		height: 1px;
+		background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+	}
+
+	.footer-container {
+		display: flex;
+		flex-direction: column;
+		gap: 3rem;
+	}
+
+	.footer-top {
+		display: grid;
+		grid-template-columns: 1.4fr 1fr;
+		gap: 3.5rem;
+		align-items: start;
+	}
+
+	.footer-brand {
+		max-width: 580px;
+	}
+
+	.footer-desc {
+		margin-top: 1rem;
+		font-size: 0.925rem;
+		color: var(--text-muted);
+		line-height: 1.7;
+	}
+
+	.footer-quote-box {
+		background: var(--bg-surface);
+		border: 1px solid var(--border-gold);
+		padding: 1.75rem;
+		border-radius: 2px;
+		position: relative;
+	}
+
+	.quote-tag {
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		color: var(--gold-primary);
+		margin-bottom: 0.5rem;
+		display: block;
+	}
+
+	.quote-text {
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 1.05rem;
+		color: var(--text-secondary);
+		line-height: 1.5;
+	}
+
+	.footer-divider {
+		height: 1px;
+		background-color: var(--border-color);
+		width: 100%;
+	}
+
+	.footer-bottom {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+		font-size: 0.8rem;
+		color: var(--text-muted);
+	}
+
+	.footer-links {
+		display: flex;
+		gap: 1.75rem;
+		flex-wrap: wrap;
+	}
+
+	.footer-link {
+		color: var(--text-secondary);
+		letter-spacing: 0.05em;
+	}
+
+	.footer-link:hover {
+		color: var(--gold-primary);
+	}
+
+	@media (max-width: 860px) {
+		.footer-top {
+			grid-template-columns: 1fr;
+			gap: 2rem;
+		}
+
+		.nav {
+			gap: 1.25rem;
+		}
+
+		.search-nav-btn span {
+			display: none;
+		}
+
+		.footer-bottom {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+
+		.footer-links {
+			gap: 1.25rem;
+		}
+	}
+</style>

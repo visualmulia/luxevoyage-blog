@@ -1,0 +1,24 @@
+backend:
+  name: github
+  repo: visualmulia/luxevoyage-blog
+  branch: main
+  base_url: https://luxevoyage-blog.vercel.app
+  auth_endpoint: api/auth
+
+media_folder: "public/images/uploads"
+public_folder: "/images/uploads"
+
+collections:
+  - name: "blog"
+    label: "Intelligence Dossiers"
+    folder: "src/content/blog"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "date" }
+      - { label: "Author", name: "author", widget: "string", default: "LuxeVoyage Editorial Desk" }
+      - { label: "Featured Image", name: "featured_image", widget: "image", required: false }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Tags", name: "tags", widget: "list", default: ["Ultra-Luxury", "Charter Intelligence"] }
+      - { label: "Body", name: "body", widget: "markdown" }

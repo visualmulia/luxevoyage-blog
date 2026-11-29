@@ -1,0 +1,555 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+
+// Fetch all blog posts
+const posts = await getCollection('blog');
+
+// Define luxury taxonomy clusters
+const categories = [
+	{
+		id: 'private-islands',
+		title: 'Private Islands & Sovereign Buyouts',
+		tagline: 'TERRESTRIAL ISOLATION & ESTATE TAKEOVERS',
+		iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1"></path><path d="M12 18v-8"></path><path d="M12 10a5 5 0 0 1 5-5c1 0 2.5 1 2.5 2.5S18 10 17 10"></path><path d="M12 10a5 5 0 0 0-5-5c-1 0-2.5 1-2.5 2.5S6 10 7 10"></path></svg>`,
+		description: 'Forensic audits of autonomous private atolls, hotel buyouts, staff-to-guest ratios, and amphibious aviation transfer calculations across Indonesia, the Caribbean, and Europe.',
+		slugs: [
+			'what-an-18000-a-night-private-island-in-indonesia-actually-includes',
+			'how-much-does-it-cost-to-rent-an-entire-private-island',
+			'what-is-a-hotel-buyout-and-what-does-exclusive-use-include',
+		]
+	},
+	{
+		id: 'superyachts',
+		title: 'Superyacht Charter Economics',
+		tagline: 'MARINE ACCOUNTING & APA RECONCILIATIONS',
+		iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18a1 1 0 0 0 .93-1.36l-2.4-6a1 1 0 0 0-.93-.64H5.4a1 1 0 0 0-.93.64l-2.4 6A1 1 0 0 0 3 19Z"></path><path d="M8 11V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v5"></path><path d="M12 5V2"></path></svg>`,
+		description: 'Dissecting MYBA plus-expenses contracts, Advance Provisioning Allowance (APA) ledgers, fuel burn mathematics, and crew gratuity standards in the Mediterranean and Caribbean.',
+		slugs: [
+			'superyacht-charter-cost-what-the-weekly-rate-includes-and-costs-extra',
+			'what-is-apa-on-a-yacht-charter-and-how-is-it-reconciled',
+			'all-inclusive-vs-plus-expenses-yacht-charters-side-by-side-cost-example',
+		]
+	},
+	{
+		id: 'luxury-rail',
+		title: 'Historic Grand Sleeper Trains',
+		tagline: 'VINTAGE CONTINENTAL ART DECO RAIL',
+		iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"></rect><path d="M4 11h16"></path><path d="M12 3v8"></path><path d="m8 19-2 3"></path><path d="m16 19 2 3"></path><circle cx="8" cy="15" r="1"></circle><circle cx="16" cy="15" r="1"></circle></svg>`,
+		description: 'Architectural cabin comparisons, en-suite bathroom availability, and seasonal departure pricing audits aboard Belmond’s Venice Simplon-Orient-Express and global grand sleeper journeys.',
+		slugs: [
+			'venice-simplon-orient-express-historic-cabin-vs-suite-vs-grand-suite',
+			'how-much-does-the-venice-simplon-orient-express-cost-from-paris-to-venice',
+		]
+	},
+	{
+		id: 'aviation-valuation',
+		title: 'Private Aviation & Comparative Valuation',
+		tagline: 'AIRCRAFT PART 135 & CAPITAL ALLOCATION',
+		iconSvg: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>`,
+		description: 'Line-item audits of private jet charter invoices, federal excise tax (FET) calculations, and macro trade-off studies comparing superyachts against private island buyouts.',
+		slugs: [
+			'whats-included-in-a-private-jet-charter-quote',
+			'private-island-vs-superyacht-for-12-guests-what-are-you-paying-for',
+		]
+	}
+];
+
+// Helper to get post by slug
+const getPostBySlug = (slug: string) => posts.find((p) => p.slug === slug);
+
+// Format date helper
+const formatDate = (dateStr: string | Date) => {
+	const options: Intl.DateTimeFormatOptions = { year: 'numeric', month: 'short', day: 'numeric' };
+	return new Date(dateStr).toLocaleDateString('en-US', options);
+};
+---
+
+<Layout 
+	title="The Compendium - LuxeVoyageLab Intelligence Archive" 
+	description="The complete topic compendium of LuxeVoyageLab: structured intelligence on private islands, superyacht charters, luxury rail, and private aviation.">
+	
+	<!-- Hero Section -->
+	<section class="compendium-hero">
+		<div class="container hero-inner">
+			<span class="luxury-badge">TAXONOMY & REPOSITORY</span>
+			<h1>The Intelligence Compendium</h1>
+			<p class="lead">
+				Structured financial intelligence and operational dossiers on ultra-luxury hospitality, chartered maritime vessels, and private transit, arranged by asset class.
+			</p>
+			<div class="hero-stats">
+				<div class="stat-item">
+					<span class="stat-number">{posts.length}</span>
+					<span class="stat-label">Published Dossiers</span>
+				</div>
+				<div class="stat-sep"></div>
+				<div class="stat-item">
+					<span class="stat-number">{categories.length}</span>
+					<span class="stat-label">Asset Categories</span>
+				</div>
+				<div class="stat-sep"></div>
+				<div class="stat-item">
+					<span class="stat-number">100%</span>
+					<span class="stat-label">Independent Audits</span>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Main Categories Section -->
+	<section class="compendium-content">
+		<div class="container content-container">
+			
+			<!-- Quick Jump Navigation -->
+			<div class="quick-nav luxury-card">
+				<span class="quick-nav-title">Asset Class Index:</span>
+				<div class="quick-nav-pills">
+					{categories.map((cat) => (
+						<a href={`#${cat.id}`} class="pill">
+							<span class="pill-dot">✦</span>
+							<span>{cat.title}</span>
+						</a>
+					))}
+					<a href="#charter-info" class="pill pill-secondary">
+						<span>Institutional Governance</span>
+					</a>
+				</div>
+			</div>
+
+			<!-- Categories List -->
+			<div class="categories-wrapper">
+				{categories.map((category) => {
+					// Get valid matched posts
+					const categoryPosts = category.slugs
+						.map((slug) => getPostBySlug(slug))
+						.filter((p) => p !== undefined);
+
+					return (
+						<div class="category-block luxury-card" id={category.id}>
+							<div class="category-header">
+								<div class="category-title-wrap">
+									<div class="category-icon-box" set:html={category.iconSvg}></div>
+									<div>
+										<span class="category-tagline">{category.tagline}</span>
+										<h2>{category.title}</h2>
+										<p class="category-desc">{category.description}</p>
+									</div>
+								</div>
+								<span class="post-count-badge">{categoryPosts.length} Dossiers</span>
+							</div>
+
+							<div class="post-grid">
+								{categoryPosts.map((post) => (
+									<a href={`/blog/${post.slug}`} class="post-card">
+										<div class="post-card-content">
+											<div class="post-card-meta">
+												<span class="post-date">{formatDate(post.data.date)}</span>
+												{post.data.tags && post.data.tags[0] && (
+													<span class="post-tag">#{post.data.tags[0]}</span>
+												)}
+											</div>
+											<h3 class="post-card-title">{post.data.title}</h3>
+											<p class="post-card-desc">
+												{post.data.description || (post.body ? post.body.slice(0, 110) + '...' : '')}
+											</p>
+										</div>
+										<span class="read-arrow">Examine Dossier →</span>
+									</a>
+								))}
+							</div>
+						</div>
+					);
+				})}
+			</div>
+
+			<!-- Core Governance Pages -->
+			<div class="governance-block luxury-card" id="charter-info">
+				<div class="category-header">
+					<div class="category-title-wrap">
+						<div class="category-icon-box">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><polygon points="12 2 15 9 22 12 15 15 12 22 9 15 2 12 9 9 12 2"></polygon></svg>
+						</div>
+						<div>
+							<span class="category-tagline">INSTITUTIONAL INFORMATION</span>
+							<h2>Editorial & Governance Documents</h2>
+							<p class="category-desc">Review LuxeVoyageLab’s editorial charter, data verification standards, privacy practices, and regulatory disclosures.</p>
+						</div>
+					</div>
+				</div>
+				<div class="essential-links-grid">
+					<a href="/about" class="essential-link-item luxury-card">
+						<span class="item-title">Editorial Charter</span>
+						<span class="item-desc">Our primary source rate verification and research standards.</span>
+					</a>
+					<a href="/contact" class="essential-link-item luxury-card">
+						<span class="item-title">Intelligence Desk Inquiries</span>
+						<span class="item-desc">Direct communications for family offices and charter desks.</span>
+					</a>
+					<a href="/privacy" class="essential-link-item luxury-card">
+						<span class="item-title">Privacy Policy</span>
+						<span class="item-desc">High-net-worth data protection and cookie management.</span>
+					</a>
+					<a href="/terms" class="essential-link-item luxury-card">
+						<span class="item-title">Terms of Service</span>
+						<span class="item-desc">Informational terms and financial audit disclaimers.</span>
+					</a>
+					<a href="/disclaimer" class="essential-link-item luxury-card">
+						<span class="item-title">Affiliate & Ad Disclosure</span>
+						<span class="item-desc">FTC compliance and commercial transparency.</span>
+					</a>
+				</div>
+			</div>
+
+		</div>
+	</section>
+</Layout>
+
+<style>
+	/* Hero Section */
+	.compendium-hero {
+		padding: 5.5rem 1.5rem 3.5rem;
+		border-bottom: 1px solid var(--border-color);
+		text-align: center;
+	}
+
+	.hero-inner {
+		max-width: 840px;
+		margin: 0 auto;
+	}
+
+	.compendium-hero h1 {
+		font-size: 3.25rem;
+		font-weight: 500;
+		color: var(--text-primary);
+		line-height: 1.15;
+		margin: 1.5rem 0 1rem;
+		letter-spacing: -0.01em;
+	}
+
+	.lead {
+		font-size: 1.1rem;
+		color: var(--text-secondary);
+		line-height: 1.7;
+		margin-bottom: 2.75rem;
+		font-weight: 300;
+	}
+
+	.hero-stats {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		background: var(--bg-surface);
+		border: 1px solid var(--border-gold);
+		padding: 1.25rem 2.5rem;
+		border-radius: 4px;
+		gap: 2.5rem;
+	}
+
+	.stat-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+	}
+
+	.stat-number {
+		font-family: var(--font-serif);
+		font-size: 1.6rem;
+		font-weight: 600;
+		color: var(--gold-primary);
+		line-height: 1.1;
+	}
+
+	.stat-label {
+		font-size: 0.72rem;
+		color: var(--text-muted);
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		margin-top: 0.35rem;
+	}
+
+	.stat-sep {
+		width: 1px;
+		height: 32px;
+		background: var(--border-color);
+	}
+
+	/* Content Section */
+	.compendium-content {
+		padding: 3.5rem 1.5rem 6rem;
+	}
+
+	.content-container {
+		max-width: 1040px;
+		margin: 0 auto;
+	}
+
+	/* Quick Nav */
+	.quick-nav {
+		padding: 1.5rem 1.75rem;
+		margin-bottom: 3.5rem;
+		display: flex;
+		flex-direction: column;
+		gap: 0.85rem;
+		background: #0D0E13;
+	}
+
+	.quick-nav-title {
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.18em;
+		color: var(--gold-primary);
+	}
+
+	.quick-nav-pills {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem;
+	}
+
+	.pill {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: var(--bg-surface);
+		border: 1px solid var(--border-color);
+		padding: 0.45rem 1rem;
+		border-radius: 2px;
+		font-size: 0.825rem;
+		font-weight: 500;
+		color: var(--text-secondary);
+		text-decoration: none;
+		letter-spacing: 0.05em;
+		transition: var(--transition);
+	}
+
+	.pill-dot {
+		color: var(--gold-primary);
+		font-size: 0.7rem;
+	}
+
+	.pill:hover {
+		border-color: var(--gold-primary);
+		color: var(--gold-primary);
+		background-color: var(--gold-subtle);
+		transform: translateY(-1px);
+	}
+
+	.pill-secondary {
+		border-style: dashed;
+		color: var(--text-muted);
+	}
+
+	/* Category Blocks */
+	.category-block {
+		padding: 2.75rem;
+		margin-bottom: 3.5rem;
+		scroll-margin-top: 3rem;
+		background: #0C0D11;
+	}
+
+	.category-header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		border-bottom: 1px solid var(--border-color);
+		padding-bottom: 1.75rem;
+		margin-bottom: 2rem;
+		gap: 2rem;
+	}
+
+	.category-title-wrap {
+		display: flex;
+		align-items: flex-start;
+		gap: 1.25rem;
+	}
+
+	.category-icon-box {
+		width: 52px;
+		height: 52px;
+		border-radius: 2px;
+		background: rgba(197, 160, 89, 0.06);
+		border: 1px solid var(--border-gold);
+		color: var(--gold-primary);
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+	}
+
+	.category-tagline {
+		font-size: 0.65rem;
+		font-weight: 700;
+		letter-spacing: 0.2em;
+		color: var(--gold-primary);
+		text-transform: uppercase;
+		display: block;
+		margin-bottom: 0.35rem;
+	}
+
+	.category-header h2 {
+		font-size: 1.75rem;
+		font-weight: 600;
+		color: var(--text-primary);
+		margin: 0 0 0.5rem;
+	}
+
+	.category-desc {
+		font-size: 0.95rem;
+		color: var(--text-secondary);
+		line-height: 1.6;
+		margin: 0;
+		font-weight: 300;
+		max-width: 700px;
+	}
+
+	.post-count-badge {
+		background: var(--gold-subtle);
+		color: var(--gold-primary);
+		border: 1px solid var(--border-gold);
+		font-size: 0.72rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		padding: 0.35rem 0.85rem;
+		border-radius: 2px;
+		white-space: nowrap;
+	}
+
+	/* Post Grid */
+	.post-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+		gap: 1.5rem;
+	}
+
+	.post-card {
+		background: var(--bg-surface);
+		border: 1px solid var(--border-color);
+		border-radius: 2px;
+		padding: 1.75rem;
+		text-decoration: none;
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		transition: var(--transition);
+	}
+
+	.post-card:hover {
+		border-color: var(--border-gold);
+		transform: translateY(-2px);
+		box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+	}
+
+	.post-card-meta {
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 0.85rem;
+	}
+
+	.post-date {
+		font-size: 0.75rem;
+		color: var(--text-muted);
+	}
+
+	.post-tag {
+		font-size: 0.68rem;
+		font-weight: 600;
+		color: var(--gold-primary);
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.post-card-title {
+		font-family: var(--font-serif);
+		font-size: 1.15rem;
+		font-weight: 600;
+		color: var(--text-primary);
+		line-height: 1.35;
+		margin: 0 0 0.6rem;
+	}
+
+	.post-card-desc {
+		font-size: 0.85rem;
+		color: var(--text-secondary);
+		line-height: 1.55;
+		margin: 0 0 1.5rem;
+		font-weight: 300;
+	}
+
+	.read-arrow {
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--gold-primary);
+		display: inline-flex;
+		align-items: center;
+		gap: 0.35rem;
+		transition: gap 0.2s ease;
+	}
+
+	.post-card:hover .read-arrow {
+		color: var(--gold-light);
+		gap: 0.6rem;
+	}
+
+	/* Governance Block */
+	.governance-block {
+		padding: 2.75rem;
+		background: #0C0D11;
+	}
+
+	.essential-links-grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.essential-link-item {
+		display: flex;
+		flex-direction: column;
+		padding: 1.5rem;
+		text-decoration: none;
+		background: var(--bg-surface);
+	}
+
+	.essential-link-item:hover {
+		border-color: var(--border-gold);
+		transform: translateY(-2px);
+	}
+
+	.item-title {
+		font-family: var(--font-serif);
+		font-size: 1.1rem;
+		font-weight: 600;
+		color: var(--text-primary);
+		margin-bottom: 0.35rem;
+	}
+
+	.item-desc {
+		font-size: 0.825rem;
+		color: var(--text-muted);
+		line-height: 1.5;
+		font-weight: 300;
+	}
+
+	@media (max-width: 768px) {
+		.compendium-hero h1 {
+			font-size: 2.4rem;
+		}
+		.category-header {
+			flex-direction: column;
+			gap: 1.25rem;
+		}
+		.hero-stats {
+			flex-direction: column;
+			gap: 1.25rem;
+		}
+		.stat-sep {
+			width: 60px;
+			height: 1px;
+		}
+	}
+</style>

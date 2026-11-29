@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luxevoyage-blog.vercel.app/sitemap-index.xml
