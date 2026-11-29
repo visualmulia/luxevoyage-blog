@@ -4,7 +4,7 @@ title: "Private Island vs. Superyacht for 12 Guests: What Are You Actually
 date: 2026-11-28
 author: KAROONG Editorial Desk
 featured_image: /images/uploads/lush-island-and-anchored-superyacht-1.png
-ogImage: /images/uploads/lush-island-and-anchored-superyacht-1.png
+ogImage: /images/uploads/private-island-vs.-superyacht-6.png
 description: A head-to-head financial and lifestyle comparison. For a $150,000
   to $250,000 week, should you book an anchored private island or a mobile
   mega-yacht?
