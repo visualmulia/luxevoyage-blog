@@ -77,11 +77,16 @@ const ogImage = resolvedImage.startsWith('http')
 			<div class="masthead">
 				<div class="container masthead-container">
 					<div class="masthead-brand">
-						<a href="/" class="brand-wordmark" title="KAROONG — What Luxury Really Costs">
-							<span class="wordmark-main">KAROONG</span>
-							<span class="wordmark-dot">.</span>
+						<a href="/" class="brand-link" title="KAROONG — What Luxury Really Costs">
+							<img src="/images/karoong-crown-logo.png" alt="KAROONG Crown Logo" class="brand-logo-img" />
+							<div class="brand-text-block">
+								<div class="brand-wordmark">
+									<span class="wordmark-main">KAROONG</span>
+									<span class="wordmark-dot">.</span>
+								</div>
+								<span class="brand-tagline">What Luxury Really Costs.</span>
+							</div>
 						</a>
-						<span class="brand-tagline">What Luxury Really Costs.</span>
 					</div>
 
 					<nav class="nav">
@@ -107,11 +112,16 @@ const ogImage = resolvedImage.startsWith('http')
 			<div class="container footer-container">
 				<div class="footer-top">
 					<div class="footer-brand">
-						<a href="/" class="footer-logo">
-							<span class="footer-wordmark">KAROONG</span>
-							<span class="footer-dot">.</span>
+						<a href="/" class="footer-logo-link" title="KAROONG — What Luxury Really Costs">
+							<img src="/images/karoong-crown-logo.png" alt="KAROONG Crown Logo" class="footer-logo-img" />
+							<div class="footer-text-block">
+								<div class="footer-logo">
+									<span class="footer-wordmark">KAROONG</span>
+									<span class="footer-dot">.</span>
+								</div>
+								<span class="footer-tagline">What Luxury Really Costs.</span>
+							</div>
 						</a>
-						<span class="footer-tagline">What Luxury Really Costs.</span>
 						<p class="footer-desc">
 							An independent publication examining the real invoices, contracts, and operational economics of ultra-luxury experiences. We dissect the fine print that glossy PR brochures omit—from private island buyouts to superyacht charters and presidential private rail.
 						</p>
@@ -207,14 +217,38 @@ const ogImage = resolvedImage.startsWith('http')
 
 	.masthead-brand {
 		display: flex;
+		align-items: center;
+	}
+
+	.brand-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.95rem;
+		text-decoration: none;
+	}
+
+	.brand-logo-img {
+		height: 48px;
+		width: auto;
+		object-fit: contain;
+		display: block;
+		transition: transform 0.25s ease;
+	}
+
+	.brand-link:hover .brand-logo-img {
+		transform: rotate(-3deg) scale(1.04);
+	}
+
+	.brand-text-block {
+		display: flex;
 		flex-direction: column;
 		gap: 0.15rem;
+		justify-content: center;
 	}
 
 	.brand-wordmark {
 		display: inline-flex;
 		align-items: baseline;
-		text-decoration: none;
 		line-height: 1;
 	}
 
@@ -237,8 +271,8 @@ const ogImage = resolvedImage.startsWith('http')
 
 	.brand-tagline {
 		font-family: var(--font-sans);
-		font-size: 0.7rem;
-		font-weight: 600;
+		font-size: 0.68rem;
+		font-weight: 700;
 		text-transform: uppercase;
 		letter-spacing: 0.16em;
 		color: var(--text-muted);
@@ -310,6 +344,26 @@ const ogImage = resolvedImage.startsWith('http')
 
 	.footer-brand {
 		max-width: 540px;
+	}
+
+	.footer-logo-link {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.85rem;
+		text-decoration: none;
+	}
+
+	.footer-logo-img {
+		height: 48px;
+		width: auto;
+		object-fit: contain;
+		filter: brightness(1.2);
+	}
+
+	.footer-text-block {
+		display: flex;
+		flex-direction: column;
+		gap: 0.15rem;
 	}
 
 	.footer-logo {

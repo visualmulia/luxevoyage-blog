@@ -254,7 +254,7 @@ const formatDate = (dateStr: string | Date) => {
 			<!-- Author Profile Box (E-E-A-T AdSense Compliance) -->
 			<div class="author-box karoong-card">
 				<div class="author-avatar">
-					<span>K</span>
+					<img src="/images/karoong-crown-logo.png" alt="KAROONG Editorial Desk" class="author-avatar-img" />
 				</div>
 				<div class="author-info">
 					<div class="author-badge">INDEPENDENT LUXURY FINANCIAL DESK</div>
@@ -612,27 +612,29 @@ const formatDate = (dateStr: string | Date) => {
 	/* Author Profile Box */
 	.author-box {
 		margin: 4.5rem 0 3rem;
-		padding: 2.25rem;
+		padding: 2.25rem 2.5rem;
 		background: #FFFFFF;
 		border: 1px solid var(--border-color);
 		display: grid;
-		grid-template-columns: 80px 1fr;
-		gap: 2rem;
+		grid-template-columns: 85px 1fr;
+		gap: 2.25rem;
 		align-items: center;
 	}
 
 	.author-avatar {
-		width: 72px;
-		height: 72px;
-		background: #151515;
-		color: #F6F5F1;
-		font-family: var(--font-sans);
-		font-size: 1.8rem;
-		font-weight: 900;
+		width: 80px;
+		height: 80px;
+		background: transparent;
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		border-radius: 0;
+	}
+
+	.author-avatar-img {
+		width: 100%;
+		height: 100%;
+		object-fit: contain;
+		display: block;
 	}
 
 	.author-badge {
