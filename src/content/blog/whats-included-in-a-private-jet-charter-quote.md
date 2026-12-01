@@ -2,7 +2,7 @@
 title: What’s Included in a Private Jet Charter Quote? (Line-Item Breakdown)
 date: 2026-11-27
 author: LuxeVoyage Editorial Desk
-featured_image: /images/uploads/jet-senja.jpg
+featured_image: /images/uploads/watermark-jet.jpg
 ogImage: /images/uploads/thumbnail-what’s-included-in-a-private-jet-charter-quote_.jpg
 description: Dissecting a private jet charter invoice. From flight hours and FET
   tax to de-icing surcharges and repositioning fees, here is what you actually
