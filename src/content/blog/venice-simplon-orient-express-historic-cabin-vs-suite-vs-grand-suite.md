@@ -61,7 +61,7 @@ The Grand Suites represent the absolute pinnacle of luxury historic rail travel 
 * **Dimensions:** A palatial **13.5 to 15 square meters (145 to 161 square feet)** of private living quarters.
 * **Layout:** A true two-room suite environment featuring a permanent master double bedroom (convertible to twin configuration on request) and a separate private salon lounge furnished with bespoke armchairs, plush velvet upholstery, hand-embroidered cushions, and antique French glassware.
 
-![]()
+![Grand Suite with separate salon and private bedroom aboard the Venice Simplon-Orient-Express](/images/uploads/grand-suite-dengan-salon-dan-kamar-tidur-terpisah.jpg)
 
 * **Bathroom & Plumbing Reality:** A handcrafted Italian marble bathroom featuring a **spacious walk-in shower**, WC, bidet (in select suites), heated towel rails, and bespoke amenities.
 * **Exclusive VIP Inclusions (Confirmed by Belmond):**
