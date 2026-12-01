@@ -2,61 +2,84 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
-// Fetch all blog posts
-const posts = await getCollection('blog');
+// Fetch all published blog posts
+const posts = (await getCollection('blog'))
+	.filter((p) => !p.data.draft)
+	.sort((a, b) => new Date(b.data.date).getTime() - new Date(a.data.date).getTime());
 
-// Define luxury taxonomy clusters
-const categories = [
+// Define luxury taxonomy clusters with curated anchors + dynamic tag routing
+const categoryDefs = [
 	{
 		id: 'private-islands',
 		title: 'Private Islands & Sovereign Buyouts',
 		tagline: 'TERRESTRIAL ISOLATION & ESTATE TAKEOVERS',
 		iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20a2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1"></path><path d="M12 18v-8"></path><path d="M12 10a5 5 0 0 1 5-5c1 0 2.5 1 2.5 2.5S18 10 17 10"></path><path d="M12 10a5 5 0 0 0-5-5c-1 0-2.5 1-2.5 2.5S6 10 7 10"></path></svg>`,
-		description: 'Forensic audits of autonomous private atolls, hotel buyouts, verified night rates, and amphibious aviation transfer calculations across Indonesia, the Caribbean, and Europe.',
-		slugs: [
+		description: 'Forensic audits of autonomous private atolls, hotel buyouts, luxury villas, and estate takeovers across Indonesia, the Caribbean, and Europe.',
+		curatedSlugs: [
 			'what-an-18000-a-night-private-island-in-indonesia-actually-includes',
 			'how-much-does-it-cost-to-rent-an-entire-private-island',
 			'what-is-a-hotel-buyout-and-what-does-exclusive-use-include',
-		]
+		],
+		matchKeywords: ['island', 'buyout', 'villa', 'resort', 'chateau', 'chalet', 'estate', 'necker']
 	},
 	{
 		id: 'superyachts',
 		title: 'Superyacht Charter Economics',
 		tagline: 'MARINE ACCOUNTING & APA RECONCILIATIONS',
 		iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 19h18a1 1 0 0 0 .93-1.36l-2.4-6a1 1 0 0 0-.93-.64H5.4a1 1 0 0 0-.93.64l-2.4 6A1 1 0 0 0 3 19Z"></path><path d="M8 11V6a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v5"></path><path d="M12 5V2"></path></svg>`,
-		description: 'Dissecting MYBA plus-expenses contracts, Advance Provisioning Allowance (APA) ledgers, fuel burn mathematics, and crew gratuity standards in the Mediterranean and Caribbean.',
-		slugs: [
+		description: 'Dissecting MYBA plus-expenses contracts, Advance Provisioning Allowance (APA) ledgers, BVI charters, fuel burn mathematics, and crew gratuity standards.',
+		curatedSlugs: [
 			'superyacht-charter-cost-what-the-weekly-rate-includes-and-costs-extra',
 			'what-is-apa-on-a-yacht-charter-and-how-is-it-reconciled',
 			'all-inclusive-vs-plus-expenses-yacht-charters-side-by-side-cost-example',
-		]
+		],
+		matchKeywords: ['yacht', 'superyacht', 'apa', 'catamaran', 'marina', 'charter-a-yacht', 'bvi']
 	},
 	{
 		id: 'luxury-rail',
 		title: 'Historic Grand Sleeper Trains',
-		tagline: 'VINTAGE CONTINENTAL ART DECO RAIL',
+		tagline: 'VINTAGE CONTINENTAL & GLOBAL RAIL',
 		iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="16" rx="2"></rect><path d="M4 11h16"></path><path d="M12 3v8"></path><path d="m8 19-2 3"></path><path d="m16 19 2 3"></path><circle cx="8" cy="15" r="1"></circle><circle cx="16" cy="15" r="1"></circle></svg>`,
-		description: 'Architectural cabin comparisons, en-suite bathroom availability, and seasonal departure pricing audits aboard Belmond’s Venice Simplon-Orient-Express and European rail routes.',
-		slugs: [
+		description: 'Architectural cabin comparisons, en-suite bathroom availability, and seasonal departure pricing audits aboard Belmond’s Venice Simplon-Orient-Express, Royal Scotsman, and global luxury rail.',
+		curatedSlugs: [
 			'venice-simplon-orient-express-historic-cabin-vs-suite-vs-grand-suite',
 			'how-much-does-the-venice-simplon-orient-express-cost-from-paris-to-venice',
-		]
+		],
+		matchKeywords: ['train', 'rail', 'orient-express', 'scotsman', 'rovos', 'maharajas', 'ghan', 'mountaineer', 'kyushu', 'andean']
 	},
 	{
 		id: 'aviation-valuation',
 		title: 'Private Aviation & Comparative Valuation',
 		tagline: 'AIRCRAFT PART 135 & CAPITAL ALLOCATION',
 		iconSvg: `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg>`,
-		description: 'Line-item audits of private jet charter invoices, federal excise tax (FET) calculations, and macro trade-off studies comparing superyachts against private island buyouts.',
-		slugs: [
+		description: 'Line-item audits of private jet charter quotes, expedition charters, VIP hospitality access, and macro trade-off studies across ultra-luxury travel.',
+		curatedSlugs: [
 			'whats-included-in-a-private-jet-charter-quote',
 			'private-island-vs-superyacht-for-12-guests-what-are-you-paying-for',
-		]
+		],
+		matchKeywords: ['jet', 'aviation', 'flight', 'helicopter', 'seaplane', 'expedition', 'safari', 'antarctica', 'f1', 'wimbledon', 'concierge']
 	}
 ];
 
-// Helper to get post by slug
-const getPostBySlug = (slug: string) => posts.find((p) => p.slug === slug);
+// Route every published post into a category (preserving curated order, zero posts left out)
+const assignedSlugs = new Set<string>();
+const categories = categoryDefs.map((cat) => {
+	const curated = cat.curatedSlugs
+		.map((s) => posts.find((p) => p.slug === s))
+		.filter((p): p is typeof posts[number] => Boolean(p));
+	curated.forEach((p) => assignedSlugs.add(p.slug));
+	return { ...cat, items: curated };
+});
+
+posts.forEach((post) => {
+	if (assignedSlugs.has(post.slug)) return;
+	const haystack = `${post.slug} ${post.data.title} ${(post.data.tags || []).join(' ')}`.toLowerCase();
+	const matched = categories.find((cat) => cat.matchKeywords.some((kw) => haystack.includes(kw))) || categories[3];
+	matched.items.push(post);
+	assignedSlugs.add(post.slug);
+});
+
+const getCategorySlugs = (cat: typeof categories[number]) => cat.items;
 
 // Format date helper
 const formatDate = (dateStr: string | Date) => {
@@ -111,9 +134,7 @@ const formatDate = (dateStr: string | Date) => {
 						<p class="cluster-desc">{cat.description}</p>
 
 						<div class="dossier-list">
-							{cat.slugs.map((slug) => {
-								const post = getPostBySlug(slug);
-								if (!post) return null;
+							{cat.items.map((post) => {
 								return (
 									<article class="dossier-item">
 										<a href={`/blog/${post.slug}`} class="dossier-link">

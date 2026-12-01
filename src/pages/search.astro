@@ -2,8 +2,8 @@
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
 
-// Fetch all posts to generate searchable client-side index
-const posts = await getCollection('blog');
+// Fetch all published posts to generate searchable client-side index
+const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
 const searchIndex = posts.map((post) => ({
 	title: post.data.title,
 	slug: post.slug,

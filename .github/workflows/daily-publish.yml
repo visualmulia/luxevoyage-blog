@@ -1,0 +1,60 @@
+name: KAROONG Daily Queue Auto-Publisher
+
+on:
+  schedule:
+    # Runs daily at 13:00 UTC (08:00 AM EST / 20:00 WIB / 21:00 WITA)
+    - cron: '0 13 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Dry run only (preview next queued dossier without publishing)'
+        required: false
+        default: false
+        type: boolean
+
+jobs:
+  publish-next-dossier:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Publish next queued dossier
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            node scripts/publish-next.mjs --dry-run
+          else
+            node scripts/publish-next.mjs
+          fi
+
+      - name: Verify Astro production build
+        run: npm run build
+
+      - name: Commit and push published dossier
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "github-actions[bot]@users.noreply.github.com"
+          if git diff --quiet && git diff --staged --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
+            echo "No new dossier published today. Exiting cleanly."
+            exit 0
+          fi
+          git add content_queue/ src/content/blog/
+          git commit -m "chore(auto-publish): release daily KAROONG dossier"
+          git pull origin main --rebase
+          git push origin main

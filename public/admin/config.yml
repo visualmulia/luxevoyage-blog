@@ -22,4 +22,15 @@ collections:
       - { label: "Social Share Image", name: "ogImage", widget: "image", required: false, hint: "Optional. Custom card for social shares (Open Graph & Twitter Card). Falls back to Featured Image if left blank." }
       - { label: "Description", name: "description", widget: "text" }
       - { label: "Tags", name: "tags", widget: "list", default: ["Ultra-Luxury", "Financial Audit", "Rate Audit"] }
+      - label: "The Cost Breakdown Panel (Optional)"
+        name: "costBreakdown"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Published Base Rate", name: "baseRate", widget: "string", required: false }
+          - { label: "Confirmed Inclusions", name: "inclusions", widget: "text", required: false }
+          - { label: "Mandatory & Extra Costs", name: "additionalCosts", widget: "text", required: false }
+          - { label: "Verification Source", name: "source", widget: "string", required: false }
+          - { label: "Source URL", name: "sourceUrl", widget: "string", required: false }
       - { label: "Body", name: "body", widget: "markdown" }

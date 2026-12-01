@@ -4,7 +4,7 @@ import Layout from '../../layouts/Layout.astro';
 
 // Generate paths for all blog posts
 export async function getStaticPaths() {
-	const posts = await getCollection('blog');
+	const posts = (await getCollection('blog')).filter((p) => !p.data.draft);
 	return posts.map((post) => ({
 		params: { slug: post.slug },
 		props: { post, allPosts: posts },
@@ -15,7 +15,7 @@ const { post, allPosts = [] } = Astro.props;
 const { Content } = await post.render();
 
 // Calculate related articles (max 3 posts excluding current post)
-const availablePosts = allPosts.length > 0 ? allPosts : await getCollection('blog');
+const availablePosts = (allPosts.length > 0 ? allPosts : await getCollection('blog')).filter((p) => !p.data.draft);
 const relatedByTag = availablePosts
 	.filter((p) => p.slug !== post.slug)
 	.filter((p) => {
@@ -103,12 +103,23 @@ const costBreakdowns: Record<string, {
 	}
 };
 
-const currentBreakdown = costBreakdowns[post.slug] || {
-	baseRate: 'Published by operator inquiry or master charter contract',
-	inclusions: 'Full private asset possession, core operational crew, and primary facilities.',
-	additionalCosts: 'Statutory hospitality taxes, transit logistics, and consumption-based provisions.',
-	source: 'KAROONG Verified Editorial Intelligence'
-};
+const fmBreakdown = post.data.costBreakdown;
+const hasCustomBreakdown = fmBreakdown && fmBreakdown.baseRate && fmBreakdown.baseRate.trim() !== '';
+
+const currentBreakdown = hasCustomBreakdown
+	? {
+		baseRate: fmBreakdown.baseRate,
+		inclusions: fmBreakdown.inclusions || 'See verified itemized inclusions in this dossier.',
+		additionalCosts: fmBreakdown.additionalCosts || 'See additional fees and exclusions in this dossier.',
+		source: fmBreakdown.source || 'KAROONG Verified Editorial Intelligence',
+		sourceUrl: fmBreakdown.sourceUrl || undefined
+	}
+	: (costBreakdowns[post.slug] || {
+		baseRate: 'Published by operator inquiry or master charter contract',
+		inclusions: 'Full private asset possession, core operational crew, and primary facilities.',
+		additionalCosts: 'Statutory hospitality taxes, transit logistics, and consumption-based provisions.',
+		source: 'KAROONG Verified Editorial Intelligence'
+	});
 
 // Calculate absolute social share image URL for schema and metadata
 const siteOrigin = Astro.site ? Astro.site.origin : Astro.url.origin;
@@ -128,16 +139,18 @@ const schema = {
   "image": schemaImageUrl,
   "datePublished": new Date(post.data.date).toISOString(),
   "dateModified": new Date(post.data.date).toISOString(),
+  "articleSection": post.data.tags?.[0] || "Ultra-Luxury Economics",
+  "keywords": (post.data.tags || []).join(', '),
   "author": {
     "@type": "Organization",
-    "name": "KAROONG Editorial Desk"
+    "name": post.data.author || "KAROONG Editorial Desk"
   },
   "publisher": {
     "@type": "Organization",
     "name": "KAROONG",
     "logo": {
       "@type": "ImageObject",
-      "url": new URL('/favicon.svg', siteOrigin).href
+      "url": new URL('/images/karoong-crown-logo.png', siteOrigin).href
     }
   },
   "mainEntityOfPage": {
