@@ -166,7 +166,7 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 				<div class="footer-top">
 					<div class="footer-brand">
 						<a href="/" class="footer-logo-link" title="KAROONG — What Luxury Really Costs">
-							<img src="/images/karoong-crown-logo.png" alt="KAROONG Crown Logo" class="footer-logo-img" />
+							<img src="/images/karoong-crown-logo-white.png" alt="KAROONG Crown Logo" class="footer-logo-img" />
 							<div class="footer-text-block">
 								<div class="footer-logo">
 									<span class="footer-wordmark">KAROONG</span>
@@ -616,7 +616,7 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 		height: 48px;
 		width: auto;
 		object-fit: contain;
-		filter: brightness(1.2);
+		display: block;
 	}
 
 	.footer-text-block {
@@ -704,7 +704,14 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 		flex-wrap: wrap;
 		gap: 1.5rem;
 		font-size: 0.78rem;
-		color: #7D7B75;
+		color: #B8B5AD;
+	}
+
+	.footer-copyright p {
+		color: #B8B5AD;
+		font-size: 0.78rem;
+		line-height: 1.5;
+		margin: 0;
 	}
 
 	.footer-links {
@@ -714,12 +721,12 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 	}
 
 	.footer-link {
-		color: #A5A39D;
+		color: #B8B5AD;
 		font-weight: 500;
 	}
 
 	.footer-link:hover {
-		color: #F6F5F1;
+		color: #FFFFFF;
 	}
 
 	@media (max-width: 860px) {
