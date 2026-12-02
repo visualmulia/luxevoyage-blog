@@ -62,8 +62,6 @@ The **Advance Provisioning Allowance (APA)** is often misunderstood by first-tim
 
 ### How the APA Is Reconciled (Surplus vs. Deficit)
 
-![](/images/uploads/kapten-mencocokkan-kuitansi-di-anjungan.jpg)
-
 The Captain maintains strict, itemized accounting with verified vendor receipts for every dollar or euro spent:
 
 1. **If an unspent balance remains:** At the conclusion of the charter, the Captain presents the final accounting balance sheet. Any remaining surplus is **refunded in full** to the charterer via bank wire transfer or credited against crew gratuities upon client instruction.
