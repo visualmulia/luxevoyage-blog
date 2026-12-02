@@ -83,6 +83,8 @@ Bawah Reserve applies an all-inclusive tariff model to Elang, but high-end clien
 
 ![](/images/uploads/seaplane-di-laguna-bawah.jpg)
 
+*AI-generated editorial illustrations by KAROONG, inspired by Elang Private Residence at Bawah Reserve.*
+
 Reaching the remote Anambas Archipelago requires an integrated sea-and-air corridor arranged directly by Bawah Reserve’s aviation desk:
 
 1. **VIP Chauffeur & Ferry (Singapore to Batam):** Private car transfer to Singapore’s Tanah Merah Ferry Terminal, express VIP ferry to Batam (Indonesia), and fast-track international immigration clearance.
