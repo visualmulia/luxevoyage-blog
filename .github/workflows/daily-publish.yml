@@ -18,6 +18,7 @@ jobs:
 
     permissions:
       contents: write
+      issues: write
 
     steps:
       - name: Checkout repository
@@ -35,6 +36,7 @@ jobs:
         run: npm ci
 
       - name: Publish next queued dossier
+        id: queue
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             node scripts/publish-next.mjs --dry-run
@@ -51,10 +53,97 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           if git diff --quiet && git diff --staged --quiet && [ -z "$(git ls-files --others --exclude-standard)" ]; then
-            echo "No new dossier published today. Exiting cleanly."
+            echo "No new dossier published today."
             exit 0
           fi
           git add content_queue/ src/content/blog/
           git commit -m "chore(auto-publish): release daily KAROONG dossier"
           git pull origin main --rebase
           git push origin main
+
+      - name: Manage low-stock / empty-queue alert
+        if: github.event.inputs.dry_run != 'true'
+        uses: actions/github-script@v7
+        env:
+          REMAINING_COUNT: ${{ steps.queue.outputs.remaining_count }}
+          ALERT_LEVEL: ${{ steps.queue.outputs.alert_level }}
+          PUBLISHED_SLUG: ${{ steps.queue.outputs.published_slug }}
+          PUBLISHED_TITLE: ${{ steps.queue.outputs.published_title }}
+        with:
+          script: |
+            const remaining = Number(process.env.REMAINING_COUNT || 0);
+            const alertLevel = process.env.ALERT_LEVEL || 'empty';
+            const publishedSlug = process.env.PUBLISHED_SLUG || '';
+            const publishedTitle = process.env.PUBLISHED_TITLE || '';
+            const { owner, repo } = context.repo;
+
+            const openIssues = await github.rest.issues.listForRepo({
+              owner,
+              repo,
+              state: 'open',
+              labels: 'queue-alert',
+              per_page: 10
+            });
+            const existing = openIssues.data[0];
+
+            if (alertLevel === 'ok') {
+              if (existing) {
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body: `Queue replenished. **${remaining}** dossier(s) are now queued in \`content_queue/\`. Closing this alert automatically.`
+                });
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  state: 'closed'
+                });
+              }
+              return;
+            }
+
+            const title = alertLevel === 'empty'
+              ? '[KAROONG Alert] Content queue is EMPTY (0 dossiers remaining)'
+              : `[KAROONG Alert] Low queue stock (${remaining} dossier(s) left)`;
+
+            const lastPublishedLine = publishedSlug
+              ? `- **Last released dossier:** \`${publishedTitle}\` (\`/blog/${publishedSlug}\`)\n`
+              : '';
+
+            const body = [
+              alertLevel === 'empty'
+                ? '### Action Required: KAROONG Queue Is Empty'
+                : `### Warning: KAROONG Queue Running Low (${remaining} Day(s) Left)`,
+              '',
+              lastPublishedLine + `- **Remaining stock in \`content_queue/\`:** ${remaining} dossier(s)`,
+              '- **Next action:** Generate and push the next batch of audited dossiers into `content_queue/` so daily publishing continues uninterrupted.',
+              '',
+              `_Automated notification from \`KAROONG Daily Queue Auto-Publisher\`._`
+            ].join('\n');
+
+            if (existing) {
+              if (existing.title !== title) {
+                await github.rest.issues.update({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  title
+                });
+                await github.rest.issues.createComment({
+                  owner,
+                  repo,
+                  issue_number: existing.number,
+                  body
+                });
+              }
+            } else {
+              await github.rest.issues.create({
+                owner,
+                repo,
+                title,
+                body,
+                labels: ['queue-alert']
+              });
+            }

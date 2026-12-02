@@ -5,8 +5,9 @@
  * Pops the next pre-audited Markdown dossier from `content_queue/`,
  * updates its frontmatter `date` to today's publish date (YYYY-MM-DD),
  * strips any leading queue order prefix (e.g., `003-` or `03-`),
- * moves it into `src/content/blog/`, and logs the release to
- * `content_queue/publish_history.csv`.
+ * moves it into `src/content/blog/`, logs the release to
+ * `content_queue/publish_history.csv`, and emits GitHub Actions
+ * outputs (`remaining_count`, `alert_level`) for low-stock/empty alerts.
  */
 
 import fs from 'node:fs';
@@ -16,6 +17,7 @@ const ROOT = process.cwd();
 const QUEUE_DIR = path.join(ROOT, 'content_queue');
 const BLOG_DIR = path.join(ROOT, 'src', 'content', 'blog');
 const HISTORY_FILE = path.join(QUEUE_DIR, 'publish_history.csv');
+const LOW_STOCK_THRESHOLD = 2;
 
 const isDryRun = process.argv.includes('--dry-run');
 
@@ -61,7 +63,6 @@ function updateFrontmatter(frontmatter, publishDate) {
     updated = `${updated}\ndate: "${publishDate}"`;
   }
 
-  // Ensure published posts are never marked as draft
   if (/^draft:\s*true\s*$/m.test(updated)) {
     updated = updated.replace(/^draft:\s*true\s*$/m, 'draft: false');
   }
@@ -85,10 +86,32 @@ function csvEscape(value) {
   return str;
 }
 
+function writeGitHubOutputs(outputs) {
+  const outputPath = process.env.GITHUB_OUTPUT;
+  if (!outputPath) return;
+  const lines = Object.entries(outputs).map(([key, value]) => {
+    const clean = String(value ?? '').replace(/\r?\n/g, ' ');
+    return `${key}=${clean}`;
+  });
+  fs.appendFileSync(outputPath, lines.join('\n') + '\n', 'utf8');
+}
+
+function getAlertLevel(remainingCount) {
+  if (remainingCount <= 0) return 'empty';
+  if (remainingCount <= LOW_STOCK_THRESHOLD) return 'low';
+  return 'ok';
+}
+
 function main() {
   const queued = listQueuedFiles();
   if (queued.length === 0) {
-    console.log('[KAROONG Queue] No queued dossiers found in content_queue/. Nothing to publish.');
+    console.log('[KAROONG Queue] ALERT: No queued dossiers found in content_queue/. Queue is EMPTY.');
+    writeGitHubOutputs({
+      published_slug: '',
+      published_title: '',
+      remaining_count: 0,
+      alert_level: 'empty',
+    });
     return;
   }
 
@@ -108,12 +131,21 @@ function main() {
   const title = extractTitle(frontmatter);
   const updatedFrontmatter = updateFrontmatter(frontmatter, publishDate);
   const finalContent = `---\n${updatedFrontmatter}\n---\n${body}`;
+  const remainingCount = queued.length - 1;
+  const alertLevel = getAlertLevel(remainingCount);
 
   console.log(`[KAROONG Queue] Next dossier: ${nextFile}`);
   console.log(`[KAROONG Queue] Target slug : /blog/${targetSlug}`);
   console.log(`[KAROONG Queue] Publish date: ${publishDate}`);
   console.log(`[KAROONG Queue] Title       : ${title}`);
-  console.log(`[KAROONG Queue] Remaining   : ${queued.length - 1} dossier(s) after release`);
+  console.log(`[KAROONG Queue] Remaining   : ${remainingCount} dossier(s) after release (alert: ${alertLevel})`);
+
+  writeGitHubOutputs({
+    published_slug: targetSlug,
+    published_title: title,
+    remaining_count: remainingCount,
+    alert_level: alertLevel,
+  });
 
   if (isDryRun) {
     console.log('[KAROONG Queue] Dry run enabled. No files modified.');
