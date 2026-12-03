@@ -72,6 +72,8 @@ If a private island beats a resort buyout on privacy, why do large retreats stil
 
 ![](/images/uploads/ballroom-resort.jpg)
 
+*AI-generated editorial illustrations by KAROONG. The scenes depict representative properties.*
+
 - - -
 
 ## 4. Contract Financial Structure: All-Inclusive Island vs. Resort Minimum Spend
