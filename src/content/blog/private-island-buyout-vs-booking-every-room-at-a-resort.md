@@ -2,7 +2,7 @@
 title: Private Island Buyout vs. Booking Every Room at a Resort
 date: 2026-12-03
 author: KAROONG Editorial Desk
-featured_image: /images/uploads/pulau-privat-dan-resort-pesisir-featured-image.jpg
+featured_image: /images/uploads/featured-image.jpg
 ogImage: /images/uploads/thumbnail-private-island-buyout.jpg
 description: Why reserving every suite at a mainland coastal resort does not
   deliver the same isolation as a private island buyout. Beach access laws,
