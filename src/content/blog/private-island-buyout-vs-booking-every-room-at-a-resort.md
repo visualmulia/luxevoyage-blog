@@ -1,7 +1,7 @@
 ---
 title: "Private Island Buyout vs. Booking Every Room at a Resort"
 description: "Why reserving every suite at a mainland coastal resort does not deliver the same isolation as a private island buyout. Beach access laws, day-visitor loopholes, and contract exclusions."
-date: "2026-12-05"
+date: "2026-12-03"
 author: "KAROONG Editorial Desk"
 tags: ["Private Island", "Hotel Buyout", "Exclusive Buyout", "Luxury Travel", "Contract Audit"]
 featured_image: ""
