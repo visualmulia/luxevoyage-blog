@@ -1,7 +1,7 @@
 ---
 title: "How Do You Get to a Private Island Resort?"
 description: "Comparing seaplanes, private Twin Otters, helicopters, and VIP ferries across three real private island transit routes: Bawah Reserve, Kokomo Fiji, and The Brando."
-date: "2026-12-06"
+date: "2026-12-04"
 author: "KAROONG Editorial Desk"
 tags: ["Private Island", "Aviation", "Seaplane", "Transit Logistics", "Luxury Travel"]
 featured_image: ""
