@@ -1,7 +1,7 @@
 ---
 title: "How Much Does It Cost to Charter a Yacht in the British Virgin Islands?"
 description: "A transparent breakdown of British Virgin Islands crewed yacht charter pricing. Weekly all-inclusive catamaran rates vs. motor yachts, BVI cruising taxes, and gratuity math."
-date: "2026-12-03"
+date: "2026-12-05"
 author: "KAROONG Editorial Desk"
 tags: ["Superyacht", "BVI", "Yacht Charter", "Cost Breakdown", "Caribbean"]
 featured_image: ""
