@@ -28,7 +28,8 @@ async function loadDossierIndex(req) {
   }
 
   const host = req.headers['x-forwarded-host'] || req.headers.host;
-  const proto = req.headers['x-forwarded-proto'] || (host && host.includes('localhost') ? 'http' : 'https');
+  const isLocalHost = host && (host.includes('localhost') || host.startsWith('127.0.0.1'));
+  const proto = req.headers['x-forwarded-proto'] || (isLocalHost ? 'http' : 'https');
 
   if (host) {
     try {
