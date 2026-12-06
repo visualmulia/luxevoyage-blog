@@ -1,7 +1,7 @@
 ---
 title: What an $18,000-a-Night Private Island in Indonesia Actually Includes
 date: 2026-11-20
-author: LuxeVoyage Editorial Desk
+author: "KAROONG Editorial Desk"
 featured_image: /images/uploads/featured-image-—-pulau-dari-udara.jpg
 ogImage: /images/uploads/thumbnail-what-an-18-000-a-night-private-island-in-indonesia.jpg
 description: A forensic financial breakdown of the Elang Private Residence

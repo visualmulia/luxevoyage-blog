@@ -1,7 +1,7 @@
 ---
 title: "Venice Simplon-Orient-Express: Historic Cabin vs. Suite vs. Grand Suite"
 date: 2026-11-22
-author: LuxeVoyage Editorial Desk
+author: "KAROONG Editorial Desk"
 featured_image: /images/uploads/featured-image-kereta-di-lembah-alpen.jpg
 ogImage: /images/uploads/thumbnail-venice-simplon-orient-express.jpg
 description: A definitive cabin comparison for the Venice

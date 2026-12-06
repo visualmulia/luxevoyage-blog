@@ -1,7 +1,7 @@
 ---
 title: "Superyacht Charter Cost: What the Weekly Rate Includes and What Costs Extra"
 date: 2026-11-21
-author: LuxeVoyage Editorial Desk
+author: "KAROONG Editorial Desk"
 featured_image: /images/uploads/featured-image-superyacht-berlabuh-di-amalfi.jpg
 ogImage: /images/uploads/thumbnail-superyacht-charter-cost.jpg
 description: A transparent breakdown of superyacht charter pricing under MYBA

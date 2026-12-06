@@ -1,7 +1,7 @@
 ---
 title: What Is a Hotel Buyout, and What Does Exclusive Use Include?
 date: 2026-11-25
-author: LuxeVoyage Editorial Desk
+author: "KAROONG Editorial Desk"
 featured_image: /images/uploads/hotel-group.jpg
 ogImage: /images/uploads/thumbnail-what-is-a-hotel-buyout-and-what-does-exclusive-use-include_.jpg
 description: Everything you need to know about taking over an entire boutique

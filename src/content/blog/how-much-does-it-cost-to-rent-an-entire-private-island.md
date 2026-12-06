@@ -2,7 +2,7 @@
 title: "How Much Does It Cost to Rent an Entire Private Island? (From $5,000 to $150,000 a Night)"
 description: "A global benchmark of private island rental rates across the Caribbean, South Pacific, and Asia. Capacity math, staffing tiers, and seasonal minimums explained."
 date: "2026-11-23"
-author: "LuxeVoyage Editorial Desk"
+author: "KAROONG Editorial Desk"
 tags: ["Private Island", "Island Buyouts", "Luxury Travel", "Global Pricing", "Financial Audit"]
 featured_image: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1200&q=80"
 ---

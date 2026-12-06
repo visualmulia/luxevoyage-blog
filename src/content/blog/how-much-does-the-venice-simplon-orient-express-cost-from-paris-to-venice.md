@@ -1,7 +1,7 @@
 ---
 title: How Much Does the Venice Simplon-Orient-Express Cost From Paris to Venice?
 date: 2026-11-24
-author: LuxeVoyage Editorial Desk
+author: "KAROONG Editorial Desk"
 featured_image: /images/uploads/midnight-blue-orient-express-through-green-hills-1-.png
 ogImage: /images/uploads/thumbnail-how-much-does-the-venice-simplon-orient-express-cost-from-paris-to-venice.jpg
 description: A complete price audit of the classic Paris to Venice rail journey.

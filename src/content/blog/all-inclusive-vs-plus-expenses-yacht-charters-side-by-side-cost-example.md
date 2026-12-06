@@ -1,7 +1,7 @@
 ---
 title: "All-Inclusive vs. Plus-Expenses Yacht Charters: A Side-by-Side Cost Example"
 date: 2026-11-26
-author: LuxeVoyage Editorial Desk
+author: "KAROONG Editorial Desk"
 featured_image: /images/uploads/watermark-yacht.jpg
 ogImage: /images/uploads/thumbnail-all-inclusive-vs-plus-expense.jpg
 description: Compare all-inclusive Caribbean catamaran charters against

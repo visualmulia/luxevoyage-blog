@@ -2,7 +2,7 @@
 title: "What Is APA on a Yacht Charter, and How Is It Reconciled?"
 description: "Demystifying the Advance Provisioning Allowance (APA). How captains track fuel, caviar, and marina fees, and what happens to leftover funds at disembarkation."
 date: "2026-11-23"
-author: "LuxeVoyage Editorial Desk"
+author: "KAROONG Editorial Desk"
 tags: ["Yacht Charter", "APA Explained", "Contract Terms", "Superyacht", "Financial Audit"]
 featured_image: "https://images.unsplash.com/photo-1544551763-46a013bb70d5?auto=format&fit=crop&w=1200&q=80"
 ---
