@@ -1,7 +1,7 @@
 ---
 title: "How Much Should You Tip a Yacht Charter Crew?"
 description: "Verified MYBA Mediterranean vs. US/Caribbean superyacht tipping guidelines. How to calculate 10% to 20% crew gratuities on the base charter fee and how the captain distributes it."
-date: "2026-12-07"
+date: "2026-12-06"
 author: "KAROONG Editorial Desk"
 tags: ["Superyacht", "Gratuity", "MYBA", "Yacht Charter", "Cost Breakdown"]
 featured_image: ""
