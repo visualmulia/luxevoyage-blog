@@ -255,6 +255,332 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 				});
 			})();
 		</script>
+
+		<!-- KAROONG Cost Concierge Floating Assistant -->
+		<div id="karoong-concierge" class="concierge-root">
+			<!-- Floating Teaser Bubble -->
+			<div id="concierge-teaser" class="concierge-teaser" role="status" aria-live="polite">
+				<button id="concierge-teaser-close" class="teaser-close" aria-label="Dismiss concierge suggestion" title="Dismiss">&times;</button>
+				<button id="concierge-teaser-trigger" class="teaser-body" type="button">
+					<span class="teaser-eyebrow">KAROONG CONCIERGE</span>
+					<span id="concierge-teaser-text" class="teaser-text">Where can a $100,000 luxury budget take you?</span>
+					<span class="teaser-cta">Ask Cost Desk &rarr;</span>
+				</button>
+			</div>
+
+			<!-- Concierge Chat Panel -->
+			<section id="concierge-panel" class="concierge-panel" aria-label="KAROONG Cost Concierge" aria-hidden="true">
+				<header class="concierge-header">
+					<div class="concierge-brand">
+						<img src="/images/karoong-crown-logo-white.png" alt="KAROONG" class="concierge-header-logo" />
+						<div>
+							<div class="concierge-title">KAROONG Cost Concierge</div>
+							<div class="concierge-subtitle">Verified Rate &amp; Contract Desk</div>
+						</div>
+					</div>
+					<div class="concierge-header-actions">
+						<button id="concierge-reset" class="concierge-icon-btn" type="button" title="New conversation" aria-label="Reset conversation">
+							<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+						</button>
+						<button id="concierge-close" class="concierge-icon-btn" type="button" title="Close concierge" aria-label="Close concierge">&times;</button>
+					</div>
+				</header>
+
+				<div id="concierge-messages" class="concierge-messages">
+					<div class="c-msg c-msg-bot">
+						<div class="c-bubble">
+							Welcome to the <strong>KAROONG Cost Desk</strong>. Share your budget, group size, or destination—I will match you with verified rates, hidden fees, and our full audit dossiers.
+						</div>
+						<div class="c-chips" id="concierge-starter-chips">
+							<button type="button" class="c-chip" data-prompt="Where can a $100,000 budget take 10 to 12 guests?">Where can $100k take 10–12 guests?</button>
+							<button type="button" class="c-chip" data-prompt="What does an $18,000-a-night private island actually include?">$18k/night private island audit</button>
+							<button type="button" class="c-chip" data-prompt="How much extra is APA and crew tip on a superyacht charter?">Superyacht APA &amp; tip math</button>
+							<button type="button" class="c-chip" data-prompt="Which Venice Simplon-Orient-Express cabins have a private shower and bathroom?">Orient Express private bathrooms</button>
+						</div>
+					</div>
+				</div>
+
+				<form id="concierge-form" class="concierge-form">
+					<input
+						id="concierge-input"
+						type="text"
+						class="concierge-input"
+						placeholder="Ask e.g. 'Budget $100k for 12 guests'..."
+						maxlength="500"
+						autocomplete="off"
+					/>
+					<button id="concierge-send" class="concierge-send-btn" type="submit" aria-label="Send question">
+						<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+					</button>
+				</form>
+				<div class="concierge-footnote">Grounded in KAROONG verified dossiers &bull; US English</div>
+			</section>
+
+			<!-- Floating Action Button -->
+			<button id="concierge-fab" class="concierge-fab" type="button" aria-label="Open KAROONG Cost Concierge" aria-expanded="false">
+				<img src="/images/karoong-crown-logo-white.png" alt="" class="fab-logo" />
+				<span class="fab-label">Cost Concierge</span>
+			</button>
+		</div>
+
+		<script is:inline>
+			(function() {
+				const fab = document.getElementById('concierge-fab');
+				const panel = document.getElementById('concierge-panel');
+				const closeBtn = document.getElementById('concierge-close');
+				const resetBtn = document.getElementById('concierge-reset');
+				const teaser = document.getElementById('concierge-teaser');
+				const teaserClose = document.getElementById('concierge-teaser-close');
+				const teaserTrigger = document.getElementById('concierge-teaser-trigger');
+				const teaserTextEl = document.getElementById('concierge-teaser-text');
+				const form = document.getElementById('concierge-form');
+				const input = document.getElementById('concierge-input');
+				const messagesEl = document.getElementById('concierge-messages');
+				const starterChips = document.getElementById('concierge-starter-chips');
+
+				if (!fab || !panel || !form || !input || !messagesEl) return;
+
+				const teaserPrompts = [
+					'Where can a $100,000 luxury budget take you?',
+					'Need help picking an island, yacht, or rail suite?',
+					'What does an $18,000/night buyout really include?'
+				];
+				let teaserIdx = 0;
+				let teaserTimer = null;
+				let history = [];
+				let isBusy = false;
+				let cachedLocalIndex = null;
+
+				function escapeHtml(str) {
+					return String(str || '')
+						.replace(/&/g, '&amp;')
+						.replace(/</g, '&lt;')
+						.replace(/>/g, '&gt;')
+						.replace(/"/g, '&quot;')
+						.replace(/'/g, '&#39;');
+				}
+
+				function formatMessageText(text) {
+					return escapeHtml(text)
+						.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+						.replace(/\n\n/g, '<br><br>')
+						.replace(/\n/g, '<br>');
+				}
+
+				function hideTeaser(remember) {
+					if (teaser) teaser.classList.remove('is-visible');
+					if (teaserTimer) {
+						clearInterval(teaserTimer);
+						teaserTimer = null;
+					}
+					if (remember) {
+						try { sessionStorage.setItem('karoong_concierge_teaser_dismissed', '1'); } catch {}
+					}
+				}
+
+				function openPanel(prefillPrompt) {
+					panel.classList.add('is-open');
+					panel.setAttribute('aria-hidden', 'false');
+					fab.setAttribute('aria-expanded', 'true');
+					fab.classList.add('is-open');
+					hideTeaser(true);
+					if (prefillPrompt) {
+						sendQuery(prefillPrompt);
+					} else {
+						setTimeout(() => input.focus(), 120);
+					}
+				}
+
+				function closePanel() {
+					panel.classList.remove('is-open');
+					panel.setAttribute('aria-hidden', 'true');
+					fab.setAttribute('aria-expanded', 'false');
+					fab.classList.remove('is-open');
+				}
+
+				function appendUserMessage(text) {
+					const wrap = document.createElement('div');
+					wrap.className = 'c-msg c-msg-user';
+					wrap.innerHTML = `<div class="c-bubble c-bubble-user">${escapeHtml(text)}</div>`;
+					messagesEl.appendChild(wrap);
+					messagesEl.scrollTop = messagesEl.scrollHeight;
+				}
+
+				function appendTyping() {
+					const wrap = document.createElement('div');
+					wrap.className = 'c-msg c-msg-bot c-typing-wrap';
+					wrap.innerHTML = `<div class="c-bubble c-typing"><span></span><span></span><span></span></div>`;
+					messagesEl.appendChild(wrap);
+					messagesEl.scrollTop = messagesEl.scrollHeight;
+					return wrap;
+				}
+
+				function appendBotMessage(reply, recommendations) {
+					const wrap = document.createElement('div');
+					wrap.className = 'c-msg c-msg-bot';
+					let cardsHtml = '';
+					if (Array.isArray(recommendations) && recommendations.length > 0) {
+						cardsHtml = '<div class="c-recs">' + recommendations.map((rec) => `
+							<a href="/blog/${escapeHtml(rec.slug)}" class="c-rec-card">
+								<span class="c-rec-tag">${escapeHtml(rec.tag || 'DOSSIER')}</span>
+								<span class="c-rec-title">${escapeHtml(rec.title)}</span>
+								${rec.baseRate ? `<span class="c-rec-rate">${escapeHtml(rec.baseRate)}</span>` : ''}
+								<span class="c-rec-cta">Read Full Cost Audit &rarr;</span>
+							</a>
+						`).join('') + '</div>';
+					}
+					wrap.innerHTML = `<div class="c-bubble">${formatMessageText(reply)}</div>${cardsHtml}`;
+					messagesEl.appendChild(wrap);
+					messagesEl.scrollTop = messagesEl.scrollHeight;
+				}
+
+				async function fallbackLocalConcierge(query) {
+					if (!cachedLocalIndex) {
+						const r = await fetch('/concierge-index.json');
+						const j = await r.json();
+						cachedLocalIndex = j.dossiers || [];
+					}
+					const q = query.toLowerCase();
+					const terms = q.replace(/[^a-z0-9$\s]/g, ' ').split(/\s+/).filter((w) => w.length >= 3);
+					const ranked = cachedLocalIndex
+						.map((d) => {
+							const hay = `${d.title} ${d.description} ${(d.tags || []).join(' ')} ${d.costBreakdown?.baseRate || ''} ${d.excerpt || ''}`.toLowerCase();
+							let score = 0;
+							terms.forEach((t) => { if (hay.includes(t)) score += 3; });
+							return { d, score };
+						})
+						.sort((a, b) => b.score - a.score);
+					const top = (ranked.filter((x) => x.score > 0).length ? ranked.filter((x) => x.score > 0) : ranked)
+						.slice(0, 3)
+						.map((x) => x.d);
+
+					const reply = [
+						`Based on KAROONG's verified rate archive, here are the closest cost breakdowns matching your question:`,
+						...top.map((d) => `• **${d.title}** — **${d.costBreakdown?.baseRate || 'Verified audit'}**`),
+						`Select any dossier card below to inspect itemized inclusions and operator terms.`
+					].join('\n\n');
+
+					return {
+						reply,
+						recommendations: top.map((d) => ({
+							slug: d.slug,
+							title: d.title,
+							tag: (d.tags && d.tags[0]) || 'DOSSIER',
+							baseRate: d.costBreakdown?.baseRate || ''
+						}))
+					};
+				}
+
+				async function sendQuery(rawText) {
+					const text = String(rawText || '').trim();
+					if (!text || isBusy) return;
+
+					isBusy = true;
+					input.value = '';
+					appendUserMessage(text);
+					const typingEl = appendTyping();
+
+					try {
+						let data = null;
+						const res = await fetch('/api/concierge', {
+							method: 'POST',
+							headers: { 'Content-Type': 'application/json' },
+							body: JSON.stringify({ message: text, history })
+						});
+						if (res.ok) {
+							data = await res.json();
+						} else {
+							data = await fallbackLocalConcierge(text);
+						}
+
+						typingEl.remove();
+						appendBotMessage(data.reply, data.recommendations);
+						history.push({ role: 'user', content: text });
+						history.push({ role: 'assistant', content: data.reply });
+						if (history.length > 8) history = history.slice(-8);
+					} catch {
+						try {
+							const fallbackData = await fallbackLocalConcierge(text);
+							typingEl.remove();
+							appendBotMessage(fallbackData.reply, fallbackData.recommendations);
+						} catch {
+							typingEl.remove();
+							appendBotMessage('Unable to reach the KAROONG Cost Desk right now. Please try our archive search at /search.', []);
+						}
+					} finally {
+						isBusy = false;
+					}
+				}
+
+				fab.addEventListener('click', () => {
+					if (panel.classList.contains('is-open')) {
+						closePanel();
+					} else {
+						openPanel();
+					}
+				});
+
+				if (closeBtn) closeBtn.addEventListener('click', closePanel);
+
+				if (resetBtn) {
+					resetBtn.addEventListener('click', () => {
+						history = [];
+						const children = Array.from(messagesEl.children);
+						children.slice(1).forEach((el) => el.remove());
+						input.focus();
+					});
+				}
+
+				if (teaserClose) {
+					teaserClose.addEventListener('click', (e) => {
+						e.stopPropagation();
+						hideTeaser(true);
+					});
+				}
+
+				if (teaserTrigger) {
+					teaserTrigger.addEventListener('click', () => {
+						const prompt = teaserTextEl ? teaserTextEl.textContent : '';
+						openPanel(prompt);
+					});
+				}
+
+				if (starterChips) {
+					starterChips.querySelectorAll('.c-chip').forEach((chip) => {
+						chip.addEventListener('click', () => {
+							const prompt = chip.getAttribute('data-prompt');
+							if (prompt) sendQuery(prompt);
+						});
+					});
+				}
+
+				form.addEventListener('submit', (e) => {
+					e.preventDefault();
+					sendQuery(input.value);
+				});
+
+				document.addEventListener('keydown', (e) => {
+					if (e.key === 'Escape' && panel.classList.contains('is-open')) {
+						closePanel();
+					}
+				});
+
+				// Show subtle floating bubble prompt after delay unless dismissed
+				let dismissed = false;
+				try { dismissed = sessionStorage.getItem('karoong_concierge_teaser_dismissed') === '1'; } catch {}
+				if (teaser && !dismissed) {
+					setTimeout(() => {
+						if (!panel.classList.contains('is-open')) {
+							teaser.classList.add('is-visible');
+							teaserTimer = setInterval(() => {
+								teaserIdx = (teaserIdx + 1) % teaserPrompts.length;
+								if (teaserTextEl) teaserTextEl.textContent = teaserPrompts[teaserIdx];
+							}, 7500);
+						}
+					}, 1800);
+				}
+			})();
+		</script>
 	</body>
 </html>
 
@@ -807,6 +1133,442 @@ const resolvedOgImage = candidateImage.startsWith('http://') || candidateImage.s
 
 		.footer-links {
 			gap: 1.2rem;
+		}
+	}
+
+	/* KAROONG Cost Concierge Floating Assistant */
+	.concierge-root {
+		position: fixed;
+		right: 1.5rem;
+		bottom: 1.5rem;
+		z-index: 250;
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		gap: 0.75rem;
+		font-family: var(--font-sans);
+	}
+
+	.concierge-teaser {
+		position: relative;
+		max-width: 290px;
+		background: #FFFFFF;
+		border: 1.5px solid #151515;
+		box-shadow: 0 12px 30px rgba(21, 21, 21, 0.14);
+		opacity: 0;
+		transform: translateY(8px);
+		pointer-events: none;
+		transition: opacity 0.25s ease, transform 0.25s ease;
+	}
+
+	.concierge-teaser.is-visible {
+		opacity: 1;
+		transform: translateY(0);
+		pointer-events: auto;
+	}
+
+	.teaser-close {
+		position: absolute;
+		top: 0.35rem;
+		right: 0.45rem;
+		background: none;
+		border: none;
+		color: var(--text-muted);
+		font-size: 1rem;
+		line-height: 1;
+		cursor: pointer;
+		padding: 0.15rem 0.25rem;
+	}
+
+	.teaser-close:hover {
+		color: #151515;
+	}
+
+	.teaser-body {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 0.25rem;
+		width: 100%;
+		background: none;
+		border: none;
+		padding: 0.85rem 1.75rem 0.85rem 1rem;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.teaser-eyebrow {
+		font-size: 0.58rem;
+		font-weight: 800;
+		letter-spacing: 0.16em;
+		color: var(--accent-navy);
+		text-transform: uppercase;
+	}
+
+	.teaser-text {
+		font-family: var(--font-serif);
+		font-size: 0.96rem;
+		font-weight: 500;
+		line-height: 1.32;
+		color: #151515;
+	}
+
+	.teaser-cta {
+		font-size: 0.66rem;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent-navy);
+		margin-top: 0.1rem;
+	}
+
+	.concierge-fab {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		background: #151515;
+		color: #F6F5F1;
+		border: 1.5px solid #223B53;
+		padding: 0.65rem 1.1rem;
+		cursor: pointer;
+		box-shadow: 0 10px 26px rgba(21, 21, 21, 0.22);
+		transition: var(--transition);
+	}
+
+	.concierge-fab:hover,
+	.concierge-fab.is-open {
+		background: var(--accent-navy);
+		border-color: #151515;
+		color: #FFFFFF;
+	}
+
+	.fab-logo {
+		width: 22px;
+		height: 22px;
+		object-fit: contain;
+		display: block;
+	}
+
+	.fab-label {
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		white-space: nowrap;
+	}
+
+	.concierge-panel {
+		display: none;
+		flex-direction: column;
+		width: 390px;
+		max-width: calc(100vw - 2rem);
+		height: 540px;
+		max-height: calc(100dvh - 6.5rem);
+		background: #FFFFFF;
+		border: 2px solid #151515;
+		box-shadow: 0 22px 54px rgba(21, 21, 21, 0.22);
+		overflow: hidden;
+	}
+
+	.concierge-panel.is-open {
+		display: flex;
+	}
+
+	.concierge-header {
+		background: #151515;
+		color: #F6F5F1;
+		padding: 0.9rem 1rem;
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.75rem;
+		border-bottom: 2px solid var(--accent-navy);
+	}
+
+	.concierge-brand {
+		display: flex;
+		align-items: center;
+		gap: 0.65rem;
+	}
+
+	.concierge-header-logo {
+		width: 26px;
+		height: 26px;
+		object-fit: contain;
+	}
+
+	.concierge-title {
+		font-size: 0.78rem;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: #FFFFFF;
+		line-height: 1.2;
+	}
+
+	.concierge-subtitle {
+		font-size: 0.62rem;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: #9EAFBF;
+		margin-top: 0.1rem;
+	}
+
+	.concierge-header-actions {
+		display: flex;
+		align-items: center;
+		gap: 0.35rem;
+	}
+
+	.concierge-icon-btn {
+		background: rgba(255, 255, 255, 0.08);
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		color: #F6F5F1;
+		width: 28px;
+		height: 28px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		font-size: 1.05rem;
+		line-height: 1;
+		cursor: pointer;
+	}
+
+	.concierge-icon-btn:hover {
+		background: var(--accent-navy);
+		color: #FFFFFF;
+	}
+
+	.concierge-messages {
+		flex: 1;
+		overflow-y: auto;
+		padding: 1rem;
+		background: #F6F5F1;
+		display: flex;
+		flex-direction: column;
+		gap: 0.9rem;
+	}
+
+	.concierge-messages :global(.c-msg) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.55rem;
+		max-width: 100%;
+	}
+
+	.concierge-messages :global(.c-msg-user) {
+		align-items: flex-end;
+	}
+
+	.concierge-messages :global(.c-msg-bot) {
+		align-items: flex-start;
+	}
+
+	.concierge-messages :global(.c-bubble) {
+		background: #FFFFFF;
+		border: 1px solid var(--border-dark);
+		padding: 0.75rem 0.9rem;
+		font-size: 0.86rem;
+		line-height: 1.55;
+		color: #151515;
+		max-width: 92%;
+	}
+
+	.concierge-messages :global(.c-bubble-user) {
+		background: #223B53;
+		border-color: #223B53;
+		color: #FFFFFF;
+	}
+
+	.concierge-messages :global(.c-chips) {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem;
+		margin-top: 0.15rem;
+	}
+
+	.concierge-messages :global(.c-chip) {
+		background: #FFFFFF;
+		border: 1px solid var(--border-dark);
+		color: var(--accent-navy);
+		font-family: var(--font-sans);
+		font-size: 0.68rem;
+		font-weight: 700;
+		padding: 0.35rem 0.6rem;
+		cursor: pointer;
+		text-align: left;
+		transition: var(--transition);
+	}
+
+	.concierge-messages :global(.c-chip:hover) {
+		background: #151515;
+		border-color: #151515;
+		color: #FFFFFF;
+	}
+
+	.concierge-messages :global(.c-recs) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.45rem;
+		width: 100%;
+	}
+
+	.concierge-messages :global(.c-rec-card) {
+		display: flex;
+		flex-direction: column;
+		gap: 0.2rem;
+		background: #FFFFFF;
+		border: 1px solid var(--border-dark);
+		border-left: 3px solid var(--accent-navy);
+		padding: 0.6rem 0.75rem;
+		text-decoration: none;
+		transition: var(--transition);
+	}
+
+	.concierge-messages :global(.c-rec-card:hover) {
+		border-color: #151515;
+		background: #FAFAF7;
+	}
+
+	.concierge-messages :global(.c-rec-tag) {
+		font-size: 0.58rem;
+		font-weight: 800;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--accent-navy);
+	}
+
+	.concierge-messages :global(.c-rec-title) {
+		font-family: var(--font-serif);
+		font-size: 0.94rem;
+		font-weight: 600;
+		line-height: 1.28;
+		color: #151515;
+	}
+
+	.concierge-messages :global(.c-rec-rate) {
+		font-size: 0.72rem;
+		color: var(--text-muted);
+		line-height: 1.35;
+	}
+
+	.concierge-messages :global(.c-rec-cta) {
+		font-size: 0.64rem;
+		font-weight: 800;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--accent-navy);
+		margin-top: 0.15rem;
+	}
+
+	.concierge-messages :global(.c-typing) {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.65rem 0.9rem;
+	}
+
+	.concierge-messages :global(.c-typing span) {
+		width: 6px;
+		height: 6px;
+		background: var(--accent-navy);
+		border-radius: 50%;
+		animation: c-bounce 1s infinite ease-in-out;
+	}
+
+	.concierge-messages :global(.c-typing span:nth-child(2)) {
+		animation-delay: 0.15s;
+	}
+
+	.concierge-messages :global(.c-typing span:nth-child(3)) {
+		animation-delay: 0.3s;
+	}
+
+	@keyframes c-bounce {
+		0%, 80%, 100% { opacity: 0.3; transform: translateY(0); }
+		40% { opacity: 1; transform: translateY(-3px); }
+	}
+
+	.concierge-form {
+		display: flex;
+		align-items: center;
+		border-top: 1px solid var(--border-color);
+		background: #FFFFFF;
+		padding: 0.55rem;
+		gap: 0.45rem;
+	}
+
+	.concierge-input {
+		flex: 1;
+		min-width: 0;
+		border: 1px solid var(--border-dark);
+		padding: 0.6rem 0.75rem;
+		font-family: var(--font-sans);
+		font-size: 0.85rem;
+		color: #151515;
+		background: #FFFFFF;
+		outline: none;
+	}
+
+	.concierge-input:focus {
+		border-color: var(--accent-navy);
+	}
+
+	.concierge-send-btn {
+		background: #151515;
+		color: #FFFFFF;
+		border: 1px solid #151515;
+		width: 38px;
+		height: 38px;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		cursor: pointer;
+		flex-shrink: 0;
+		transition: var(--transition);
+	}
+
+	.concierge-send-btn:hover {
+		background: var(--accent-navy);
+		border-color: var(--accent-navy);
+	}
+
+	.concierge-footnote {
+		background: #F6F5F1;
+		border-top: 1px solid var(--border-color);
+		padding: 0.35rem 0.75rem;
+		font-size: 0.6rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+		text-align: center;
+	}
+
+	@media (max-width: 640px) {
+		.concierge-root {
+			right: 0.75rem;
+			bottom: 0.75rem;
+			gap: 0.5rem;
+		}
+
+		.concierge-teaser {
+			max-width: calc(100vw - 1.5rem);
+		}
+
+		.concierge-panel {
+			width: calc(100vw - 1.5rem);
+			max-width: calc(100vw - 1.5rem);
+			height: 72dvh;
+			max-height: calc(100dvh - 5rem);
+		}
+
+		.concierge-fab {
+			padding: 0.55rem 0.85rem;
+		}
+
+		.fab-label {
+			font-size: 0.66rem;
 		}
 	}
 </style>
