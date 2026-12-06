@@ -61,6 +61,13 @@ jobs:
           git pull origin main --rebase
           git push origin main
 
+      - name: Notify IndexNow (Bing & Yandex)
+        if: github.event.inputs.dry_run != 'true' && steps.queue.outputs.published_slug != ''
+        env:
+          PUBLISHED_SLUG: ${{ steps.queue.outputs.published_slug }}
+        run: |
+          node scripts/submit-indexnow.mjs --slug "$PUBLISHED_SLUG" --wait
+
       - name: Manage low-stock / empty-queue alert
         if: github.event.inputs.dry_run != 'true'
         uses: actions/github-script@v7
