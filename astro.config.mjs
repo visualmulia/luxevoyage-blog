@@ -4,6 +4,6 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://luxevoyage-blog.vercel.app',
+  site: 'https://www.karoong.com',
   integrations: [sitemap()],
 });

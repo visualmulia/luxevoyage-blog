@@ -1,10 +1,13 @@
-# SudutKreatif
-Inspirasi ruang kerja minimalis modern dan panduan home office setup untuk menunjang produktivitas Anda.
+# KAROONG — What Luxury Really Costs
+Independent financial and operational intelligence on ultra-luxury travel: private island buyouts, superyacht charters, historic sleeper trains, and private aviation. Published in US English with verified operator rate cards and transparent cost breakdowns.
 
 ## Core Pages
-- [Beranda](https://www.sudutkreatif.web.id/) - Halaman utama penataan ruang kerja.
-- [Tentang Kami](https://www.sudutkreatif.web.id/#about) - Informasi tentang redaksi SudutKreatif.
-- [Kontak](https://www.sudutkreatif.web.id/contact) - Hubungi kami.
-- [Disclaimer](https://www.sudutkreatif.web.id/disclaimer) - Sangkalan hukum.
-- [Privacy Policy](https://www.sudutkreatif.web.id/privacy) - Kebijakan privasi.
-- [Terms of Service](https://www.sudutkreatif.web.id/terms) - Syarat & ketentuan.
+- [Stories](https://www.karoong.com/) - Featured cover story and verified luxury cost dossiers.
+- [The Compendium](https://www.karoong.com/sitemap) - Complete asset-class archive (Private Islands, Superyachts, Luxury Rail, Private Aviation).
+- [Search Archive](https://www.karoong.com/search) - Query verified rate cards, APA ledgers, and cabin specifications.
+- [Editorial Charter](https://www.karoong.com/about) - Verification methodology and editorial standards.
+- [Cost Concierge Index (JSON)](https://www.karoong.com/concierge-index.json) - Structured summary of published rate breakdowns.
+- [Desk Inquiries](https://www.karoong.com/contact) - Contact KAROONG editorial desk.
+- [Disclaimer](https://www.karoong.com/disclaimer) - Disclosures and rate verification notes.
+- [Privacy Policy](https://www.karoong.com/privacy) - Privacy policy.
+- [Terms of Service](https://www.karoong.com/terms) - Terms of use.
