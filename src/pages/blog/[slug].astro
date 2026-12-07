@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../../layouts/Layout.astro';
+import SuperyachtOutlayCalculator from '../../components/SuperyachtOutlayCalculator.astro';
 import { resolveCostBreakdown } from '../../data/costBreakdowns';
 
 // Generate paths for all blog posts
@@ -182,6 +183,10 @@ const formatDate = (dateStr: string | Date) => {
 					</div>
 				</div>
 			</aside>
+
+			{post.slug === 'superyacht-charter-cost-what-the-weekly-rate-includes-and-costs-extra' && (
+				<SuperyachtOutlayCalculator />
+			)}
 
 			<!-- Markdown Rendered Content -->
 			<div class="post-content">
