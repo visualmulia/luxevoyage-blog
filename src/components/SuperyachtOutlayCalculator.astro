@@ -699,47 +699,71 @@
 		vertical-align: middle;
 	}
 
-	.sy-ledger-table {
+	.sy-ledger-wrap {
 		width: 100%;
+		border: 1px solid var(--border-dark);
+		background-color: var(--bg-card);
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+
+	.sy-ledger-table {
+		display: table;
+		width: 100%;
+		margin: 0;
+		border: none;
 		border-collapse: collapse;
+		background-color: var(--bg-card);
 		font-size: 0.84rem;
 		font-variant-numeric: tabular-nums;
+		overflow: visible;
 	}
 
 	.sy-ledger-table th {
-		text-align: left;
-		font-size: 0.68rem;
-		font-weight: 800;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
-		color: var(--text-muted);
-		padding: 0.45rem 0;
+		background-color: var(--text-primary);
+		color: #FFFFFF;
+		border: none;
 		border-bottom: 1.5px solid var(--text-primary);
+		text-align: left;
+		font-size: 0.69rem;
+		font-weight: 800;
+		letter-spacing: 0.09em;
+		text-transform: uppercase;
+		padding: 0.78rem 1rem;
 	}
 
 	.sy-ledger-table th.num,
 	.sy-ledger-table td.num {
 		text-align: right;
 		white-space: nowrap;
+		padding-left: 1rem;
 	}
 
 	.sy-ledger-table td {
-		padding: 0.6rem 0;
+		padding: 0.78rem 1rem;
+		border: none;
 		border-bottom: 1px solid var(--border-color);
-		vertical-align: top;
+		color: var(--text-primary);
+		vertical-align: middle;
+		line-height: 1.45;
+	}
+
+	.sy-ledger-table tbody tr:nth-child(even) td {
+		background-color: #FAFAF7;
 	}
 
 	.sy-ledger-sub {
 		display: block;
 		font-size: 0.72rem;
 		color: var(--text-muted);
-		margin-top: 0.1rem;
+		margin-top: 0.14rem;
 	}
 
 	.sy-ledger-table tfoot td {
+		background-color: var(--bg-primary);
 		border-top: 1.5px solid var(--text-primary);
 		border-bottom: none;
-		padding-top: 0.7rem;
+		padding: 0.85rem 1rem;
 		font-size: 0.92rem;
 		color: var(--text-primary);
 	}
@@ -841,6 +865,22 @@
 
 		.sy-num-input {
 			width: 82px;
+		}
+
+		.sy-ledger-table th,
+		.sy-ledger-table td {
+			padding: 0.68rem 0.75rem;
+			font-size: 0.8rem;
+		}
+
+		.sy-ledger-table th.num,
+		.sy-ledger-table td.num {
+			padding-left: 0.85rem;
+		}
+
+		.sy-ledger-table tfoot td {
+			padding: 0.75rem;
+			font-size: 0.84rem;
 		}
 	}
 </style>
