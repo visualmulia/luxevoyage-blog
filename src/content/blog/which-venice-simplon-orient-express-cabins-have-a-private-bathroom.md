@@ -1,7 +1,7 @@
 ---
 title: "Which Venice Simplon-Orient-Express Cabins Have a Private Bathroom?"
 description: "Verified bathroom, shower, and toilet specifications across every Venice Simplon-Orient-Express cabin tier—from Historic Cabins to Suites, Grand Suites, and L'Observatoire."
-date: "2026-12-04"
+date: "2026-12-08"
 author: "KAROONG Editorial Desk"
 tags: ["Luxury Rail", "Orient Express", "Belmond", "Cabin Guide", "Europe"]
 featured_image: ""
