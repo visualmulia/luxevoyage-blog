@@ -1,7 +1,7 @@
 ---
 title: "What’s Included in a Venice Simplon-Orient-Express Ticket?"
 description: "An itemized audit of what a Venice Simplon-Orient-Express ticket covers—multi-course dining, sommelier table wines, 24-hour steward service, and Bar Car '3674' extras."
-date: "2026-12-09"
+date: "2026-12-10"
 author: "KAROONG Editorial Desk"
 tags: ["Luxury Trains", "Orient Express", "Belmond", "Ticket Inclusions", "European Travel"]
 featured_image: ""
