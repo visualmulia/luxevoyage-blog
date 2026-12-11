@@ -2,8 +2,8 @@ name: KAROONG Daily Queue Auto-Publisher
 
 on:
   schedule:
-    # Runs daily at 13:00 UTC (08:00 AM EST / 20:00 WIB / 21:00 WITA)
-    - cron: '0 13 * * *'
+    # Runs daily at 22:17 UTC (06:17 WITA / 05:17 WIB) - off-minute to minimize GitHub cron queue delay before 09:00 WITA
+    - cron: '17 22 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
