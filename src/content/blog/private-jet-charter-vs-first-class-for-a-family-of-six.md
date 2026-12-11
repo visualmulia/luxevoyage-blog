@@ -1,7 +1,7 @@
 ---
 title: "Private Jet Charter vs. First Class for a Family of Six"
 description: "Head-to-head transatlantic cost audit for 6 passengers (New York to London). Heavy private jet charter pricing vs. six International First Class commercial tickets."
-date: "2026-12-10"
+date: "2026-12-11"
 author: "KAROONG Editorial Desk"
 tags: ["Private Jet", "Private Aviation", "First Class", "Comparative Audit", "Cost Breakdown"]
 featured_image: ""
