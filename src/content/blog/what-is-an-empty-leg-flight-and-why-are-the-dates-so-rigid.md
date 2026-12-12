@@ -1,7 +1,7 @@
 ---
 title: "What Is an Empty-Leg Flight, and Why Are the Dates So Rigid?"
 description: "How private jet empty-leg (deadhead) flights deliver 50% to 75% charter discounts—and why the 20% to 30% last-minute cancellation rate makes them unsuitable for fixed itineraries."
-date: "2026-12-11"
+date: "2026-12-12"
 author: "KAROONG Editorial Desk"
 tags: ["Private Jet", "Empty Leg", "Private Aviation", "Cost Breakdown", "Luxury Travel"]
 featured_image: ""
