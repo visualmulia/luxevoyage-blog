@@ -1,7 +1,7 @@
 ---
 title: "Maldives Compulsory Gala Dinner & Festive Surcharges: What Holiday Stays Actually Cost"
 description: "Why booking a Maldives resort over Christmas Eve or New Year's Eve triggers $300 to $600+ per adult compulsory gala dinner fees, strict 10-to-14-night minimums, and unbundled seaplane bills."
-date: "2026-12-12"
+date: "2026-12-13"
 author: "KAROONG Editorial Desk"
 tags: ["Maldives", "Festive Surcharge", "Private Island", "Cost Breakdown", "Luxury Travel"]
 featured_image: ""
