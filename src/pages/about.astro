@@ -58,6 +58,23 @@ import Layout from '../layouts/Layout.astro';
 					KAROONG investigations are read by family offices, executive assistants, charter brokers, luxury travel advisors, and discerning travelers comparing exclusive buyouts against bespoke multi-room bookings.
 				</p>
 
+				<h2 id="leadership">Editorial Leadership &amp; Primary Analyst</h2>
+				<div class="analyst-profile-card karoong-card">
+					<div class="analyst-monogram" aria-hidden="true">FD</div>
+					<div class="analyst-details">
+						<span class="box-kicker">LEAD COST ANALYST</span>
+						<h3 class="analyst-name">Fransisca Dominic</h3>
+						<p class="analyst-bio">
+							Fransisca Dominic leads KAROONG’s primary rate card auditing, superyacht MYBA &amp; APA escrow modeling, exclusive-use private island buyout benchmarking, and Part 135 aviation fee analyses. Her research pairs verified operator tariff schedules with contract fine print to uncover headline-to-disbursement multipliers across global ultra-luxury travel.
+						</p>
+						<div class="analyst-links">
+							<a href="mailto:fransisca@karoong.com" class="analyst-link">fransisca@karoong.com</a>
+							<a href="https://www.linkedin.com/in/annadominic" target="_blank" rel="noopener noreferrer" class="analyst-link">LinkedIn Profile &rarr;</a>
+							<a href="/benchmark-2027" class="analyst-link">2027 Benchmark Report &rarr;</a>
+						</div>
+					</div>
+				</div>
+
 				<div class="desk-contact-box karoong-card">
 					<span class="box-kicker">EDITORIAL DESK</span>
 					<h3>Confidential Research Inquiries</h3>
@@ -187,7 +204,7 @@ import Layout from '../layouts/Layout.astro';
 	}
 
 	.desk-contact-box {
-		margin-top: 4.5rem;
+		margin-top: 3.5rem;
 		padding: 3rem 2.5rem;
 		text-align: center;
 		background: #FFFFFF;
@@ -238,7 +255,69 @@ import Layout from '../layouts/Layout.astro';
 		color: #FFFFFF;
 	}
 
+	.analyst-profile-card {
+		display: flex;
+		gap: 1.75rem;
+		align-items: flex-start;
+		padding: 2.25rem;
+		background: #FFFFFF;
+		border: 1px solid var(--border-color);
+		margin: 1.75rem 0 2.5rem;
+	}
+
+	.analyst-monogram {
+		width: 64px;
+		height: 64px;
+		flex-shrink: 0;
+		background: #151515;
+		color: #F6F5F1;
+		font-family: var(--font-display, Georgia, serif);
+		font-size: 1.5rem;
+		font-weight: 600;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		letter-spacing: 0.04em;
+	}
+
+	.analyst-name {
+		font-size: 1.55rem;
+		font-weight: 500;
+		color: var(--text-primary);
+		margin: 0.15rem 0 0.75rem;
+	}
+
+	.analyst-bio {
+		font-size: 0.96rem !important;
+		line-height: 1.7 !important;
+		color: var(--text-secondary);
+		margin-bottom: 1.15rem !important;
+	}
+
+	.analyst-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75rem 1.4rem;
+	}
+
+	.analyst-link {
+		font-family: var(--font-sans);
+		font-size: 0.82rem;
+		font-weight: 700;
+		color: var(--accent-navy);
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	.analyst-link:hover {
+		color: var(--text-primary);
+	}
+
 	@media (max-width: 640px) {
+		.analyst-profile-card {
+			flex-direction: column;
+			padding: 1.75rem 1.5rem;
+		}
 		.charter-grid {
 			grid-template-columns: 1fr;
 		}
