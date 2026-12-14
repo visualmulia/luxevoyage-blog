@@ -1,7 +1,7 @@
 ---
 title: "Courchevel 1850 Ski Chalet Cost: Weekly Winter Rates and Extra Staff Fees"
 description: "An audited breakdown of Courchevel 1850 luxury ski chalet pricing. Why weekly rentals span from €14,000 in shoulder season to €410,000+ over New Year's—plus unbundled provisioning and ski logistics."
-date: "2026-12-13"
+date: "2026-12-14"
 author: "KAROONG Editorial Desk"
 tags: ["Courchevel 1850", "Ski Chalet", "Alpine Luxury", "Cost Breakdown", "Winter Travel"]
 featured_image: ""
