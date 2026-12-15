@@ -1,7 +1,7 @@
 ---
 title: "Luxury Antarctica Expedition Cost: Polar Icebreakers vs. White Desert Private Camps"
 description: "Comparing true per-person pricing for luxury Antarctica trips in 2026–2027: all-suite expedition ships ($10k–$18k), polar mega-yachts ($18k–$35k+), and fly-in blue-ice private jet camps ($62.5k–$115k+)."
-date: "2026-12-14"
+date: "2026-12-15"
 author: "KAROONG Editorial Desk"
 tags: ["Antarctica", "Expedition Cruise", "White Desert", "Cost Breakdown", "Luxury Travel"]
 featured_image: ""
