@@ -1,7 +1,7 @@
 ---
 title: "Bahamas & Exumas Yacht Charter Tax Explained: The 14% Rule and Marina Fees"
 description: "How the Bahamas' consolidated 14% Port Department charter fee applies to winter superyacht charters—plus verified Staniel Cay Exumas dockage, 35% APA fuel burn, and 15%–20% Caribbean crew tips."
-date: "2026-12-15"
+date: "2026-12-16"
 author: "KAROONG Editorial Desk"
 tags: ["Bahamas", "Exumas", "Yacht Charter", "Superyacht", "14% Tax"]
 featured_image: ""
