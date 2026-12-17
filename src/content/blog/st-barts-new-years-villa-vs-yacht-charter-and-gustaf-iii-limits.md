@@ -1,7 +1,7 @@
 ---
 title: "St. Barts New Year's Villas vs. Yacht Charters: Minimum Stays, Gustavia Rules & SBH Limits"
 description: "Why booking St. Barts for New Year's triggers 10-to-14-night villa minimums at $15,000–$30,000+/night, strict no-reservation berth queues in Port de Gustavia, and Gustaf III STOL aircraft bans."
-date: "2026-12-16"
+date: "2026-12-17"
 author: "KAROONG Editorial Desk"
 tags: ["St. Barts", "New Year's Eve", "Superyacht", "Luxury Villas", "Cost Breakdown"]
 featured_image: ""
