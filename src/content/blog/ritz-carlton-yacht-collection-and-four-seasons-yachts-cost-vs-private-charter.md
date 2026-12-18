@@ -1,7 +1,7 @@
 ---
 title: "Ritz-Carlton & Four Seasons Yachts vs. Private Superyacht Charter: True Cost Comparison"
 description: "Comparing per-person Ritz-Carlton Yacht Collection fares ($8,000–$23,500+/pp) and per-suite Four Seasons Yachts pricing ($20,700–$38,000+/suite) against a private 12-guest superyacht."
-date: "2026-12-17"
+date: "2026-12-18"
 author: "KAROONG Editorial Desk"
 tags: ["Ritz-Carlton Yacht Collection", "Four Seasons Yachts", "Superyacht", "Cruise vs Charter", "Cost Breakdown"]
 featured_image: ""
