@@ -1,7 +1,7 @@
 ---
 title: "VIP Airport Tarmac & Private Terminal Cost: Heathrow The Windsor vs. Paris CDG Extime"
 description: "Verified 2026–2027 pricing for flying commercial airlines through private tarmac terminals: London Heathrow The Windsor (£3,812+) vs. Paris CDG Extime Exclusive (€4,800+) and Salon 200."
-date: "2026-12-18"
+date: "2026-12-19"
 author: "KAROONG Editorial Desk"
 tags: ["VIP Airport Suite", "London Heathrow", "Paris CDG", "Commercial First Class", "Cost Breakdown"]
 featured_image: ""
