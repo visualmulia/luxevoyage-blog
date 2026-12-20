@@ -1,7 +1,7 @@
 ---
 title: "Teterboro to Aspen Private Jet Cost: Winter Fares, 22:30 Curfews & De-Icing Surcharges"
 description: "What flying private from Teterboro (TEB) to Aspen (ASE) actually costs this winter: $38,000–$75,000+ one-way quotes, the strict 95-ft wingspan limit, 22:30 MST curfew, and $1,500–$10,000+ de-icing bills."
-date: "2026-12-19"
+date: "2026-12-20"
 author: "KAROONG Editorial Desk"
 tags: ["Private Jet", "Aspen", "Teterboro", "Winter Travel", "De-Icing", "Cost Breakdown"]
 featured_image: ""
